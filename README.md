@@ -23,6 +23,10 @@ Yellow is a person, blue is code, and the rest is the AI.
 
 Text files tell the AI what to do. Code checks what it did. You decide what goes out. [The guide](docs/how-it-works.md) explains each step.
 
+A strategy is built in nine layers. A layer opens only when the layers above it have passed their checks:
+
+<img src="docs/pictures/layers.png" width="473" alt="Market, ideal customer, positioning and monetization follow each other. Then come channels and demand, sales, and retention side by side. All of them lead to learning.">
+
 ## Set it up
 
 Download gtm-stack and install the plugin from that folder. This needs Claude Code 2.1.275 or newer:
@@ -54,6 +58,8 @@ Use gtm-mode. Take Glaze Log, our recipe keeper for pottery studios, from zero t
 The work lands in `launch/<product>/`. Everything in it is a plain file that you can read and compare.
 
 ## Approve it
+
+<img src="docs/pictures/approval.png" width="384" alt="Seven steps. The AI asks for an approval. The program checks everything and refuses, or writes the brief. Then you read the brief, sign it, verify the fingerprint and take out the approved texts.">
 
 In the folder of the launch:
 
@@ -91,6 +97,10 @@ A validator works out whether each layer's gate is open. A typed-in "passed" has
 - a review of an older version of the work, or one that our program did not record;
 - a file in the package that no record names;
 - copy that breaks a channel's rule, or a channel whose rules are out of date.
+
+This is how a fact gets into a text for customers:
+
+<img src="docs/pictures/evidence.png" width="588" alt="A web page or your own file becomes a saved copy with a seal. An exact quote from it makes a measured claim, and reasoning on that makes an inferred claim. Both may be used in texts for customers and in strategy layers. A guess with a test is a hypothesized claim, and only strategy layers may use it.">
 
 ## Where your data goes
 
