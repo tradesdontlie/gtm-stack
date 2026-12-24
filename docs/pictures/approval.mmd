@@ -1,0 +1,8 @@
+flowchart TD
+    A["<b>1. The AI asks for an approval</b><br/>gtm_propose, with the actions, the plan,<br/>a spend cap and an end date"] --> B["<b>2. The program checks everything</b><br/>and fetches the pages again"]:::code
+    B -->|"refused, with the reasons"| A
+    B -->|"all is well"| C["<b>3. The program writes the brief</b><br/>and the approval file. The AI stops here."]:::code
+    C --> D["<b>4. You run <i>brief</i> and read it</b><br/>The signing command stands below it"]:::you
+    D --> E["<b>5. You sign</b><br/>with your passphrase"]:::you
+    E --> F["<b>6. You run <i>verify</i></b><br/>and compare the fingerprint of the key"]:::you
+    F --> G["<b>7. You run <i>texts</i></b><br/>and get the approved texts, ready to use"]:::you

@@ -1,0 +1,13 @@
+flowchart TD
+    Y["You"]:::you <--> LEAD["<b>The lead</b><br/>Claude in your chat,<br/>with gtm-mode"]
+    LEAD --> HELP
+    subgraph HELP["Helpers"]
+        direction TB
+        R["<b>gtm-researcher</b><br/>reads the web, saves claims"]
+        D["<b>gtm-drafter</b><br/>writes one text"]
+        C["<b>claim-hunter</b><br/>finds claims without proof"]
+        R ~~~ D ~~~ C
+    end
+    LEAD -->|"gtm_review"| P["<b>The program</b>"]:::code
+    P -->|"text only"| V["<b>Reviewer</b><br/>another AI,<br/>without tools"]
+    V -->|"findings"| P

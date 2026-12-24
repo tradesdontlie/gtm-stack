@@ -1,0 +1,1266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gtm-stack.local/launch-package.schema.json",
+  "title": "gtm-stack launch package",
+  "description": "One definition per file in a launch package. Cross-file rules live in src/rules.",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+    },
+    "day": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+    },
+    "instant": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "path": {
+      "description": "A path inside the package. No absolute paths and no parent folders.",
+      "type": "string",
+      "pattern": "^(?!.*(^|/)\\.\\.(/|$))[A-Za-z0-9_-][A-Za-z0-9._ -]*(/[A-Za-z0-9_-][A-Za-z0-9._ -]*)*$"
+    },
+    "unknown": {
+      "const": "unknown"
+    },
+    "package": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "product": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "niche": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        "created": {
+          "$ref": "#/$defs/day"
+        },
+        "seal": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "schema",
+        "product",
+        "title",
+        "niche",
+        "created"
+      ],
+      "additionalProperties": false
+    },
+    "claim": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/measuredClaim"
+        },
+        {
+          "$ref": "#/$defs/inferredClaim"
+        },
+        {
+          "$ref": "#/$defs/hypothesizedClaim"
+        }
+      ]
+    },
+    "measuredClaim": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "$ref": "#/$defs/day"
+        },
+        "expires": {
+          "$ref": "#/$defs/day"
+        },
+        "class": {
+          "const": "measured"
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "$ref": "#/$defs/path"
+            },
+            "quote": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "file",
+            "quote"
+          ],
+          "additionalProperties": false
+        },
+        "testimonial": {
+          "type": "object",
+          "properties": {
+            "person": {
+              "type": "string",
+              "minLength": 1
+            },
+            "permission": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "person",
+            "permission"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "date",
+        "expires",
+        "class",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "inferredClaim": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "$ref": "#/$defs/day"
+        },
+        "expires": {
+          "$ref": "#/$defs/day"
+        },
+        "class": {
+          "const": "inferred"
+        },
+        "basis": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1
+        },
+        "reasoning": {
+          "type": "string",
+          "minLength": 1
+        },
+        "testimonial": {
+          "type": "object",
+          "properties": {
+            "person": {
+              "type": "string",
+              "minLength": 1
+            },
+            "permission": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "person",
+            "permission"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "date",
+        "expires",
+        "class",
+        "basis",
+        "reasoning"
+      ],
+      "additionalProperties": false
+    },
+    "hypothesizedClaim": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "$ref": "#/$defs/day"
+        },
+        "expires": {
+          "$ref": "#/$defs/day"
+        },
+        "class": {
+          "const": "hypothesized"
+        },
+        "testimonial": {
+          "type": "object",
+          "properties": {
+            "person": {
+              "type": "string",
+              "minLength": 1
+            },
+            "permission": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "person",
+            "permission"
+          ],
+          "additionalProperties": false
+        },
+        "basis": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "test": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kill": {
+              "type": "string",
+              "minLength": 1
+            },
+            "decideBy": {
+              "$ref": "#/$defs/day"
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "outcome": {
+                  "enum": [
+                    "survived",
+                    "killed"
+                  ]
+                },
+                "on": {
+                  "$ref": "#/$defs/day"
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "outcome",
+                "on",
+                "evidence"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "method",
+            "kill",
+            "decideBy"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "date",
+        "expires",
+        "class"
+      ],
+      "additionalProperties": false
+    },
+    "sourceLogEntry": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "source"
+            },
+            "origin": {
+              "const": "captured"
+            },
+            "file": {
+              "$ref": "#/$defs/path"
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https?://"
+            },
+            "finalUrl": {
+              "type": "string",
+              "pattern": "^https?://"
+            },
+            "status": {
+              "type": "integer"
+            },
+            "at": {
+              "$ref": "#/$defs/instant"
+            },
+            "sha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "seal": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "origin",
+            "file",
+            "url",
+            "finalUrl",
+            "status",
+            "at",
+            "sha256",
+            "seal"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "source"
+            },
+            "origin": {
+              "const": "operator-supplied"
+            },
+            "file": {
+              "$ref": "#/$defs/path"
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            },
+            "at": {
+              "$ref": "#/$defs/instant"
+            },
+            "sha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "seal": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "origin",
+            "file",
+            "note",
+            "at",
+            "sha256",
+            "seal"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "recheck"
+            },
+            "file": {
+              "$ref": "#/$defs/path"
+            },
+            "at": {
+              "$ref": "#/$defs/instant"
+            },
+            "status": {
+              "type": "integer"
+            },
+            "quotesFound": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "quotesMissing": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "seal": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "file",
+            "at",
+            "status",
+            "quotesFound",
+            "quotesMissing",
+            "seal"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "review"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "lens": {
+          "enum": [
+            "gate",
+            "buyer",
+            "competitor",
+            "cfo",
+            "claims"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "targetDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "authorFamily": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewer": {
+          "type": "object",
+          "properties": {
+            "family": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model": {
+              "type": "string",
+              "minLength": 1
+            },
+            "run": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "family",
+            "model",
+            "run"
+          ],
+          "additionalProperties": false
+        },
+        "at": {
+          "$ref": "#/$defs/instant"
+        },
+        "verdict": {
+          "enum": [
+            "clear",
+            "blocked"
+          ]
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding"
+          }
+        },
+        "dropped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "seal": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "lens",
+        "target",
+        "targetDigest",
+        "authorFamily",
+        "reviewer",
+        "at",
+        "verdict",
+        "findings",
+        "seal"
+      ],
+      "additionalProperties": false
+    },
+    "finding": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "severity": {
+          "enum": [
+            "blocker",
+            "major",
+            "minor"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proof": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unproven": {
+          "const": true
+        }
+      },
+      "required": [
+        "id",
+        "severity",
+        "text",
+        "proof"
+      ],
+      "additionalProperties": false
+    },
+    "answer": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "answer"
+        },
+        "review": {
+          "$ref": "#/$defs/id"
+        },
+        "finding": {
+          "$ref": "#/$defs/id"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "$ref": "#/$defs/instant"
+        },
+        "seal": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "review",
+        "finding",
+        "reason",
+        "evidence",
+        "at",
+        "seal"
+      ],
+      "additionalProperties": false
+    },
+    "reviewLogEntry": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/review"
+        },
+        {
+          "$ref": "#/$defs/answer"
+        }
+      ]
+    },
+    "term": {
+      "description": "What only the owner can decide. The signature settles it.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "description": "The decision as one plain sentence, such as: The price is $19 a month for each studio. What the owner has to do for it belongs into the plan by day.",
+          "type": "string",
+          "pattern": "^[^{}]*\\S[^{}]*$",
+          "maxLength": 300
+        },
+        "why": {
+          "description": "Why this and nothing else, for the owner. Mark evidence as {claim:c-id}.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "why"
+      ],
+      "additionalProperties": false
+    },
+    "terms": {
+      "type": "object",
+      "properties": {
+        "terms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/term"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "terms"
+      ],
+      "additionalProperties": false
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "metrics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/metric"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "metrics"
+      ],
+      "additionalProperties": false
+    },
+    "metric": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "enum": [
+            "success",
+            "guardrail"
+          ]
+        },
+        "unit": {
+          "enum": [
+            "share",
+            "money",
+            "count"
+          ],
+          "description": "share: a part of the people or things counted, from 0 to 1, so 40% is 0.4. money: dollars. count: any other number."
+        },
+        "numerator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "denominator": {
+          "type": "string",
+          "minLength": 1,
+          "description": "\"none\" for a total, such as the number of paying customers or the money taken."
+        },
+        "direction": {
+          "enum": [
+            "up",
+            "down"
+          ]
+        },
+        "baseline": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "$ref": "#/$defs/unknown"
+            }
+          ]
+        },
+        "target": {
+          "type": "number"
+        },
+        "kill": {
+          "type": "number"
+        },
+        "windowDays": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "decideOn": {
+          "$ref": "#/$defs/day"
+        },
+        "readFrom": {
+          "type": "string",
+          "minLength": 1
+        },
+        "why": {
+          "description": "Where the target and the kill level come from, in one sentence for the owner, such as: At 40% the new price brings in as much as the old one.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "role",
+        "unit",
+        "numerator",
+        "denominator",
+        "direction",
+        "baseline",
+        "target",
+        "kill",
+        "windowDays",
+        "decideOn",
+        "readFrom",
+        "why"
+      ],
+      "additionalProperties": false
+    },
+    "field": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/unknown"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          },
+          "required": [
+            "value",
+            "claims"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "layer": {
+      "type": "object",
+      "properties": {
+        "layer": {
+          "enum": [
+            "market",
+            "icp",
+            "positioning",
+            "monetization",
+            "channels",
+            "demand",
+            "sales",
+            "retention",
+            "learning"
+          ]
+        },
+        "inputs": {
+          "type": "object",
+          "properties": {
+            "market": {
+              "$ref": "#/$defs/digest"
+            },
+            "icp": {
+              "$ref": "#/$defs/digest"
+            },
+            "positioning": {
+              "$ref": "#/$defs/digest"
+            },
+            "monetization": {
+              "$ref": "#/$defs/digest"
+            },
+            "channels": {
+              "$ref": "#/$defs/digest"
+            },
+            "demand": {
+              "$ref": "#/$defs/digest"
+            },
+            "sales": {
+              "$ref": "#/$defs/digest"
+            },
+            "retention": {
+              "$ref": "#/$defs/digest"
+            },
+            "learning": {
+              "$ref": "#/$defs/digest"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/field"
+          }
+        }
+      },
+      "required": [
+        "layer",
+        "inputs",
+        "fields"
+      ],
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "object",
+      "properties": {
+        "assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/asset"
+          }
+        }
+      },
+      "required": [
+        "assets"
+      ],
+      "additionalProperties": false
+    },
+    "asset": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "file": {
+          "$ref": "#/$defs/path"
+        },
+        "channel": {
+          "$ref": "#/$defs/id"
+        },
+        "metricsDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "inputs": {
+          "type": "object",
+          "properties": {
+            "positioning": {
+              "$ref": "#/$defs/digest"
+            },
+            "monetization": {
+              "$ref": "#/$defs/digest"
+            }
+          },
+          "required": [
+            "positioning",
+            "monetization"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "file",
+        "channel",
+        "metricsDigest",
+        "inputs"
+      ],
+      "additionalProperties": false
+    },
+    "range": {
+      "description": "Low, likely and high. A single number is refused by the score-ranges rule.",
+      "type": "object",
+      "properties": {
+        "low": {
+          "type": "number"
+        },
+        "likely": {
+          "type": "number"
+        },
+        "high": {
+          "type": "number"
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1
+        },
+        "costToLearn": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "low",
+        "likely",
+        "high",
+        "claims"
+      ],
+      "additionalProperties": false
+    },
+    "input": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/unknown"
+        },
+        {
+          "$ref": "#/$defs/range"
+        }
+      ]
+    },
+    "bet": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inputs": {
+          "type": "object",
+          "properties": {
+            "grossProfit": {
+              "$ref": "#/$defs/input"
+            },
+            "probability": {
+              "$ref": "#/$defs/input"
+            },
+            "reuse": {
+              "$ref": "#/$defs/input"
+            },
+            "compute": {
+              "$ref": "#/$defs/input"
+            },
+            "media": {
+              "$ref": "#/$defs/input"
+            },
+            "weeklyDelayLoss": {
+              "$ref": "#/$defs/input"
+            },
+            "weeks": {
+              "$ref": "#/$defs/input"
+            },
+            "riskProbability": {
+              "$ref": "#/$defs/input"
+            },
+            "riskLoss": {
+              "$ref": "#/$defs/input"
+            }
+          },
+          "required": [
+            "grossProfit",
+            "probability",
+            "reuse",
+            "compute",
+            "media",
+            "weeklyDelayLoss",
+            "weeks",
+            "riskProbability",
+            "riskLoss"
+          ],
+          "additionalProperties": false
+        },
+        "vetoes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "inputs",
+        "vetoes"
+      ],
+      "additionalProperties": false
+    },
+    "bets": {
+      "type": "object",
+      "properties": {
+        "budgetUsd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "minExpectedGrossProfitUsd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "bets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bet"
+          }
+        }
+      },
+      "required": [
+        "budgetUsd",
+        "minExpectedGrossProfitUsd",
+        "bets"
+      ],
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "enum": [
+            "publish",
+            "outreach",
+            "spend"
+          ]
+        },
+        "channel": {
+          "$ref": "#/$defs/id"
+        },
+        "what": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "undo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "asset": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "channel",
+        "what",
+        "undo"
+      ],
+      "additionalProperties": false
+    },
+    "approval": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "launch",
+            "test"
+          ]
+        },
+        "product": {
+          "$ref": "#/$defs/id"
+        },
+        "packageDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/action"
+          },
+          "minItems": 1
+        },
+        "spendCapUsd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "expires": {
+          "$ref": "#/$defs/instant"
+        },
+        "prepared": {
+          "$ref": "#/$defs/instant"
+        },
+        "log": {
+          "$ref": "#/$defs/digest"
+        },
+        "settles": {
+          "$ref": "#/$defs/id"
+        },
+        "why": {
+          "$ref": "#/$defs/why"
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/question"
+          },
+          "maxItems": 5
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/step"
+          },
+          "minItems": 1
+        },
+        "brief": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "kind",
+        "product",
+        "packageDigest",
+        "actions",
+        "spendCapUsd",
+        "expires",
+        "prepared",
+        "log",
+        "why",
+        "questions",
+        "steps",
+        "brief"
+      ],
+      "additionalProperties": false
+    },
+    "step": {
+      "description": "One line of the plan. Mark evidence as {claim:c-id}.",
+      "type": "object",
+      "properties": {
+        "on": {
+          "$ref": "#/$defs/day"
+        },
+        "what": {
+          "description": "What a person does on this day, in one or two short sentences.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "hours": {
+          "description": "The hours of work it takes the people who do it, all together. Your estimate.",
+          "type": "number",
+          "minimum": 0
+        },
+        "stopIf": {
+          "description": "The result that ends the plan here, such as: Fewer than 3 of them say yes.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        }
+      },
+      "required": [
+        "on",
+        "what",
+        "hours"
+      ],
+      "additionalProperties": false
+    },
+    "why": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "description": "The strongest reason to sign.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "objection": {
+          "description": "The strongest reason not to sign, and what nobody has seen working yet.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "rejected": {
+          "description": "What was rejected, and why.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        }
+      },
+      "required": [
+        "reason",
+        "objection",
+        "rejected"
+      ],
+      "additionalProperties": false
+    },
+    "question": {
+      "description": "A fact that only the owner can find out and that could change what they sign.",
+      "type": "object",
+      "properties": {
+        "ask": {
+          "description": "The question, in one sentence.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "by": {
+          "$ref": "#/$defs/day"
+        },
+        "why": {
+          "description": "What would be wrong or impossible without the answer.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "otherwise": {
+          "description": "What happens if the answer is no or does not come, such as: Do not send the email.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        }
+      },
+      "required": [
+        "ask",
+        "by",
+        "why",
+        "otherwise"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

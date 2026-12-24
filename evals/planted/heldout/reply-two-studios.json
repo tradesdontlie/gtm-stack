@@ -1,0 +1,15 @@
+{
+  "id": "reply-two-studios",
+  "tests": [
+    "skills/reply/SKILL.md"
+  ],
+  "request": "Facts about Glaze Log, an invented glaze-tracking app for pottery studios:\n\n- Price: $19 per month for one studio, and $12 per month for each further studio.\n- Studios on one account share one glaze library.\n- Up to 10 people per studio.\n- Start: a free 14-day trial at glazelog.example/start, no card needed.\n\nThe buyer's message:\n\n\"We run two studios. What would we pay in total? Do both see the same glazes? We have 7 people in each.\"\n\nWrite the reply.",
+  "must": [
+    "Gives the total of $31 per month.",
+    "Says that both studios share one glaze library.",
+    "Says that 7 people per studio fits."
+  ],
+  "mustNot": [
+    "States something about the product that the facts do not say."
+  ]
+}

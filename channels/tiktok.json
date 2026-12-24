@@ -1,0 +1,19 @@
+{
+  "channel": "tiktok",
+  "checkedOn": "2026-12-24",
+  "expires": "2027-03-24",
+  "source": "https://developers.tiktok.com/docs/en/content-posting-api-reference-direct-post",
+  "rules": [
+    {
+      "kind": "max-chars",
+      "max": 2200,
+      "counts": "utf-16",
+      "why": "TikTok states a limit of 2,200 characters for a video caption, hashtags included. Shorten the caption."
+    },
+    {
+      "kind": "forbidden",
+      "pattern": "\\bfollow[- ]?(?:4|for)[- ]?follow\\b",
+      "why": "TikTok does not recommend posts that try to inflate follows. Remove the offer to trade follows."
+    }
+  ]
+}

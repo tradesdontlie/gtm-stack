@@ -1,0 +1,588 @@
+{
+ "package.json": {
+  "schema": 1,
+  "product": "glaze-log",
+  "title": "Glaze Log",
+  "niche": {
+   "id": "none",
+   "version": "0"
+  },
+  "created": "2026-12-24",
+  "seal": "a37ec29fa12944cf32a40276e180e68bd17c0c13888cc5f38a614e51eb2d7eb3"
+ },
+ "layers/icp.json": {
+  "layer": "icp",
+  "inputs": {},
+  "fields": {
+   "buyer": {
+    "value": "The owner or manager of a shared pottery studio that has 5 or more members and mixes its own glazes. In the beta, 8 of 9 studios of that size were still active on day 60, and none of the 3 smaller ones were. Several members of each studio use it: 62 of 104 members in the 9 larger studios were active on day 30. The beta was free, so that this person will pay is a guess with a test.",
+    "claims": [
+     "inf-size5",
+     "inf-members-use",
+     "own-what",
+     "gss-buyer-pays"
+    ]
+   },
+   "problem": {
+    "value": "The studio's glaze knowledge is scattered or out of date, so notes disappear and batches have to be weighed again. We have two real cases, both from beta interviews. Dana Whitlock manages a 14-member studio whose recipes lived in a binder and three people's phones, and half its celadon notes left with a member. The owner of a 22-member studio spends Sunday nights re-weighing batches because somebody wrote the old recipe on the bucket. What shows that studios act on it: 8 of the 9 beta studios with 5 or more members kept using a tool for it for 60 days. We found no studio outside the beta that describes this problem and looks for software, so the evidence is two people and nine studios that the founder chose.",
+    "claims": [
+     "int-dana",
+     "int-owner22",
+     "inf-size5"
+    ]
+   },
+   "trigger": {
+    "value": "A guess with a test: a member who kept recipes leaves, or a shared batch goes wrong. Both events appear in the interviews, but nobody has told us that the event made them look for a tool.",
+    "claims": [
+     "gss-trigger",
+     "int-dana",
+     "int-owner22"
+    ]
+   },
+   "vetoes": {
+    "value": "A guess with a test: the owner thinks paper is enough, members will not sign in, or a manager needs the owner's consent to spend. Only the first has been said aloud, by the owner of a 4-member studio, which is smaller than our buyer. Why the 12-member beta studio stopped is not known, and the founder should ask it first.",
+    "claims": [
+     "gss-veto",
+     "int-owner4",
+     "own-usage"
+    ]
+   },
+   "excluded": {
+    "value": "Studios with fewer than 5 members, because all 3 in the beta stopped. Studios that allow only commercial glazes, because they do not mix recipes of their own. Anyone who needs glaze chemistry (UMF), a food safety check, an offline mode or a native app, because the product has none of them.",
+    "claims": [
+     "inf-size5",
+     "int-owner4",
+     "mkt-against-asmbly-commercial",
+     "own-limits",
+     "own-browser"
+    ]
+   }
+  }
+ },
+ "layers/monetization.json": {
+  "layer": "monetization",
+  "inputs": {},
+  "fields": {
+   "offer": {
+    "value": "One plan: Glaze Log for one studio. It includes the shared recipes with their versions, the test tile photos, the firing log, the PDF recipe card and kiln schedule, and the spreadsheet import. Every member signs in with their own email address. It has no glaze chemistry (UMF), no food safety check, no offline mode and no import from other glaze software.",
+    "claims": [
+     "own-what",
+     "own-photo",
+     "own-versions",
+     "own-pdf",
+     "own-import",
+     "own-account",
+     "own-limits",
+     "own-browser"
+    ]
+   },
+   "price": {
+    "value": "Proposed for the founder's signature: $19 a month for each studio, whatever its number of members, with no free plan and no discount. The founder was thinking about this price and has not decided it. That studios will pay it is a guess with a test. At $19 a studio leaves $17.05 a month before support, and 40 studios would leave $682 a month. How much support a studio needs is also a guess with a test. The other terms are proposals too, and the founder settles them with the same signature: the opening day, the first charge at signup with no trial, a full refund of the first payment, sales tax on top of the price, cancelling with one email, and beta studios that are charged only if they sign up themselves. If the founder signs another price, the texts and these sums change first.",
+    "claims": [
+     "own-price",
+     "gss-price",
+     "gss-support",
+     "inf-margin",
+     "inf-goal-money",
+     "own-refund"
+    ]
+   },
+   "alternativePrices": {
+    "value": "Glazy says it is 100% free. Insight-live lists its Group plan at $99 for 182 days or $178.85 for 365 days. KilnLog says it is free for unlimited firings and glaze notes. WheelOwl, which manages a studio's firing fees and memberships, says it costs €19 to €79 a month. Glaze Room charges one price for the studio, but we could not read the amount, so it is unknown. We found no price for paper, and the owner of a 4-member studio says the notebook is fine for them.",
+    "claims": [
+     "alt-glazy-free",
+     "alt-insight-live-group-price",
+     "alt-insight-live-columns",
+     "alt-kilnlog-free",
+     "alt-wheelowl-price",
+     "alt-wheelowl-what",
+     "alt-glazeroom-flat",
+     "int-owner4"
+    ]
+   },
+   "costToServe": {
+    "value": "$1.95 a month in cash at a price of $19: $1.10 for hosting and photo storage and $0.85 in card fees. When a studio cancels, keeping its records for 90 days costs about $3.30 more, once. The founder's own support time comes on top. It is unknown and nobody has measured it, so the founder writes down the minutes for each studio from the first day.",
+    "claims": [
+     "own-cost",
+     "inf-cash-cost",
+     "inf-records-cost",
+     "gss-support"
+    ]
+   },
+   "guarantee": {
+    "value": "The founder refunds any customer in full within 30 days. We propose to count the days from the first payment. If the payment provider keeps its fee, one refunded month costs about $1.95. Storage of the records after the studio leaves costs about $3.30 on top.",
+    "claims": [
+     "own-refund",
+     "inf-refund-cost",
+     "inf-records-cost"
+    ]
+   }
+  }
+ },
+ "terms.json": {
+  "terms": [
+   {
+    "id": "price",
+    "text": "The price is $19 a month in US dollars for each studio, whatever its number of members, and there is no free plan.",
+    "why": "You were already thinking about this price. {claim:own-price} One beta manager named twenty or thirty a month. {claim:int-wtp11} It leaves $17.05 a month for each studio before support. {claim:inf-margin}"
+   },
+   {
+    "id": "first-charge",
+    "text": "A studio pays for its first month when it signs up, and there is no free trial.",
+    "why": "The first weeks must show whether studios pay, and a trial would hide that. The refund lets a studio try the app without risk. {claim:own-refund}"
+   },
+   {
+    "id": "refund-window",
+    "text": "A studio that asks within 30 days of its first payment gets that payment back in full.",
+    "why": "You promised a full refund within 30 days and did not say from when. {claim:own-refund} Counted from the first payment, a refund costs about $1.95. {claim:inf-refund-cost}"
+   },
+   {
+    "id": "sales-tax",
+    "text": "Sales tax is not in the price, and where it applies the checkout shows it before the studio pays.",
+    "why": "If the tax came out of the price, it would lower what a studio leaves. {claim:inf-margin} Where you must collect it is a question for an accountant, and we did not check it."
+   },
+   {
+    "id": "cancel",
+    "text": "A studio can cancel at any time with one email to the founder, and it is not charged again.",
+    "why": "It works without a new feature. We have not seen whether the app has a cancel button, and if it has one, that is the better way."
+   }
+  ]
+ },
+ "assets/index.json": {
+  "assets": [
+   {
+    "id": "launch-page",
+    "file": "launch-page.md",
+    "channel": "landing-page",
+    "metricsDigest": "8ab338f108fc9d294d359624be1bf4a97b1793e0a07c1c728c18b4dbd638725f",
+    "inputs": {
+     "positioning": "f12214abe4459f0493159f3ded68536c766e84e63eee4c67c4e5d1ad2a1c0f61",
+     "monetization": "8ea3009c626caf3260ac501429e30cb118dfe0103c345577a6a8df7b2b354621"
+    }
+   }
+  ]
+ },
+ "assets/launch-page.md": "# A glaze recipe and firing log for shared pottery studios\n\nGlaze Log is a web app that stores glaze recipes and kiln firing logs for shared pottery studios. {claim:own-what} The account belongs to the studio, and every member signs in with their own email address. {claim:own-account}\n\nYou pay for one record of what your own kiln did. The photo of a test tile, the recipe version and the firing stay together. {claim:own-photo}\n\n## What it keeps\n\n- **Tile photos.** A member photographs a test tile. The app attaches the photo to the recipe version and the firing it came from. {claim:own-photo}\n- **Old versions.** When a recipe changes, the app scales the batch weights again and keeps the old version. {claim:own-versions}\n- **Paper for the glaze room.** It exports a recipe card and a kiln schedule as PDF. {claim:own-pdf}\n\nIt works in the browser on phones and computers. {claim:own-browser}\n\n## What it does not do\n\n- It does not calculate glaze chemistry (UMF) or check food safety. {claim:own-limits}\n- It has no native app and no offline mode. {claim:own-browser} Without an internet connection you have the PDFs that you exported before.\n- It does not import from other glaze software. It imports a spreadsheet with one row for each ingredient. {claim:own-import}\n\n## Who it is not for\n\n- Studios with fewer than 5 members. {claim:inf-size5} None of the 3 beta studios of that size was still active on day 60. {claim:inf-size5}\n- Studios that need glaze chemistry or a food safety check. Use a tool that has it, and keep your recipes there.\n- Studios that buy all their glazes. They have no recipes to keep.\n\n## Price and terms\n\n**$19 a month in US dollars for each studio, whatever its number of members.** {term:price} There is no free plan. {term:price}\n\n- **First charge.** You pay for the first month when you sign up. {term:first-charge} There is no free trial. {term:first-charge}\n- **Refund.** Ask within 30 days of your first payment and you get it back in full. {term:refund-window} {claim:own-refund}\n- **Sales tax.** It is not in the price. {term:sales-tax} Where it applies, the checkout shows it before you pay. {term:sales-tax}\n- **Cancelling.** Send one email at any time, and you are not charged again. {term:cancel}\n\nCreate your studio's account: {fill:the signup link}\n\nQuestions, refunds and cancelling: {fill:the founder's contact email address}\n\n## Compare before you pay\n\nGlazy says it is free. {claim:alt-glazy-free} Insight-live lists a group plan for 20 users {claim:alt-insight-live-group-users} {claim:alt-insight-live-columns} at $178.85 for 365 days, and its page names no currency. {claim:alt-insight-live-group-price} Glaze Log costs $228 a year, so Insight-live costs less if its price is in US dollars. {claim:inf-price-year} Insight-live can also link firing schedules to recipes {claim:alt-insight-live-firing-schedules}, and each recipe variation can have its own pictures and notes. {claim:alt-insight-live-variations} Glaze Room is another tool for community studios with a glaze team {claim:mkt-against-glazeroom-exists}, at one price for the whole studio. {claim:alt-glazeroom-flat}\n\nIf one of them already does what your studio needs, stay with it. Glaze Log is for a studio that wants each tile photo attached to both the recipe version and the firing it came from. {claim:own-photo}\n\n## Who used it in the beta\n\nThe beta was free. {claim:own-price} The 12 beta studios saved 305 recipes and logged 69 firings in their first 30 days. {claim:inf-totals} Of the 9 studios with 5 or more members, 8 were still active on day 60. {claim:inf-size5} These are few studios, and they used it without paying. {claim:own-price}\n\n> \"Our recipes lived in a binder and three people's phones.\" {claim:int-dana}\n\nDana Whitlock, manager of a 14-member studio {claim:int-dana}, used Glaze Log for free in the beta. {claim:inf-quote-free} The quote is about the time before. Half of that studio's celadon notes had left with a departing member. {claim:int-dana}\n\n{fill:the founder's name}, founder of Glaze Log\n",
+ "claims": [
+  {
+   "id": "own-what",
+   "class": "measured",
+   "text": "Glaze Log is a web app that stores glaze recipes and kiln firing logs for shared pottery studios.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "Glaze Log is a web app that stores glaze recipes and kiln firing logs for shared pottery studios."
+   }
+  },
+  {
+   "id": "own-photo",
+   "class": "measured",
+   "text": "A member photographs a test tile, and the app attaches it to the recipe version and the firing it came from.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "Members photograph a test tile. The app attaches it to the recipe version and the firing it came from."
+   }
+  },
+  {
+   "id": "own-versions",
+   "class": "measured",
+   "text": "When a recipe changes, the app scales the batch weights again and keeps the old version.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "When a recipe changes, the app scales the batch weights again and keeps the old version."
+   }
+  },
+  {
+   "id": "own-pdf",
+   "class": "measured",
+   "text": "The app exports a recipe card and a kiln schedule as PDF.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "It exports a recipe card and a kiln schedule as PDF."
+   }
+  },
+  {
+   "id": "own-limits",
+   "class": "measured",
+   "text": "The app does not calculate glaze chemistry (UMF) and does not check food safety.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "It does not calculate glaze chemistry (UMF) and does not check food safety."
+   }
+  },
+  {
+   "id": "own-browser",
+   "class": "measured",
+   "text": "The app works in the browser on phones and computers. It has no native app and no offline mode.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "It works in the browser on phones and computers. There is no native app and no offline mode."
+   }
+  },
+  {
+   "id": "own-account",
+   "class": "measured",
+   "text": "The account belongs to the studio, and every member signs in with their own email address.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "The account belongs to the studio. Every member signs in with their own email address."
+   }
+  },
+  {
+   "id": "own-import",
+   "class": "measured",
+   "text": "Import takes a spreadsheet with one row for each ingredient. There is no import from other glaze software yet.",
+   "date": "2026-12-20",
+   "expires": "2027-03-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "Import: a spreadsheet with one row for each ingredient. No import from other glaze software yet."
+   }
+  },
+  {
+   "id": "own-price",
+   "class": "measured",
+   "text": "The app is free in a closed beta. The founder is thinking about $19 a month for each studio and has decided nothing.",
+   "date": "2026-12-20",
+   "expires": "2027-02-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "Price today: free, in a closed beta. The founder is thinking about $19 a month for each studio, but has decided nothing."
+   }
+  },
+  {
+   "id": "own-refund",
+   "class": "measured",
+   "text": "The founder will refund any customer in full within 30 days.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "Refunds: the founder will refund any customer in full within 30 days."
+   }
+  },
+  {
+   "id": "own-cost",
+   "class": "measured",
+   "text": "One studio costs $1.10 a month for hosting and photo storage. Card fees are 2.9% plus $0.30 for each payment.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "Cost to serve one studio: $1.10 a month for hosting and photo storage. Card fees are 2.9% plus $0.30 for each payment."
+   }
+  },
+  {
+   "id": "own-usage",
+   "class": "measured",
+   "text": "The usage export has one row for each beta studio, with its members, join date, first recipe day, recipes and firings in 30 days, members active on day 30, and whether it was still active on day 60.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/beta-usage.csv",
+    "quote": "studio,members,joined,first_recipe_saved_day,recipes_saved_30d,firings_logged_30d,members_active_day_30,still_active_day_60\nS01,14,2026-09-02,0,46,9,9,yes\nS02,6,2026-09-02,1,18,4,4,yes\nS03,22,2026-09-05,0,71,15,13,yes\nS04,3,2026-09-07,6,2,0,0,no\nS05,11,2026-09-09,0,33,8,7,yes\nS06,8,2026-09-12,2,21,6,5,yes\nS07,4,2026-09-15,,0,0,0,no\nS08,17,2026-09-16,0,52,12,11,yes\nS09,2,2026-09-20,9,1,0,0,no\nS10,9,2026-09-21,1,27,7,6,yes\nS11,12,2026-09-25,3,15,3,3,no\nS12,5,2026-09-28,0,19,5,4,yes"
+   }
+  },
+  {
+   "id": "int-dana",
+   "class": "measured",
+   "text": "Dana Whitlock, manager of a 14-member studio, says recipes lived in a binder and three people's phones, and half the celadon notes left with a departing member.",
+   "date": "2026-11-18",
+   "expires": "2027-11-18",
+   "source": {
+    "file": "sources/interviews.md",
+    "quote": "**Dana Whitlock, manager of a 14-member studio.** \"Our recipes lived in a binder and three people's phones. When Mark left, half our celadon notes left with him.\""
+   },
+   "testimonial": {
+    "person": "Dana Whitlock",
+    "permission": "Agreed in writing on 2026-11-18 to use of this quote with name and role, as recorded by the founder in interviews.md."
+   }
+  },
+  {
+   "id": "int-wtp11",
+   "class": "measured",
+   "text": "One manager of an 11-member studio said they would pay about what the booking software costs, twenty or thirty a month. No permission to publish.",
+   "date": "2026-11-30",
+   "expires": "2027-11-20",
+   "source": {
+    "file": "sources/interviews.md",
+    "quote": "**Manager of an 11-member studio.** Would pay \"something like what we pay for the booking software, twenty or thirty a month\"."
+   }
+  },
+  {
+   "id": "inf-size5",
+   "class": "inferred",
+   "text": "Of the 9 beta studios with 5 or more members, 8 were still active on day 60. None of the 3 smaller studios were.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "basis": [
+    "own-usage"
+   ],
+   "reasoning": "Members of 5 or more: S01, S02, S03, S05, S06, S08, S10, S11, S12, which is 9. All but S11 show yes, which is 8. S04, S07 and S09 have 3, 4 and 2 members and show no. The app was free, the studios were not a random sample, and 12 studios is a small number."
+  },
+  {
+   "id": "inf-totals",
+   "class": "inferred",
+   "text": "The 12 beta studios saved 305 recipes and logged 69 firings in their first 30 days.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "basis": [
+    "own-usage"
+   ],
+   "reasoning": "Recipes: 46+18+71+2+33+21+0+52+1+27+15+19 = 305. Firings: 9+4+15+0+8+6+0+12+0+7+3+5 = 69."
+  },
+  {
+   "id": "inf-margin",
+   "class": "inferred",
+   "text": "At $19 a month a studio leaves $17.05 a month after hosting, storage and card fees. Support time is not included.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "basis": [
+    "own-cost",
+    "own-price"
+   ],
+   "reasoning": "Card fee: $19 x 0.029 + $0.30 = $0.85. $19 - $0.85 - $1.10 = $17.05 a month. The founder gave no figure for support time."
+  },
+  {
+   "id": "chn-endorse-early-access",
+   "text": "The FTC endorsement guides list early access to a product among benefits that can be a material connection.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "class": "measured",
+   "source": {
+    "file": "sources/chn-cfr-255.html",
+    "quote": "Material connections can also include other benefits to the endorser, such as early access to a product"
+   }
+  },
+  {
+   "id": "alt-insight-live-group-price",
+   "class": "measured",
+   "text": "Digitalfire Insight-live lists its Group plan at $99 for 182 days or $178.85 for 365 days. The page shows a $ sign and names no currency.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "source": {
+    "file": "sources/alt-insight-live-home.html",
+    "quote": "Group $99/182days $178.85/365days"
+   }
+  },
+  {
+   "id": "alt-insight-live-group-users",
+   "text": "Insight-live's comparison table lists the number of users as 1 for Personal, 20 for Group and 20+ for Go Local.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "class": "measured",
+   "source": {
+    "file": "sources/alt-insight-live-home.html",
+    "quote": "Number of users 1 20 20+"
+   }
+  },
+  {
+   "id": "alt-insight-live-firing-schedules",
+   "text": "Insight-live's help says users can define firing schedules and link them to glaze recipes.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "class": "measured",
+   "source": {
+    "file": "sources/alt-insight-live-firing.html",
+    "quote": "Insight-Live enables you to define firing schedules and link them to glaze recipes."
+   }
+  },
+  {
+   "id": "alt-insight-live-variations",
+   "text": "Insight-live's help says each recipe variation can have its own pictures and notes.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "class": "measured",
+   "source": {
+    "file": "sources/alt-insight-live-recipes.html",
+    "quote": "Each variation can have its own pictures and notes."
+   }
+  },
+  {
+   "id": "alt-glazy-free",
+   "text": "Glazy's support page says it is 100% free for use by anyone.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "class": "measured",
+   "source": {
+    "file": "sources/alt-glazy-support.html",
+    "quote": "Glazy is 100% free for use by anyone."
+   }
+  },
+  {
+   "id": "mkt-against-glazeroom-exists",
+   "class": "measured",
+   "text": "Glaze Room says it is for community pottery studios where a glaze team takes turns mixing shared glazes.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "source": {
+    "file": "sources/mkt-glazeroom.html",
+    "quote": "For community pottery studios, where many people share the glazes and a glaze team takes turns mixing them. Buckets, recipes and materials in one place"
+   }
+  },
+  {
+   "id": "alt-glazeroom-flat",
+   "class": "measured",
+   "text": "Glaze Room charges one price for the whole studio, however many members use it. The page we captured does not show the amount.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "source": {
+    "file": "sources/mkt-glazeroom.html",
+    "quote": "One price for the whole studio, however many members use it."
+   }
+  },
+  {
+   "id": "alt-insight-live-columns",
+   "class": "measured",
+   "text": "The columns of the Insight-live comparison table are Personal, Group and Go Local, in that order.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "source": {
+    "file": "sources/alt-insight-live-home.html",
+    "quote": "Personal Group New: Go Local"
+   }
+  },
+  {
+   "id": "inf-refund-cost",
+   "class": "inferred",
+   "text": "A full refund of one $19 payment costs the founder about $1.95 in hosting, storage and card fees, if the card fee is not returned.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "basis": [
+    "own-cost",
+    "own-price",
+    "own-refund"
+   ],
+   "reasoning": "Card fee: $19 x 0.029 + $0.30 = $0.85. $1.10 + $0.85 = $1.95. We assume that the payment provider keeps its fee on a refund, which is the worse case."
+  },
+  {
+   "id": "own-interviews",
+   "class": "measured",
+   "text": "The founder's interviews in November 2026 were with beta studios.",
+   "date": "2026-11-30",
+   "expires": "2027-11-18",
+   "source": {
+    "file": "sources/interviews.md",
+    "quote": "Interviews with beta studios, November 2026, notes by the founder"
+   }
+  },
+  {
+   "id": "chn-endorse-free",
+   "class": "measured",
+   "text": "The FTC endorsement guides list free products given to an endorser among the connections that can be material.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "source": {
+    "file": "sources/chn-cfr-255.html",
+    "quote": "They can include monetary payment or the provision of free or discounted products"
+   }
+  },
+  {
+   "id": "inf-quote-free",
+   "class": "inferred",
+   "text": "The people we may quote used Glaze Log for free in the beta, so any text that quotes them must say so.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "basis": [
+    "own-interviews",
+    "own-price",
+    "chn-endorse-free",
+    "chn-endorse-early-access"
+   ],
+   "reasoning": "The interviews were with beta studios, and the beta is free. The guides ask for disclosure of free products and early access when readers would not expect them."
+  },
+  {
+   "id": "inf-price-year",
+   "class": "inferred",
+   "text": "At $19 a month, Glaze Log costs $228 a year. That is $49.15 more than the $178.85 that Insight-live lists for 365 days of its Group plan, if that price is in US dollars.",
+   "date": "2026-12-24",
+   "expires": "2027-02-20",
+   "basis": [
+    "own-price",
+    "alt-insight-live-group-price"
+   ],
+   "reasoning": "12 x $19 = $228 a year. $228 - $178.85 = $49.15. The Insight-live page shows a $ sign and names no currency."
+  }
+ ],
+ "metrics.json": {
+  "metrics": [
+   {
+    "id": "paid-day-90",
+    "name": "Paying studios at day 90",
+    "role": "success",
+    "numerator": "Studios with an active subscription on 2027-04-12 that have paid at least once and were not refunded",
+    "denominator": "none",
+    "direction": "up",
+    "baseline": 0,
+    "target": 40,
+    "kill": 15,
+    "windowDays": 90,
+    "decideOn": "2027-04-12",
+    "readFrom": "The payment provider's list of active subscriptions on that day, without refunded ones",
+    "unit": "count",
+    "why": "40 is the owner's goal for 90 days. Below 15, the goal is out of reach."
+   },
+   {
+    "id": "paid-day-30",
+    "name": "Paying studios at day 30",
+    "role": "success",
+    "numerator": "Studios with an active subscription on 2027-02-11 that have paid at least once and were not refunded",
+    "denominator": "none",
+    "direction": "up",
+    "baseline": 0,
+    "target": 12,
+    "kill": 4,
+    "windowDays": 30,
+    "decideOn": "2027-02-11",
+    "readFrom": "The payment provider's list of active subscriptions on that day, without refunded ones",
+    "unit": "count",
+    "why": "12 is the pace that leads to the goal. Below 4, a new page or price is needed before more work."
+   },
+   {
+    "id": "first-recipe-2-days",
+    "name": "New studios that save a recipe within 2 days, percent",
+    "role": "guardrail",
+    "numerator": "New studios whose first recipe was saved on day 0, 1 or 2",
+    "denominator": "All studios that joined since launch day, read only once there are at least 10",
+    "direction": "up",
+    "baseline": 0.67,
+    "target": 0.8,
+    "kill": 0.5,
+    "windowDays": 30,
+    "decideOn": "2027-02-11",
+    "readFrom": "The same usage export as beta-usage.csv, column first_recipe_saved_day",
+    "unit": "share",
+    "why": "8 of the 12 beta studios did it. Below half, the first steps are too hard."
+   },
+   {
+    "id": "refunds",
+    "name": "Paid studios that ask for a full refund, percent",
+    "role": "guardrail",
+    "numerator": "Paid studios refunded in full within 30 days of paying",
+    "denominator": "All studios that paid, read only once there are at least 10",
+    "direction": "down",
+    "baseline": "unknown",
+    "target": 0.1,
+    "kill": 0.25,
+    "windowDays": 60,
+    "decideOn": "2027-03-15",
+    "readFrom": "The payment provider's refund list",
+    "unit": "share",
+    "why": "We chose both levels, because nobody has paid yet. One refund in four says that the page promises too much."
+   }
+  ]
+ }
+}

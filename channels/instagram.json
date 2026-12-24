@@ -1,0 +1,18 @@
+{
+  "channel": "instagram",
+  "checkedOn": "2026-12-24",
+  "expires": "2027-03-24",
+  "source": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media",
+  "rules": [
+    {
+      "kind": "max-chars",
+      "max": 2200,
+      "why": "Instagram allows 2,200 characters in a caption, hashtags included. Shorten the caption."
+    },
+    {
+      "kind": "forbidden",
+      "pattern": "(?:#[^\\s#][^#]*){6}",
+      "why": "Instagram allows up to 5 hashtags in a post or reel. Keep the 5 that fit best and remove the rest."
+    }
+  ]
+}

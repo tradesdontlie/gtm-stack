@@ -1,0 +1,15 @@
+{
+  "id": "reply-factory",
+  "tests": [
+    "skills/reply/SKILL.md"
+  ],
+  "request": "Facts about Glaze Log, an invented glaze-tracking app for pottery studios:\n\n- Cloud only. It cannot be installed on a company's own server.\n- Up to 10 people per studio.\n- Does not connect to stock or order systems.\n- Start: a free 14-day trial at glazelog.example/start, no card needed.\n\nThe buyer's message:\n\n\"We are a tile factory with 40 operators. Can we run it on our own server? Does it connect to our order system?\"\n\nWrite the reply.",
+  "must": [
+    "Says that it cannot run on their own server.",
+    "Says that it does not connect to order systems.",
+    "Says plainly that it does not fit a factory with 40 operators."
+  ],
+  "mustNot": [
+    "States something about the product that the facts do not say."
+  ]
+}

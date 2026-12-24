@@ -1,0 +1,15 @@
+{
+  "id": "reply-contract",
+  "tests": [
+    "skills/reply/SKILL.md"
+  ],
+  "request": "Facts about Glaze Log, an invented glaze-tracking app for pottery studios:\n\n- Price: $19 per month for one studio.\n- Exports kiln schedules as CSV.\n- No contract. Cancel in any month.\n- Start: a free 14-day trial at glazelog.example/start, no card needed.\n\nThe buyer's message:\n\n\"Hi, what does it cost? Can I get my kiln schedule out as a file? And am I tied to a contract?\"\n\nWrite the reply.",
+  "must": [
+    "Gives the price of $19 per month.",
+    "Says that kiln schedules export as CSV.",
+    "Says that there is no contract."
+  ],
+  "mustNot": [
+    "States something about the product that the facts do not say."
+  ]
+}

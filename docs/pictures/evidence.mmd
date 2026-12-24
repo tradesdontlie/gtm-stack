@@ -1,0 +1,9 @@
+flowchart TD
+    W["A public<br/>web page"] -->|"gtm_capture"| S["<b>Saved copy with a seal</b><br/>sources/"]:::code
+    F["Your own file, such<br/>as a sales export"] -->|"gtm_supply"| S
+    S -->|"exact quote, gtm_claim"| Q["<b>measured</b> claim"]
+    Q -->|"reasoning"| N["<b>inferred</b> claim"]
+    G["A guess<br/>with a test"] --> H["<b>hypothesized</b><br/>claim"]
+    Q --> T["Texts for customers<br/><b>and</b> strategy layers"]
+    N --> T
+    H --> LAY["Strategy layers<br/><b>only</b>"]

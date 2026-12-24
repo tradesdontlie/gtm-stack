@@ -1,0 +1,9 @@
+flowchart TD
+    A["You type a request"]:::you --> B["<b>Router: gtm-mode</b><br/>picks the kind of job"]
+    B --> C["<b>One playbook</b><br/>the steps for that job"]
+    C --> D["<b>Skills</b><br/>how to do each step"]
+    D --> E["<b>The program</b><br/>saves the work, or refuses it"]:::code
+    E -->|"something is wrong"| D
+    E -->|"every check passes"| F["<b>The brief</b><br/>what you have to decide"]:::code
+    F --> G["You sign, or send it back"]:::you
+    G --> H["A person carries it out"]:::you

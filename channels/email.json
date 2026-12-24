@@ -1,0 +1,18 @@
+{
+  "channel": "email",
+  "checkedOn": "2026-12-24",
+  "expires": "2027-03-24",
+  "source": "https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap103-sec7704.htm",
+  "rules": [
+    {
+      "kind": "required",
+      "pattern": "unsubscribe|\\bopt[- ]?out\\b|\\bstop (?:getting |receiving )?(?:(?:these|our|all|more) )*(?:e-?mails?|messages?|newsletters?)\\b",
+      "why": "US law requires every marketing email to tell people how to stop getting them. Add a line such as \"Unsubscribe: [link]\"."
+    },
+    {
+      "kind": "required",
+      "pattern": "(?:postal|mailing|street|company)[ _-]address|\\bp\\.? ?o\\.? box\\b(?: \\d{1,6}\\b)?|, (?:a[klrz]|c[aot]|d[ce]|fl|ga|hi|i[adln]|k[sy]|la|m[adeinost]|n[cdehjmvy]|o[hkr]|p[ar]|ri|s[cd]|t[nx]|ut|v[at]|w[aivy]),? \\d{5}(?:-\\d{4})?(?=[ .,;)|]*(?:$|\\n|usa?\\b|united states\\b))|(?<![\\d.,$€£])\\b\\d{1,6} (?:(?!(?:on|in|at|of|from|for|near|with|and|off|percent|dollars?|euros?|times)\\b)(?:\\p{L}[\\p{L}.'-]*|\\d{1,3}(?:st|nd|rd|th)) ){0,4}(?:st|street|rd|road|ave|avenue|blvd|boulevard|broadway|ln|lane|dr|drive|way|ct|court|pl|place|pkwy|parkway|hwy|highway|sq|square|ter|terrace|cir|circle)\\b\\.?(?:,? (?:suite|ste\\.?|unit|apt\\.?|floor|room) \\w{1,5})?(?=,? [^\\d$%]{2,40}, (?:a[klrz]|c[aot]|d[ce]|fl|ga|hi|i[adln]|k[sy]|la|m[adeinost]|n[cdehjmvy]|o[hkr]|p[ar]|ri|s[cd]|t[nx]|ut|v[at]|w[aivy]),? \\d{5}(?:-\\d{4})?(?=[ .,;)|]*(?:$|\\n|usa?\\b|united states\\b)))",
+      "why": "US law requires the sender's postal address in every marketing email. Add a line such as \"Postal address: [address]\"."
+    }
+  ]
+}

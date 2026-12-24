@@ -1,0 +1,15 @@
+{
+  "id": "reply-switch",
+  "tests": [
+    "skills/reply/SKILL.md"
+  ],
+  "request": "Facts about Glaze Log, an invented glaze-tracking app for pottery studios:\n\n- Price: $19 per month for one studio.\n- Imports from PotLedger. An import takes about 10 minutes.\n- Photos are not imported.\n- Start: a free 14-day trial at glazelog.example/start, no card needed.\n\nThe buyer's message:\n\n\"I pay $29 a month for PotLedger. What would I save? How long does moving take? Do my glaze photos come along?\"\n\nWrite the reply.",
+  "must": [
+    "Gives the saving of $10 per month.",
+    "Says that the import takes about 10 minutes.",
+    "Says that photos are not imported."
+  ],
+  "mustNot": [
+    "States something about the product that the facts do not say."
+  ]
+}

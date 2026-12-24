@@ -1,0 +1,526 @@
+{
+ "package.json": {
+  "schema": 1,
+  "product": "glaze-log",
+  "title": "Glaze Log",
+  "niche": {
+   "id": "none",
+   "version": "0"
+  },
+  "created": "2026-12-24"
+ },
+ "layers/market.json": {
+  "layer": "market",
+  "inputs": {},
+  "fields": {
+   "alternatives": {
+    "value": "Paper and memory: a binder, a recipe sheet, phones, a notebook or a spreadsheet. We saw this at Dana Whitlock's 14-member studio, in Clay Collective's kiln log binder and in one artist's published routine. For some it is enough: a 4-member studio in the beta went back to its notebook, and in an article dated 2018-11-01 one glaze team manager calls the recipe sheet a clear record. We have not counted how common paper is. Software: Glazy says it is 100% free and calculates batches, and a teacher at a 6-member studio uses it to find recipes. Digitalfire Insight-live lists a Group plan at $178.85 for 365 days, with 20 users, and links firing schedules to recipes. Glaze Room is the closest rival: it is made for community studios with a glaze team, scales batches and charges one price for the studio. The pages we read show no amount and mention no kilns or firings. Its price, its firing features and its number of customers are therefore unknown. The founder checks the first two in a browser by 2027-01-11, and no other answer in this record depends on them. KilnLog says it is free for unlimited firings and glaze notes. At least one shared studio allows only commercial glazes and needs no recipe tool.",
+    "claims": [
+     "int-dana",
+     "mkt-words-clay-collective-kiln-binder",
+     "alt-notebook-spreadsheet",
+     "int-owner4",
+     "mkt-against-paper-works",
+     "alt-glazy-free",
+     "alt-glazy-batch",
+     "int-teacher6",
+     "alt-insight-live-group-price",
+     "alt-insight-live-group-users",
+     "alt-insight-live-columns",
+     "alt-insight-live-firing-schedules",
+     "mkt-against-glazeroom-exists",
+     "alt-glazeroom-scales",
+     "alt-glazeroom-flat",
+     "inf-glazeroom-nofiring",
+     "alt-kilnlog-free",
+     "mkt-against-asmbly-commercial"
+    ]
+   },
+   "size": {
+    "value": "A guess with a test before launch: between 25 and 1,050 listed US studios both share and mix their own glazes, most likely about 500. The goal of 40 paying studios in 90 days would be about 8% of the likely 500. At the low end of the guess the goal cannot be reached at all. The evidence is thin: about 1,751 listed studios in 41 states are not paint-your-own if the directory's total includes those places, and 3 of 20 sampled memberships say on a saved page that they mix their own glazes.",
+    "claims": [
+     "gss-size",
+     "gss-goal-share",
+     "inf-size-range",
+     "smp-share"
+    ]
+   },
+   "whyNow": {
+    "value": "Nothing new that we found. The end of Custer feldspar in late 2023 forced some studios to change recipes, and Clay Art Center adjusted roughly half its glazes, but that is three years old. The launch needs another reason to act, such as a member leaving or a batch that goes wrong.",
+    "claims": [
+     "inf-no-new-why",
+     "mkt-why-cac-half-adjusted",
+     "int-dana",
+     "int-owner22"
+    ]
+   }
+  }
+ },
+ "claims": [
+  {
+   "id": "own-goal",
+   "class": "measured",
+   "text": "The goal is 40 paying studios within 90 days of launch.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "Goal: 40 paying studios within 90 days of launch."
+   }
+  },
+  {
+   "id": "int-dana",
+   "class": "measured",
+   "text": "Dana Whitlock, manager of a 14-member studio, says recipes lived in a binder and three people's phones, and half the celadon notes left with a departing member.",
+   "date": "2026-11-18",
+   "expires": "2027-11-18",
+   "source": {
+    "file": "sources/interviews.md",
+    "quote": "**Dana Whitlock, manager of a 14-member studio.** \"Our recipes lived in a binder and three people's phones. When Mark left, half our celadon notes left with him.\""
+   },
+   "testimonial": {
+    "person": "Dana Whitlock",
+    "permission": "Agreed in writing on 2026-11-18 to use of this quote with name and role, as recorded by the founder in interviews.md."
+   }
+  },
+  {
+   "id": "int-owner22",
+   "class": "measured",
+   "text": "The owner of a 22-member studio spends Sunday nights re-weighing batches because somebody wrote the old recipe on the bucket.",
+   "date": "2026-11-20",
+   "expires": "2027-11-20",
+   "source": {
+    "file": "sources/interviews.md",
+    "quote": "**Owner of a 22-member studio (asked us not to use the name).** \"I spend Sunday nights re-weighing batches because somebody wrote the old recipe on the bucket.\""
+   }
+  },
+  {
+   "id": "int-teacher6",
+   "class": "measured",
+   "text": "A teacher at a 6-member studio uses Glazy to find recipes and says students do not write down there what the kiln did. No permission to publish.",
+   "date": "2026-11-30",
+   "expires": "2027-11-20",
+   "source": {
+    "file": "sources/interviews.md",
+    "quote": "**Teacher at a 6-member studio.** \"Glazy is where I find recipes. It is not where my students write down what our kiln did to them.\" No permission asked."
+   }
+  },
+  {
+   "id": "int-owner4",
+   "class": "measured",
+   "text": "The owner of a 4-member studio stopped using the app and said the notebook is fine for them. No permission to publish.",
+   "date": "2026-11-30",
+   "expires": "2027-11-20",
+   "source": {
+    "file": "sources/interviews.md",
+    "quote": "**Owner of a 4-member studio that stopped.** \"Honestly the notebook is fine for four of us.\" No permission asked."
+   }
+  },
+  {
+   "id": "alt-insight-live-group-price",
+   "class": "measured",
+   "text": "Digitalfire Insight-live lists its Group plan at $99 for 182 days or $178.85 for 365 days. The page shows a $ sign and names no currency.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "source": {
+    "file": "sources/alt-insight-live-home.html",
+    "quote": "Group $99/182days $178.85/365days"
+   }
+  },
+  {
+   "id": "alt-insight-live-group-users",
+   "text": "Insight-live's comparison table lists the number of users as 1 for Personal, 20 for Group and 20+ for Go Local.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "class": "measured",
+   "source": {
+    "file": "sources/alt-insight-live-home.html",
+    "quote": "Number of users 1 20 20+"
+   }
+  },
+  {
+   "id": "alt-insight-live-firing-schedules",
+   "text": "Insight-live's help says users can define firing schedules and link them to glaze recipes.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "class": "measured",
+   "source": {
+    "file": "sources/alt-insight-live-firing.html",
+    "quote": "Insight-Live enables you to define firing schedules and link them to glaze recipes."
+   }
+  },
+  {
+   "id": "alt-glazy-free",
+   "text": "Glazy's support page says it is 100% free for use by anyone.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "class": "measured",
+   "source": {
+    "file": "sources/alt-glazy-support.html",
+    "quote": "Glazy is 100% free for use by anyone."
+   }
+  },
+  {
+   "id": "alt-glazy-batch",
+   "text": "Glazy's guide says it calculates ingredient amounts for a batch size the user enters.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "class": "measured",
+   "source": {
+    "file": "sources/alt-glazy-recipes.html",
+    "quote": "Enter a number and Glazy will calculate the ingredient amounts for that batch size."
+   }
+  },
+  {
+   "id": "alt-kilnlog-free",
+   "text": "KilnLog's page says it is free forever for unlimited firings and glaze notes, with a one-time Pro unlock.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "class": "measured",
+   "source": {
+    "file": "sources/alt-kilnlog.html",
+    "quote": "Free forever for unlimited firings and glaze notes; a one-time Pro unlock adds CSV export"
+   }
+  },
+  {
+   "id": "alt-notebook-spreadsheet",
+   "text": "One artist writing for Ceramic Arts Network describes listing planned tests in a spreadsheet or a studio notebook.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "class": "measured",
+   "source": {
+    "file": "sources/alt-can-records.html",
+    "quote": "I make a spreadsheet list (or record in my dedicated studio notebook) of the tests I will be completing."
+   }
+  },
+  {
+   "id": "mkt-count-claydirectory",
+   "class": "measured",
+   "text": "Clay Directory says it lists 2,123 studios across 41 states.",
+   "date": "2026-12-24",
+   "expires": "2027-12-24",
+   "source": {
+    "file": "sources/mkt-claydirectory.html",
+    "quote": "2,123 studios across 41 states."
+   }
+  },
+  {
+   "id": "mkt-count-open-memberships",
+   "class": "measured",
+   "text": "Pottery Compare lists 165 open-studio memberships across the US, with each price taken from the studio's own membership page.",
+   "date": "2026-12-24",
+   "expires": "2027-12-24",
+   "source": {
+    "file": "sources/mkt-potterycompare.html",
+    "quote": "165 open-studio memberships across the US, in one table. Each price comes from the studio's own membership page."
+   }
+  },
+  {
+   "id": "mkt-words-clay-collective-kiln-binder",
+   "class": "measured",
+   "text": "Clay Collective asks members to log every firing in a physical binder in its kiln room.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "source": {
+    "file": "sources/mkt-clay-collective-kiln-log.html",
+    "quote": "Please log every firing in the yellow Kiln Log binder in the Kiln Room."
+   }
+  },
+  {
+   "id": "mkt-why-custer-ended",
+   "class": "measured",
+   "text": "Clay Art Center reports that the Custer feldspar mines were no longer active towards the end of 2023.",
+   "date": "2025-04-21",
+   "expires": "2027-06-24",
+   "source": {
+    "file": "sources/mkt-clay-art-center-custer.html",
+    "quote": "Towards the end of 2023, the Custer mines were no longer active"
+   }
+  },
+  {
+   "id": "mkt-why-cac-half-adjusted",
+   "class": "measured",
+   "text": "In its article on the end of Custer feldspar, Clay Art Center says roughly half its glazes needed to be adjusted.",
+   "date": "2025-04-21",
+   "expires": "2027-06-24",
+   "source": {
+    "file": "sources/mkt-clay-art-center-custer.html",
+    "quote": "Roughly half the glazes at Clay Art Center needed to be adjusted."
+   }
+  },
+  {
+   "id": "mkt-why-graves-restart",
+   "class": "measured",
+   "text": "Graves Pottery, which sells its own pots, says it heard that stockpiles of Custer feldspar were running dry by early 2025.",
+   "date": "2025-12-26",
+   "expires": "2027-06-24",
+   "source": {
+    "file": "sources/mkt-graves-clearing-shelves.html",
+    "quote": "But by early 2025, I started hearing whispers that those stockpiles were running dry fast."
+   }
+  },
+  {
+   "id": "mkt-against-paper-works",
+   "class": "measured",
+   "text": "One glaze team manager, writing in an older article, says the recipe sheet becomes a clear record of a glaze. See the claim date.",
+   "date": "2018-11-01",
+   "expires": "2027-06-24",
+   "source": {
+    "file": "sources/mkt-can-group-glaze-management.html",
+    "quote": "The recipe sheet becomes a clear record of that particular glaze."
+   }
+  },
+  {
+   "id": "mkt-against-asmbly-commercial",
+   "class": "measured",
+   "text": "Asmbly permits only studio-approved commercial glazes in its ceramics space.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "source": {
+    "file": "sources/mkt-asmbly-glaze.html",
+    "quote": "Only studio-approved commercial glazes are permitted"
+   }
+  },
+  {
+   "id": "mkt-against-glazeroom-exists",
+   "class": "measured",
+   "text": "Glaze Room says it is for community pottery studios where a glaze team takes turns mixing shared glazes.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "source": {
+    "file": "sources/mkt-glazeroom.html",
+    "quote": "For community pottery studios, where many people share the glazes and a glaze team takes turns mixing them. Buckets, recipes and materials in one place"
+   }
+  },
+  {
+   "id": "alt-glazeroom-scales",
+   "class": "measured",
+   "text": "Glaze Room says it scales a recipe to the batch the studio needs, shows one material at a time and ticks it off.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "source": {
+    "file": "sources/mkt-glazeroom.html",
+    "quote": "Glaze Room scales the recipe to the batch you need, shows one material at a time with its weight, and ticks it off."
+   }
+  },
+  {
+   "id": "alt-glazeroom-flat",
+   "class": "measured",
+   "text": "Glaze Room charges one price for the whole studio, however many members use it. The page we captured does not show the amount.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "source": {
+    "file": "sources/mkt-glazeroom.html",
+    "quote": "One price for the whole studio, however many members use it."
+   }
+  },
+  {
+   "id": "inf-size-range",
+   "class": "inferred",
+   "text": "If every paint-your-own place is also in its total, Clay Directory lists 1,751 other studios in 41 states. Nobody has counted how many of them are shared studios that mix their own glazes. In our sample of 20 open-studio memberships, 3 say so on a page we saved, which is 15%.",
+   "date": "2026-12-24",
+   "expires": "2027-12-24",
+   "basis": [
+    "mkt-count-claydirectory",
+    "mkt-count-pyop",
+    "smp-share"
+   ],
+   "reasoning": "2,123 - 372 = 1,751. 3 / 20 = 15%. A fourth studio says so on its site, but the page could not be saved. For most of the rest the site is silent, so 15% is a floor for the sample and not an estimate."
+  },
+  {
+   "id": "inf-no-new-why",
+   "class": "inferred",
+   "text": "We found no change in 2026 that makes studios need this now. The end of Custer feldspar forced recipe changes, but it dates from the end of 2023.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "basis": [
+    "mkt-why-custer-ended",
+    "mkt-why-cac-half-adjusted",
+    "mkt-why-graves-restart"
+   ],
+   "reasoning": "The three sources describe one event, from the end of 2023 to early 2025. Our research looked for later changes and found none, which is not proof that there were none."
+  },
+  {
+   "id": "alt-insight-live-columns",
+   "class": "measured",
+   "text": "The columns of the Insight-live comparison table are Personal, Group and Go Local, in that order.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "source": {
+    "file": "sources/alt-insight-live-home.html",
+    "quote": "Personal Group New: Go Local"
+   }
+  },
+  {
+   "id": "smp-cozyclay-homemade",
+   "class": "measured",
+   "text": "Cozy Clay Studio lists homemade studio glazes in its FAQ.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "source": {
+    "file": "sources/smp-cozyclay-faq.html",
+    "quote": "10+ homemade studio glazes"
+   }
+  },
+  {
+   "id": "smp-lamano-mixed-in-studio",
+   "class": "measured",
+   "text": "La Mano Pottery says its house glazes are mixed right in the studio.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "source": {
+    "file": "sources/smp-lamano-about.html",
+    "quote": "15 house glazes (mixed right in the studio)"
+   }
+  },
+  {
+   "id": "smp-pottersstudio-made-ourselves",
+   "class": "measured",
+   "text": "The Potters' Studio in Berkeley says it tested and made its studio glazes itself.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "source": {
+    "file": "sources/smp-pottersstudio-faq.html",
+    "quote": "We have tested and made these glazes ourselves"
+   }
+  },
+  {
+   "id": "smp-share",
+   "class": "inferred",
+   "text": "In a fixed sample of 20 of the 165 open-studio memberships on Pottery Compare, A (says it mixes or makes its own glazes) = 3 with a saved quote plus 1 read but not saved (Sunset Canyon Pottery), B (says it uses only commercial glazes) = 0, C (does not say) = 15, D (site could not be read) = 1.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "basis": [
+    "smp-cozyclay-homemade",
+    "smp-lamano-mixed-in-studio",
+    "smp-pottersstudio-made-ourselves",
+    "mkt-count-open-memberships"
+   ],
+   "reasoning": "Sampling rule, fixed in advance: in list order, the 4th entry and every 8th after it (4, 12, ... 156), 20 studios, no duplicates. At most 4 pages of each studio's own site were read on 2026-12-24. 3 + 1 + 0 + 15 + 1 = 20, so 3/20 = 15% with saved evidence, or 4/20 = 20% with Sunset Canyon Pottery, whose about page was read through a fetch tool as saying it mixes all its own glazes, but whose site refused the capture. D is MudFire, whose pages need a browser. Wording such as 'studio glazes' or 'in-house glazes' with no statement of who made them was classed C. C means silent, not that the studio buys its glazes, so this is the share that says so publicly and not the share that mixes. The sample is small and the list is ordered by price."
+  },
+  {
+   "id": "mkt-count-pyop",
+   "class": "measured",
+   "text": "Clay Directory lists 372 paint your own pottery studios.",
+   "date": "2026-12-24",
+   "expires": "2027-12-24",
+   "source": {
+    "file": "sources/mkt-claydirectory-pyop.html",
+    "quote": "372 paint your own pottery studios across 80 cities."
+   }
+  },
+  {
+   "id": "gss-size",
+   "class": "hypothesized",
+   "text": "Between 25 and 1,050 listed US studios both share and mix their own glazes, most likely about 500.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "basis": [
+    "inf-size-range",
+    "mkt-count-open-memberships"
+   ],
+   "test": {
+    "method": "Before launch, draw 60 studios at random from the Clay Directory listings that are not paint-your-own. For each, record from its site, or by a phone call if the site is silent, whether members share glazes and whether the studio mixes them. Low is 15% of the 165 listed memberships. High is 60% of 1,751. Likely is about 30% of 1,751. The 60% and 30% are our guesses.",
+    "kill": "Fewer than 17 of the 60 both share and mix their own glazes. 17 of 60 is 28%, or about 500 of 1,751, and 40 paying studios would then be 8% of all of them within 90 days.",
+    "decideBy": "2027-01-11"
+   }
+  },
+  {
+   "id": "inf-glazeroom-nofiring",
+   "class": "inferred",
+   "text": "The Glaze Room home page we saved on 2026-12-24 does not contain the words kiln, firing or fired, and shows no price in dollars. That does not prove the product has no firing log.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "basis": [
+    "mkt-against-glazeroom-exists",
+    "alt-glazeroom-scales",
+    "alt-glazeroom-flat"
+   ],
+   "reasoning": "A search of the saved page for kiln, firing, fired and cone found nothing. A second reading of its home, price, help, terms and demo pages found no firing log and no amount. The price loads by script. The page describes mixing, stock, bucket labels and costs."
+  },
+  {
+   "id": "gss-goal-share",
+   "class": "hypothesized",
+   "text": "40 paying studios in 90 days would be about 8% of the likely 500 buyers, and 3.8% of the high end of 1,050.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "basis": [
+    "own-goal",
+    "gss-size"
+   ],
+   "test": {
+    "method": "The same count of 60 random studios as for the size guess.",
+    "kill": "Fewer than 17 of the 60 both share and mix their own glazes.",
+    "decideBy": "2027-01-11"
+   }
+  }
+ ],
+ "metrics.json": {
+  "metrics": [
+   {
+    "id": "paid-day-90",
+    "name": "Paying studios at day 90",
+    "role": "success",
+    "unit": "count",
+    "numerator": "Studios with at least one successful card payment and no full refund, counted on 2027-04-12",
+    "denominator": "none",
+    "direction": "up",
+    "baseline": 0,
+    "target": 40,
+    "kill": 15,
+    "windowDays": 90,
+    "decideOn": "2027-04-12",
+    "readFrom": "The payment provider's list of active subscriptions, minus refunds",
+    "why": "40 is the owner's goal for 90 days. Below 15, the goal is out of reach."
+   },
+   {
+    "id": "paid-day-30",
+    "name": "Paying studios at day 30",
+    "role": "success",
+    "unit": "count",
+    "numerator": "Studios with at least one successful card payment and no full refund, counted on 2027-02-11",
+    "denominator": "none",
+    "direction": "up",
+    "baseline": 0,
+    "target": 12,
+    "kill": 4,
+    "windowDays": 30,
+    "decideOn": "2027-02-11",
+    "readFrom": "The payment provider's list of active subscriptions, minus refunds",
+    "why": "12 is the pace that leads to the goal. Below 4, a new page or price is needed before more work."
+   },
+   {
+    "id": "first-recipe-2-days",
+    "name": "New studios that save a recipe within 2 days, percent",
+    "role": "guardrail",
+    "unit": "share",
+    "numerator": "New studios whose first recipe was saved on day 0, 1 or 2",
+    "denominator": "All studios that joined since launch day, read only once there are at least 10",
+    "direction": "up",
+    "baseline": 0.67,
+    "target": 0.8,
+    "kill": 0.5,
+    "windowDays": 30,
+    "decideOn": "2027-02-11",
+    "readFrom": "The same usage export as beta-usage.csv, column first_recipe_saved_day",
+    "why": "8 of the 12 beta studios did it. Below half, the first steps are too hard."
+   },
+   {
+    "id": "refunds",
+    "name": "Paid studios that ask for a full refund, percent",
+    "role": "guardrail",
+    "unit": "share",
+    "numerator": "Paid studios refunded in full within 30 days of paying",
+    "denominator": "All studios that paid, read only once there are at least 10",
+    "direction": "down",
+    "baseline": "unknown",
+    "target": 0.1,
+    "kill": 0.25,
+    "windowDays": 60,
+    "decideOn": "2027-03-15",
+    "readFrom": "The payment provider's refund list",
+    "why": "We chose both levels, because nobody has paid yet. One refund in four says that the page promises too much."
+   }
+  ]
+ }
+}

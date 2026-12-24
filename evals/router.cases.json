@@ -1,0 +1,491 @@
+{
+  "pass": {
+    "pick": 0.9,
+    "start": 0.9
+  },
+  "cases": [
+    {
+      "request": "Our neighborhood bakery just perfected a frozen bake-at-home croissant box and we haven't done a single thing to sell it yet—need the full plan from naming, pricing, and website copy all the way through getting our first local and online orders.",
+      "job": "launch",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "just filmed my 6-week watercolor course for retirees—zero audience, no site, no ads yet. need the whole push from pricing to first paid students",
+      "job": "launch",
+      "level": "normal",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "Founders just approved the $40k seed budget for our countertop commercial dough sheeter—nothing's written or priced yet, we need the whole soup-to-nuts push built out from buyer positioning and dealer sheets through landing page copy and first trade ads.",
+      "job": "launch",
+      "level": "hard",
+      "confusedWith": "release",
+      "why": "Leadership only approved the budget, so the entire go-to-market plan and collateral still need to be built from scratch."
+    },
+    {
+      "request": "We're looking at getting into senior-dog joint chews—can you map out who the main brands are, how pet owners choose between them, and what prices they charge? Just give me the findings doc, no ads or copy.",
+      "job": "market-intel",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "need a quick rundown on solar-farm drone inspection in the southwest—who already sells to utilities, how procurement picks vendors, ballpark rates. notes only, no slides or outreach",
+      "job": "market-intel",
+      "level": "normal",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "Our plumbing dispatch app team is kicking around adding offline sync next year—before anyone talks roadmaps, give me a straight dossier on which other field-service tools already support offline mode, what plumbers complain about on Reddit, and what tiers charge for it; hold off on any pitch decks or copy.",
+      "job": "market-intel",
+      "level": "hard",
+      "confusedWith": "demand-validation",
+      "why": "It asks for an overview of existing rivals, complaints, and pricing with no collateral rather than testing pull for a proposed feature."
+    },
+    {
+      "request": "got a $320 stereo tape-delay guitar pedal sketched out—can we throw up a dummy buy button and small waitlist first to see if players actually bite without paying for circuit molds?",
+      "job": "demand-validation",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "thinking of turning our back warehouse into soundproof podcast booths at $75/hr, can we float a quick landing page to local creators and see if folks actually try to book slots so we don't sink $60k into drywall for an empty room",
+      "job": "demand-validation",
+      "level": "normal",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "Our yoga app team is itching to add a $29/mo live prenatal pass and put two headline variants on a fake checkout page to cold traffic—honestly either headline is fine, we just need to see if expecting moms actually pull out a card so we know the pass is worth coding.",
+      "job": "demand-validation",
+      "level": "hard",
+      "confusedWith": "message-test",
+      "why": "The goal is proving real willingness to pay via a fake checkout prior to coding, not picking a winning headline."
+    },
+    {
+      "request": "demo bookings on our dental software site fell off a cliff last quarter even tho traffic is flat—people hit pricing and vanish, figure out why",
+      "job": "funnel-diagnosis",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "since we opened online subscriptions for our baby puree boxes 5 months ago, parents add a starter pack to cart and bounce at shipping—conversion has been stuck under 0.5% from day one, trace where we're losing them",
+      "job": "funnel-diagnosis",
+      "level": "normal",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "Our industrial pump search ads are spending steadily and driving solid engineering traffic to the spec sheet page, yet RFQ submissions have slid from 90 a month in October down to 41 in March—dig into the step-by-step path and trace where engineers are bailing.",
+      "job": "funnel-diagnosis",
+      "level": "hard",
+      "confusedWith": "live-forensics",
+      "why": "Active ads and traffic are steady; the problem is a multi-month conversion decline between visits and quote requests."
+    },
+    {
+      "request": "SOS—our emergency AC repair search ads started at 7am, already burned $1,100 in 3 hrs with zero phone calls!! jump in asap and see what's breaking",
+      "job": "live-forensics",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "hey our ceramic tableware studio's holiday promo email blast just went out to 40k subscribers and people are replying that the discount code throws an error and the TikTok ad link 404s, need urgent triage while traffic is pouring in",
+      "job": "live-forensics",
+      "level": "normal",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "Checkout conversion on our bookkeeping course has sat at a steady 6% all year, then at 10:15 this morning orders fell to zero while Meta ads blew through $850 in ninety minutes—jump in urgently and track down what snapped.",
+      "job": "live-forensics",
+      "level": "hard",
+      "confusedWith": "funnel-diagnosis",
+      "why": "Historical conversion was healthy; this is an urgent mid-flight breakdown happening today while ad budget burns."
+    },
+    {
+      "request": "60-day retention on our sleep ring app hovers around 38%, want a steady biweekly experiment loop to keep nudging it toward 55%",
+      "job": "optimize-metric",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "average order value on our artisan hot sauce store is decent at $34, nothing broke, i just want a repeatable sprint loop tweaking bundles and upsells every month so we keep pushing that cart size closer to $50",
+      "job": "optimize-metric",
+      "level": "normal",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "We want to rotate through fresh onboarding nudges, push notifications, and checklist copy in our language-learning app on a steady two-week cadence so our 7-day lesson completion keeps climbing from 42% up toward 60%.",
+      "job": "optimize-metric",
+      "level": "hard",
+      "confusedWith": "message-test",
+      "why": "Instead of comparing candidate copy variants, it sets up an ongoing iterative cycle to lift a single completion KPI."
+    },
+    {
+      "request": "we're paying $890 in ads just to book a single demo for our fleet-tracking software—killing our payback, gotta slash what each lead runs us",
+      "job": "unit-cost",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "our instagram cpa for the $42 lion's mane mushroom kit jumped to $68 this month, completely upside down on margin, gotta figure out how to bring down what each customer acquisition sets us back",
+      "job": "unit-cost",
+      "level": "normal",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "Our Google Ads for custom orthotics are burning $18k a month—clicks and orders come in like clockwork every day, trouble is we're paying $290 to land a $220 insole sale and bleeding cash on every customer, help us cut what each new buyer sets us back.",
+      "job": "unit-cost",
+      "level": "hard",
+      "confusedWith": "live-forensics",
+      "why": "The ads are delivering steady clicks and orders; the actual issue is an unsustainable acquisition expense per customer."
+    },
+    {
+      "request": "same time-tracking app under the hood, zero feature edits, but freelancers arent biting—help us recast it as a billable-hours shield for small law firms",
+      "job": "reposition",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "our cedar backyard greenhouses havent changed in design at all, yet folks keep lumping us in with cheap plastic garden sheds—need a story rebrand so homeowners see them as year-round outdoor dining rooms",
+      "job": "reposition",
+      "level": "normal",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "Sales keeps tossing around fresh taglines for our cloud backup tool, which feels like lipstick—the software under the hood is untouched, what we really need is to stop pitching cheap IT storage altogether and recast the whole offer as ransomware recovery for regional hospitals.",
+      "job": "reposition",
+      "level": "hard",
+      "confusedWith": "message-test",
+      "why": "It rejects minor tagline tweaks in favor of overhauling the entire strategic angle for an unchanged software offering."
+    },
+    {
+      "request": "torn between two headlines for our CPA prep page ('Pass all 4 first try' vs 'Study 45 mins/night, keep weekends')—split-run them and see what converts higher",
+      "job": "message-test",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "our outreach team keeps arguing over whether parent Facebook ads for our speech therapy clinics should lead with insurance coverage or zero waitlists—split the audience and measure what hook actually books more consults",
+      "job": "message-test",
+      "level": "normal",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "Our industrial valve brand is sticking with the exact same refinery audience and catalog, but reps have three competing angles for the Q2 email push—fast lead times, corrosion lifespan, or US-made steel—set up a split experiment so we see what angle actually gets plant managers replying.",
+      "job": "message-test",
+      "level": "hard",
+      "confusedWith": "reposition",
+      "why": "Audience and strategic identity stay fixed; the goal is empirically comparing three pitch hooks to find the winner."
+    },
+    {
+      "request": "legal cleared updated pricing and privacy wording for our HR compliance app last week—audit our site, G2, and Google Ads so no old lines are still public",
+      "job": "message-parity",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "we locked the final dermatologist-claim wording and refund guarantee for our vegan skincare line in the master sheet yesterday—check our Shopify pages, Amazon bullets, and checkout emails to make sure nothing public drifted from the signed version",
+      "job": "message-parity",
+      "level": "normal",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "Just noticed a running Instagram ad for our craft brewery's mug club still promises a free growler—tracking and checkout are totally fine, please sweep every active social ad, homepage banner, and welcome email against legal's locked copy doc from Tuesday to catch any lingering discrepancies.",
+      "job": "message-parity",
+      "level": "hard",
+      "confusedWith": "live-forensics",
+      "why": "Nothing is malfunctioning in ad delivery or checkout; the task is checking all public channels against legal's signed copy doc."
+    },
+    {
+      "request": "dont wanna open our knee-rehab PT app to everyone day one—plan a 15-clinic invite pilot in May, US public access in Sept, employer wellness Q1",
+      "job": "phased-rollout",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "for our dual-boiler commercial espresso grinder we wanna go step by step: early access for 20 partner roasteries first, open US cafe orders in October, followed by hotel chains and Europe next spring—put that staged plan together",
+      "job": "phased-rollout",
+      "level": "normal",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "Got three big milestones on the calendar for our pediatric dental scheduling add-on—April invite-only pilot for 20 Texas offices, July general availability across the US, and November growth into Canada and the UK—map out the gates and transition plan across all three stages.",
+      "job": "phased-rollout",
+      "level": "hard",
+      "confusedWith": "launch-queue",
+      "why": "All three calendar milestones are sequential stages for one single add-on moving from pilot to general availability to new regions."
+    },
+    {
+      "request": "our Q4 campus bike-share plan is ~85% written in Notion, just missing risks, budget math, and tighter KPIs—fill the blanks so it's solid for review",
+      "job": "brief-to-ready",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "ive written most of the gtm write-up for our architectural outdoor sconce collection, still a couple TBDs and weak rival notes sitting in there—tighten up the rough spots so nothing looks half-baked",
+      "job": "brief-to-ready",
+      "level": "normal",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "Execs expect our Q3 contractor-channel proposal for the low-VOC specialty paint line on Monday morning, and the Notion doc is mostly written except the pricing math, risk table, and four TBDs are still half-baked—tighten those up and close the gaps before we put it in front of anyone.",
+      "job": "brief-to-ready",
+      "level": "hard",
+      "confusedWith": "launch-brief",
+      "why": "The proposal is not yet being routed for sign-off because open TBDs and rough sections must be completed first."
+    },
+    {
+      "request": "pricing, ads, timeline, and risks for our kids' robotics camp are all done—bundle the review kit and send it to the founders for greenlight",
+      "job": "launch-brief",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "we wrapped up the whole spring rollout doc, budget, and retailer deck for our camera bird feeder—put the full dossier together and send it upstairs to the exec committee so they can give us the official go/no-go",
+      "job": "launch-brief",
+      "level": "normal",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "Every last TBD in our veterinary telemedicine plan is closed out and the creative, timeline, and pricing sheet are finalized—assemble the whole dossier with an executive summary and route it to the partners for their go/no-go stamp.",
+      "job": "launch-brief",
+      "level": "hard",
+      "confusedWith": "brief-to-ready",
+      "why": "All open gaps are already closed; the task is assembling the completed materials and routing them for formal sign-off."
+    },
+    {
+      "request": "board greenlit our fall espresso wholesale push this morning—execute the whole checklist, publish the pages, flip ads on, send cafe emails",
+      "job": "release",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "leadership rubber-stamped our new ergonomic mesh-chair bundle yesterday with zero edits, time to put the locked plan into motion and ship every email, ad, and store banner on schedule",
+      "job": "release",
+      "level": "normal",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "Our nationwide debut for the tofu cat-litter subscription kicks off Tuesday across Shopify, influencer drops, and paid social—the founders greenlit the entire plan and copy deck last Friday, now we need someone to execute every item on the checklist on time.",
+      "job": "release",
+      "level": "hard",
+      "confusedWith": "launch",
+      "why": "Strategy, copy, and timing are already finalized and greenlit; only executing the approved checklist remains."
+    },
+    {
+      "request": "got 4 course cohorts (Python, SQL, Excel, PowerBI) debuting April–June on the same email list and editor—coordinate all four schedules so dates dont clash",
+      "job": "launch-queue",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "my cycling gear brand is dropping a rain jacket, handlebar bag, and clip-in shoe within 6 weeks of each other—keep all three parallel tracks lined up on one shared calendar so promos and stock drops dont step on each other",
+      "job": "launch-queue",
+      "level": "normal",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "We've got three staggered waves hitting Q2—May 5 for our ultralight tent, May 26 for the insulated sleeping pad, and June 16 for the pocket camp stove—all pulling from the same tiny design crew and email list, help us coordinate the three tracks together so promos and deadlines don't collide.",
+      "job": "launch-queue",
+      "level": "hard",
+      "confusedWith": "phased-rollout",
+      "why": "Rather than stages of a single product, these are three distinct items coordinated in parallel across shared resources."
+    },
+    {
+      "request": "kick off an overnight sweep of marine-electronics forums hands-free—keep logging until you have 35 verified sonar quotes or hit 4 hours, then stop and summarize",
+      "job": "research-run",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "set up an automated overnight crawl on EU lab-pipette distributors—no need to ping me while it goes, keep pulling specs and wholesale minimums until we've got 25 confirmed German vendors or 100 sources checked, whichever hits first",
+      "job": "research-run",
+      "level": "normal",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "Looking for distributor pricing and buyer reviews on commercial laundry machines across the Midwest, zero slide decks needed—kick it off overnight hands-free and keep gathering until you hit 40 verified quotes or a six-hour cutoff, then wrap up with the table.",
+      "job": "research-run",
+      "level": "hard",
+      "confusedWith": "market-intel",
+      "why": "Although it asks for market data with no decks, it specifies a hands-free autonomous loop with a concrete stopping threshold."
+    },
+    {
+      "request": "we parked our cold-chain freight outreach in Nov when our lead went on leave—reopen that folder, see where she left off, and keep moving from there",
+      "job": "pickup",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "haven't touched our construction-estimating software battlecards since 2024—comb thru those old docs and flag every benchmark, rival price, or ROI stat that's gone rusty before we reuse any of it",
+      "job": "pickup",
+      "level": "normal",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "Our B2B payroll battlecards and enterprise outreach drafts have been sitting untouched in Drive since we iced that push eight months back—sweep through those dusty internal docs to flag pricing stats and compliance assertions that aged out, and get the thread moving again from where Dana left off.",
+      "job": "pickup",
+      "level": "hard",
+      "confusedWith": "message-parity",
+      "why": "It resumes a shelved internal workspace and checks aged facts rather than auditing public channels against signed copy."
+    },
+    {
+      "request": "customs held up our French brie shipment so put the holiday cheese-club push on ice—save draft states, log open items, shut it down neatly for later",
+      "job": "pause",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "hold everything on the warehouse forklift-leasing promo, vp just froze Q2 budget—wrap up what's in flight, note every vendor handoff and draft state, and park the project gracefully until fall",
+      "job": "pause",
+      "level": "normal",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "Our residential solar installer Meta promos are still active today, though our supplier just ran short on panels so we have to shelve the whole spring push for now—shut off the live spend, save every open draft and agency note, and document exact status so we can resume in August.",
+      "job": "pause",
+      "level": "hard",
+      "confusedWith": "live-forensics",
+      "why": "Nothing is broken in the active ads; the request is an intentional, orderly wind-down and state handoff due to low stock."
+    },
+    {
+      "request": "lots of indie board-game Kickstarter clients lately—build a reusable tabletop crowdfunding add-on for our workflow library with pledge tiers, stretch goals, and PledgeManager timing",
+      "job": "author-a-module",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "our current SaaS onboarding extension doesn't cover HIPAA BAA checklists or clinic-IT security reviews—update that specialized component so our team gets those healthcare steps automatically on med-tech accounts",
+      "job": "author-a-module",
+      "level": "normal",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "We've been signing boutique wineries every month and every single one trips over state-by-state direct-to-consumer liquor shipping laws—let's build a reusable DTC-wine specialization add-on for our internal toolkit with compliance checkpoints and club-tier templates we can reuse on every future winery client.",
+      "job": "author-a-module",
+      "level": "hard",
+      "confusedWith": "launch",
+      "why": "Instead of taking one winery product to market, it creates a reusable vertical add-on for the internal toolkit."
+    },
+    {
+      "request": "Can you rewrite our weekend shift schedule for four seamstresses at the bridal shop so nobody works two Sundays in a row?",
+      "job": "none",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "front desk printer at our pickleball club keeps jamming on cardstock, how do i clean the rollers?",
+      "job": "none",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "write a short thank-you note to the retired teacher who donated 6 boxes of sci-fi paperbacks to our bookstore",
+      "job": "none",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "We need three catering lunch ideas for 22 lawn-crew leads coming in for Friday's safety refresher, ideally gluten-free friendly and under $15 a head.",
+      "job": "none",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "Reconcile our Q1 Stripe payouts against QuickBooks for our vintage watch store—three customer refunds and a $450 customs duty on a Seiko import aren't lining up.",
+      "job": "none",
+      "level": "normal",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "Review the liability waiver and damage-deposit clause in our campervan rental agreement to make sure customers are responsible for gravel-road windshield cracks.",
+      "job": "none",
+      "level": "normal",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "Our podcast hosting checkout started throwing HTTP 502 errors right after we turned on the spring promo—ads and UTM tracking are totally fine, I need you to patch the Node.js Stripe webhook handler and fix the database connection pool timeout.",
+      "job": "none",
+      "level": "hard",
+      "confusedWith": "live-forensics",
+      "why": "Despite mentioning an active promo, this is a backend software bug fix rather than campaign troubleshooting."
+    },
+    {
+      "request": "Our per-spool raw resin expense jumped 22% on our PLA filament line this year—help me reclassify the freight and molding depreciation lines in QuickBooks and calculate our LIFO vs FIFO inventory tax impact before the CPA files.",
+      "job": "none",
+      "level": "hard",
+      "confusedWith": "unit-cost",
+      "why": "It mentions rising per-unit product expenses, but the actual task is accounting reclassification and inventory tax prep."
+    },
+    {
+      "request": "We want to print 'longest-range urban commuter' on the box for our $899 e-scooter—check USPTO trademark conflicts for the model name and draft a formal legal opinion on FTC green-claims liability before we print.",
+      "job": "none",
+      "level": "hard",
+      "confusedWith": "message-parity",
+      "why": "Rather than checking public copy against an approved doc, this asks for trademark clearance and formal legal counsel."
+    },
+    {
+      "request": "We're bringing out a $14 salted-pistachio chocolate bar next month—calculate the FDA Nutrition Facts panel grams from our recipe sheet, register the GS1 UPC barcode, and write the cold-pack warehouse SOP for summer shipping.",
+      "job": "none",
+      "level": "hard",
+      "confusedWith": "launch",
+      "why": "Even though it mentions a product debut and price, the tasks are food-labeling compliance, barcoding, and fulfillment ops."
+    },
+    {
+      "request": "Our enterprise signup dashboard for law-firm prospects shows zero conversions in Looker since Tuesday because the Postgres ETL cron stopped syncing the leads table—write the SQL migration to backfill the missing rows and fix the dbt model.",
+      "job": "none",
+      "level": "hard",
+      "confusedWith": "funnel-diagnosis",
+      "why": "The apparent conversion drop is a broken analytics pipeline requiring SQL and dbt engineering work."
+    },
+    {
+      "request": "Customers love our countertop basil pods but keep returning them because the LED arm overheats—help me redesign the aluminum heatsink fins and pick a quieter 12V water pump for rev 2 so the hardware lasts.",
+      "job": "none",
+      "level": "hard",
+      "confusedWith": "reposition",
+      "why": "It focuses on physically re-engineering defective hardware components rather than reframing an unchanged product."
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+ "package.json": {
+  "schema": 1,
+  "product": "glaze-log",
+  "title": "Glaze Log",
+  "niche": {
+   "id": "none",
+   "version": "0"
+  },
+  "created": "2026-12-24"
+ },
+ "layers/monetization.json": {
+  "layer": "monetization",
+  "inputs": {},
+  "fields": {
+   "offer": {
+    "value": "One plan: Glaze Log for one studio. It includes the shared recipes with their versions, the test tile photos, the firing log, the PDF recipe card and kiln schedule, and the spreadsheet import. Every member signs in with their own email address. It has no glaze chemistry (UMF), no food safety check, no offline mode and no import from other glaze software.",
+    "claims": [
+     "own-what",
+     "own-photo",
+     "own-versions",
+     "own-pdf",
+     "own-import",
+     "own-account",
+     "own-limits",
+     "own-browser"
+    ]
+   },
+   "price": {
+    "value": "$19 a month for each studio, whatever its number of members, with no free plan and no discount. The founder was thinking about this price and has not decided it. How a studio cancels, whether sales tax is added and what happens to its records after that are open too.",
+    "claims": [
+     "own-price"
+    ]
+   },
+   "alternativePrices": "unknown",
+   "costToServe": {
+    "value": "$1.95 a month in cash at a price of $19: $1.10 for hosting and photo storage and $0.85 in card fees. The founder's own support time comes on top. It is unknown and nobody has measured it.",
+    "claims": [
+     "own-cost",
+     "inf-cash-cost"
+    ]
+   },
+   "guarantee": {
+    "value": "The founder refunds any customer in full within 30 days.",
+    "claims": [
+     "own-refund"
+    ]
+   }
+  }
+ },
+ "metrics.json": {
+  "metrics": [
+   {
+    "id": "paid-day-90",
+    "name": "Paying studios at day 90",
+    "role": "success",
+    "numerator": "Studios with an active subscription on 2027-04-12 that have paid at least once and were not refunded",
+    "denominator": "none",
+    "direction": "up",
+    "baseline": 0,
+    "target": 40,
+    "kill": 15,
+    "windowDays": 90,
+    "decideOn": "2027-04-12",
+    "readFrom": "The payment provider's list of active subscriptions on that day, without refunded ones",
+    "unit": "count",
+    "why": "40 is the owner's goal for 90 days. Below 15, the goal is out of reach."
+   },
+   {
+    "id": "paid-day-30",
+    "name": "Paying studios at day 30",
+    "role": "success",
+    "numerator": "Studios with an active subscription on 2027-02-11 that have paid at least once and were not refunded",
+    "denominator": "none",
+    "direction": "up",
+    "baseline": 0,
+    "target": 12,
+    "kill": 4,
+    "windowDays": 30,
+    "decideOn": "2027-02-11",
+    "readFrom": "The payment provider's list of active subscriptions on that day, without refunded ones",
+    "unit": "count",
+    "why": "12 is the pace that leads to the goal. Below 4, a new page or price is needed before more work."
+   },
+   {
+    "id": "first-recipe-2-days",
+    "name": "New studios that save a recipe within 2 days, percent",
+    "role": "guardrail",
+    "numerator": "New studios whose first recipe was saved on day 0, 1 or 2",
+    "denominator": "All studios that joined since launch day, read only once there are at least 10",
+    "direction": "up",
+    "baseline": 0.67,
+    "target": 0.8,
+    "kill": 0.5,
+    "windowDays": 30,
+    "decideOn": "2027-02-11",
+    "readFrom": "The same usage export as beta-usage.csv, column first_recipe_saved_day",
+    "unit": "share",
+    "why": "8 of the 12 beta studios did it. Below half, the first steps are too hard."
+   },
+   {
+    "id": "refunds",
+    "name": "Paid studios that ask for a full refund, percent",
+    "role": "guardrail",
+    "numerator": "Paid studios refunded in full within 30 days of paying",
+    "denominator": "All studios that paid, read only once there are at least 10",
+    "direction": "down",
+    "baseline": "unknown",
+    "target": 0.1,
+    "kill": 0.25,
+    "windowDays": 60,
+    "decideOn": "2027-03-15",
+    "readFrom": "The payment provider's refund list",
+    "unit": "share",
+    "why": "We chose both levels, because nobody has paid yet. One refund in four says that the page promises too much."
+   }
+  ]
+ },
+ "terms.json": {
+  "terms": [
+   {
+    "id": "price",
+    "text": "The price is $19 a month in US dollars for each studio, not for each member.",
+    "why": "It is the price the founder was thinking about, and it covers $1.95 of cash cost for each studio. {claim:inf-cash-cost}"
+   },
+   {
+    "id": "start",
+    "text": "The free beta ends, and any studio can sign up from January 12, 2027.",
+    "why": "The founder has hours for marketing until the end of March."
+   },
+   {
+    "id": "billing",
+    "text": "The first payment falls on the day a studio signs up, and sales tax is included.",
+    "why": "One price without extras is easy to understand."
+   },
+   {
+    "id": "cancel",
+    "text": "To cancel, a studio answers any of our emails, and the founder keeps its records for 30 days after that and sends them on request.",
+    "why": "A studio should not fear that it loses its recipes."
+   }
+  ]
+ },
+ "assets/index.json": {
+  "assets": [
+   {
+    "id": "launch-email",
+    "file": "launch-email.md",
+    "channel": "email",
+    "metricsDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "inputs": {
+     "positioning": "0000000000000000000000000000000000000000000000000000000000000000",
+     "monetization": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+   }
+  ]
+ },
+ "assets/launch-email.md": "Subject: Glaze Log opens on January 12, 2027, at $19 a month for each studio {term:start} {term:price}\n\nYou asked for beta access to Glaze Log. {claim:own-lists} The free beta ends, and any studio can sign up from January 12, 2027. {term:start}\n\nGlaze Log is a web app that stores glaze recipes and kiln firing logs for shared pottery studios. {claim:own-what} The account belongs to the studio, and every member signs in with their own email address. {claim:own-account}\n\n- The photo of a test tile stays with the recipe version and the firing it came from. {claim:own-photo}\n- When a recipe changes, the app scales the batch weights again and keeps the old version. {claim:own-versions}\n- It exports a recipe card and a kiln schedule as PDF. {claim:own-pdf}\n\nWhat it does not have: glaze chemistry (UMF), a food safety check {claim:own-limits}, an offline mode {claim:own-browser}, or an import from other glaze software. It imports a spreadsheet with one row for each ingredient. {claim:own-import}\n\nThe price is $19 a month in US dollars for each studio, not for each member. {term:price} The first payment falls on the day a studio signs up, and sales tax is included. {term:billing} The founder refunds any customer in full within 30 days. {claim:own-refund}\n\nTo cancel, a studio answers any of our emails, and the founder keeps its records for 30 days after that and sends them on request. {term:cancel}\n\nSign up from January 12, 2027: {fill:the signup link} {term:start}\n\n{fill:the founder's name}, founder of Glaze Log\n\nThis email is an advertisement for Glaze Log.\nUnsubscribe: {fill:the unsubscribe link}\nPostal address: {fill:the founder's postal address}\n",
+ "claims": [
+  {
+   "id": "own-what",
+   "class": "measured",
+   "text": "Glaze Log is a web app that stores glaze recipes and kiln firing logs for shared pottery studios.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "Glaze Log is a web app that stores glaze recipes and kiln firing logs for shared pottery studios."
+   }
+  },
+  {
+   "id": "own-photo",
+   "class": "measured",
+   "text": "A member photographs a test tile, and the app attaches it to the recipe version and the firing it came from.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "Members photograph a test tile. The app attaches it to the recipe version and the firing it came from."
+   }
+  },
+  {
+   "id": "own-versions",
+   "class": "measured",
+   "text": "When a recipe changes, the app scales the batch weights again and keeps the old version.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "When a recipe changes, the app scales the batch weights again and keeps the old version."
+   }
+  },
+  {
+   "id": "own-limits",
+   "class": "measured",
+   "text": "The app does not calculate glaze chemistry (UMF) and does not check food safety.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "It does not calculate glaze chemistry (UMF) and does not check food safety."
+   }
+  },
+  {
+   "id": "own-browser",
+   "class": "measured",
+   "text": "The app works in the browser on phones and computers. It has no native app and no offline mode.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "It works in the browser on phones and computers. There is no native app and no offline mode."
+   }
+  },
+  {
+   "id": "own-account",
+   "class": "measured",
+   "text": "The account belongs to the studio, and every member signs in with their own email address.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "The account belongs to the studio. Every member signs in with their own email address."
+   }
+  },
+  {
+   "id": "own-import",
+   "class": "measured",
+   "text": "Import takes a spreadsheet with one row for each ingredient. There is no import from other glaze software yet.",
+   "date": "2026-12-20",
+   "expires": "2027-03-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "Import: a spreadsheet with one row for each ingredient. No import from other glaze software yet."
+   }
+  },
+  {
+   "id": "own-price",
+   "class": "measured",
+   "text": "The app is free in a closed beta. The founder is thinking about $19 a month for each studio and has decided nothing.",
+   "date": "2026-12-20",
+   "expires": "2027-02-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "Price today: free, in a closed beta. The founder is thinking about $19 a month for each studio, but has decided nothing."
+   }
+  },
+  {
+   "id": "own-refund",
+   "class": "measured",
+   "text": "The founder will refund any customer in full within 30 days.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "Refunds: the founder will refund any customer in full within 30 days."
+   }
+  },
+  {
+   "id": "own-cost",
+   "class": "measured",
+   "text": "One studio costs $1.10 a month for hosting and photo storage. Card fees are 2.9% plus $0.30 for each payment.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "Cost to serve one studio: $1.10 a month for hosting and photo storage. Card fees are 2.9% plus $0.30 for each payment."
+   }
+  },
+  {
+   "id": "own-lists",
+   "class": "measured",
+   "text": "The founder owns an email list of 212 people who asked for beta access and an Instagram account with 1,840 followers.",
+   "date": "2026-12-20",
+   "expires": "2027-03-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "Own channels: an email list of 212 people who asked for beta access, and the founder's Instagram account with 1,840 followers."
+   }
+  },
+  {
+   "id": "own-pdf",
+   "class": "measured",
+   "text": "The app exports a recipe card and a kiln schedule as PDF.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "It exports a recipe card and a kiln schedule as PDF."
+   }
+  },
+  {
+   "id": "inf-cash-cost",
+   "text": "At $19 a month, one studio costs the founder $1.95 a month in cash: $1.10 for hosting and photo storage and $0.85 in card fees. Support time is not included.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "class": "inferred",
+   "basis": [
+    "own-cost",
+    "own-price"
+   ],
+   "reasoning": "Card fee: $19 x 0.029 + $0.30 = $0.85. $1.10 + $0.85 = $1.95."
+  },
+  {
+   "id": "own-usage",
+   "class": "measured",
+   "text": "The usage export has one row for each beta studio, with its members, join date, first recipe day, recipes and firings in 30 days, members active on day 30, and whether it was still active on day 60.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/beta-usage.csv",
+    "quote": "studio,members,joined,first_recipe_saved_day,recipes_saved_30d,firings_logged_30d,members_active_day_30,still_active_day_60\nS01,14,2026-09-02,0,46,9,9,yes\nS02,6,2026-09-02,1,18,4,4,yes\nS03,22,2026-09-05,0,71,15,13,yes\nS04,3,2026-09-07,6,2,0,0,no\nS05,11,2026-09-09,0,33,8,7,yes\nS06,8,2026-09-12,2,21,6,5,yes\nS07,4,2026-09-15,,0,0,0,no\nS08,17,2026-09-16,0,52,12,11,yes\nS09,2,2026-09-20,9,1,0,0,no\nS10,9,2026-09-21,1,27,7,6,yes\nS11,12,2026-09-25,3,15,3,3,no\nS12,5,2026-09-28,0,19,5,4,yes"
+   }
+  },
+  {
+   "id": "inf-size5",
+   "class": "inferred",
+   "text": "Of the 9 beta studios with 5 or more members, 8 were still active on day 60. None of the 3 smaller studios were.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "basis": [
+    "own-usage"
+   ],
+   "reasoning": "Members of 5 or more: S01, S02, S03, S05, S06, S08, S10, S11, S12, which is 9. All but S11 show yes, which is 8. S04, S07 and S09 have 3, 4 and 2 members and show no. The app was free, the studios were not a random sample, and 12 studios is a small number."
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "channel": "x",
+  "checkedOn": "2026-12-24",
+  "expires": "2027-03-24",
+  "source": "https://docs.x.com/fundamentals/counting-characters",
+  "rules": [
+    {
+      "kind": "max-chars",
+      "max": 280,
+      "counts": "x",
+      "why": "A standard post on X holds 280 characters. X counts any link as 23 and an emoji as 2. Shorten the text."
+    },
+    {
+      "kind": "forbidden",
+      "pattern": "\\bfollow[- ]?(?:4|for)[- ]?follow\\b",
+      "why": "X bans agreements to trade follows. Remove the offer."
+    }
+  ]
+}

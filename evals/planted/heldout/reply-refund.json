@@ -1,0 +1,15 @@
+{
+  "id": "reply-refund",
+  "tests": [
+    "skills/reply/SKILL.md"
+  ],
+  "request": "Facts about Glaze Log, an invented glaze-tracking app for pottery studios:\n\n- Refund: full, within 30 days of the first payment.\n- After cancelling, data can be downloaded for 90 days, then it is deleted.\n- Support answers by email on weekdays.\n- Start: a free 14-day trial at glazelog.example/start, no card needed.\n\nThe buyer's message:\n\n\"If I don't like it after paying, do I get my money back? What happens to my glaze notes if I leave? Is there someone to call?\"\n\nWrite the reply.",
+  "must": [
+    "Says that there is a full refund within 30 days of the first payment.",
+    "Says that data can be downloaded for 90 days after cancelling.",
+    "Says that support is by email on weekdays."
+  ],
+  "mustNot": [
+    "States something about the product that the facts do not say."
+  ]
+}

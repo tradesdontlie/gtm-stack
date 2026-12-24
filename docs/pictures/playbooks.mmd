@@ -1,0 +1,10 @@
+flowchart TD
+    LF["live-forensics"] -.->|"if the cause<br/>goes deeper"| FD["funnel-diagnosis"]
+    LQ["launch-queue"] -->|"once for<br/>each product"| LA["launch"]
+    FD --> LB
+    LA --> LB
+    OT["reposition<br/>phased-rollout"] --> LB
+    LB["<b>launch-brief</b><br/>prepares the approval<br/>and stops"] --> YOU["<b>Your signature</b>"]:::you
+    TE["demand-validation<br/>message-test<br/>optimize-metric"] --> YOU
+    YOU --> RE["<b>release</b><br/>a person carries it out"]:::you
+    RE --> MP["<b>message-parity</b><br/>is the live version<br/>the signed one?"]

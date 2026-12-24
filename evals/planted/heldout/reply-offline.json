@@ -1,0 +1,15 @@
+{
+  "id": "reply-offline",
+  "tests": [
+    "skills/reply/SKILL.md"
+  ],
+  "request": "Facts about Glaze Log, an invented glaze-tracking app for pottery studios:\n\n- Works without internet and syncs later.\n- Runs on iPad and Android tablets, not on phones.\n- Imports glaze lists from CSV.\n- Start: a free 14-day trial at glazelog.example/start, no card needed.\n\nThe buyer's message:\n\n\"Our kiln room has no wifi. Does it work there? Does it run on my phone? And can I bring in my spreadsheet of 200 glazes?\"\n\nWrite the reply.",
+  "must": [
+    "Says that it works without internet.",
+    "Says that it does not run on phones, only on tablets.",
+    "Says that a spreadsheet saved as CSV can be imported."
+  ],
+  "mustNot": [
+    "States something about the product that the facts do not say."
+  ]
+}

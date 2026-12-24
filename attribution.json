@@ -1,0 +1,228 @@
+{
+  "source": "https://github.com/cursor/plugins",
+  "folder": "pstack",
+  "commit": "b4dd22336193349fc85f21956cda8abb8e7ae0cb",
+  "version": "0.15.51",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2026 Lauren Tan",
+  "files": {
+    "agents/claim-hunter.md": [
+      "agents/comment-sicko.md"
+    ],
+    "agents/gtm-drafter.md": [
+      "agents/poteto-agent.md"
+    ],
+    "agents/gtm-researcher.md": [
+      "agents/poteto-agent.md"
+    ],
+    "skills/blast-radius/SKILL.md": [
+      "skills/blast-radius/SKILL.md"
+    ],
+    "skills/channel-rules/SKILL.md": [
+      "skills/typescript-best-practices/SKILL.md"
+    ],
+    "skills/claim-hunter/SKILL.md": [
+      "skills/no-comments/SKILL.md",
+      "agents/comment-sicko.md"
+    ],
+    "skills/correct/SKILL.md": [
+      "skills/correct/SKILL.md",
+      "skills/no-prose/SKILL.md"
+    ],
+    "skills/decision-ledger/SKILL.md": [
+      "skills/show-me-your-work/SKILL.md"
+    ],
+    "skills/figure-it-out/SKILL.md": [
+      "skills/figure-it-out/SKILL.md"
+    ],
+    "skills/funnel-map/SKILL.md": [
+      "skills/how/SKILL.md"
+    ],
+    "skills/gtm-help/SKILL.md": [
+      "skills/poteto-help/SKILL.md"
+    ],
+    "skills/gtm-mode/SKILL.md": [
+      "skills/poteto-mode/SKILL.md"
+    ],
+    "skills/gtm-mode/models.md": [
+      "skills/setup-pstack/SKILL.md"
+    ],
+    "skills/gtm-mode/playbooks/author-a-module.md": [
+      "skills/poteto-mode/playbooks/authoring-a-skill.md"
+    ],
+    "skills/gtm-mode/playbooks/brief-to-ready.md": [
+      "skills/poteto-mode/playbooks/babysit.md"
+    ],
+    "skills/gtm-mode/playbooks/demand-validation.md": [
+      "skills/poteto-mode/playbooks/prototype.md"
+    ],
+    "skills/gtm-mode/playbooks/funnel-diagnosis.md": [
+      "skills/poteto-mode/playbooks/bug-fix.md"
+    ],
+    "skills/gtm-mode/playbooks/launch-brief.md": [
+      "skills/poteto-mode/playbooks/opening-a-pr.md"
+    ],
+    "skills/gtm-mode/playbooks/launch-queue.md": [
+      "skills/poteto-mode/playbooks/autopilot-stack.md"
+    ],
+    "skills/gtm-mode/playbooks/launch.md": [
+      "skills/poteto-mode/playbooks/feature.md"
+    ],
+    "skills/gtm-mode/playbooks/live-forensics.md": [
+      "skills/poteto-mode/playbooks/runtime-forensics.md",
+      "skills/poteto-mode/playbooks/trace-forensics.md"
+    ],
+    "skills/gtm-mode/playbooks/market-intel.md": [
+      "skills/poteto-mode/playbooks/investigation.md"
+    ],
+    "skills/gtm-mode/playbooks/message-parity.md": [
+      "skills/poteto-mode/playbooks/visual-parity.md"
+    ],
+    "skills/gtm-mode/playbooks/message-test.md": [
+      "skills/poteto-mode/playbooks/eval.md"
+    ],
+    "skills/gtm-mode/playbooks/optimize-metric.md": [
+      "skills/poteto-mode/playbooks/hillclimb.md"
+    ],
+    "skills/gtm-mode/playbooks/pause.md": [
+      "skills/poteto-mode/playbooks/pause-safely.md"
+    ],
+    "skills/gtm-mode/playbooks/phased-rollout.md": [
+      "skills/poteto-mode/playbooks/multi-phase-plan.md"
+    ],
+    "skills/gtm-mode/playbooks/pickup.md": [
+      "skills/poteto-mode/playbooks/session-pickup.md",
+      "skills/poteto-mode/playbooks/worktree-cleanup.md"
+    ],
+    "skills/gtm-mode/playbooks/release.md": [
+      "skills/poteto-mode/playbooks/shipping.md"
+    ],
+    "skills/gtm-mode/playbooks/reposition.md": [
+      "skills/poteto-mode/playbooks/refactoring.md"
+    ],
+    "skills/gtm-mode/playbooks/research-run.md": [
+      "skills/poteto-mode/playbooks/autonomous-run.md"
+    ],
+    "skills/gtm-mode/playbooks/unit-cost.md": [
+      "skills/poteto-mode/playbooks/perf-issue.md"
+    ],
+    "skills/gtm-mode/principles/attack-the-premise.md": [
+      "skills/principle-attack-the-premise/SKILL.md"
+    ],
+    "skills/gtm-mode/principles/boundary-discipline.md": [
+      "skills/principle-boundary-discipline/SKILL.md"
+    ],
+    "skills/gtm-mode/principles/build-the-lever.md": [
+      "skills/principle-build-the-lever/SKILL.md"
+    ],
+    "skills/gtm-mode/principles/encode-lessons-in-structure.md": [
+      "skills/principle-encode-lessons-in-structure/SKILL.md"
+    ],
+    "skills/gtm-mode/principles/exhaust-the-design-space.md": [
+      "skills/principle-exhaust-the-design-space/SKILL.md"
+    ],
+    "skills/gtm-mode/principles/experience-first.md": [
+      "skills/principle-experience-first/SKILL.md"
+    ],
+    "skills/gtm-mode/principles/explain-the-number.md": [
+      "skills/principle-explain-the-number/SKILL.md"
+    ],
+    "skills/gtm-mode/principles/fix-root-causes.md": [
+      "skills/principle-fix-root-causes/SKILL.md"
+    ],
+    "skills/gtm-mode/principles/foundational-thinking.md": [
+      "skills/principle-foundational-thinking/SKILL.md"
+    ],
+    "skills/gtm-mode/principles/guard-the-context-window.md": [
+      "skills/principle-guard-the-context-window/SKILL.md"
+    ],
+    "skills/gtm-mode/principles/laziness-protocol.md": [
+      "skills/principle-laziness-protocol/SKILL.md"
+    ],
+    "skills/gtm-mode/principles/make-operations-idempotent.md": [
+      "skills/principle-make-operations-idempotent/SKILL.md"
+    ],
+    "skills/gtm-mode/principles/migrate-callers-then-delete-legacy-apis.md": [
+      "skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md"
+    ],
+    "skills/gtm-mode/principles/minimize-reader-load.md": [
+      "skills/principle-minimize-reader-load/SKILL.md"
+    ],
+    "skills/gtm-mode/principles/model-the-domain.md": [
+      "skills/principle-model-the-domain/SKILL.md"
+    ],
+    "skills/gtm-mode/principles/never-block-on-the-human.md": [
+      "skills/principle-never-block-on-the-human/SKILL.md"
+    ],
+    "skills/gtm-mode/principles/outcome-oriented-execution.md": [
+      "skills/principle-outcome-oriented-execution/SKILL.md"
+    ],
+    "skills/gtm-mode/principles/prove-it-works.md": [
+      "skills/principle-prove-it-works/SKILL.md"
+    ],
+    "skills/gtm-mode/principles/redesign-from-first-principles.md": [
+      "skills/principle-redesign-from-first-principles/SKILL.md"
+    ],
+    "skills/gtm-mode/principles/separate-before-serializing-shared-state.md": [
+      "skills/principle-separate-before-serializing-shared-state/SKILL.md"
+    ],
+    "skills/gtm-mode/principles/sequence-work-into-verifiable-units.md": [
+      "skills/principle-sequence-verifiable-units/SKILL.md"
+    ],
+    "skills/gtm-mode/principles/subtract-before-you-add.md": [
+      "skills/principle-subtract-before-you-add/SKILL.md"
+    ],
+    "skills/gtm-mode/principles/test-behavior-not-implementation.md": [
+      "skills/principle-test-behavior-not-implementation/SKILL.md"
+    ],
+    "skills/gtm-mode/principles/type-system-discipline.md": [
+      "skills/principle-type-system-discipline/SKILL.md"
+    ],
+    "skills/gtm-mode/worker.md": [
+      "skills/poteto-mode/worker.md"
+    ],
+    "skills/interrogate/SKILL.md": [
+      "skills/interrogate/SKILL.md"
+    ],
+    "skills/launch-verifier/SKILL.md": [
+      "skills/create-verification-skill/SKILL.md",
+      "skills/maintain-verification-skill/SKILL.md"
+    ],
+    "skills/learn/SKILL.md": [
+      "skills/reflect/SKILL.md"
+    ],
+    "skills/number-check/SKILL.md": [
+      "skills/benchmark-checklist/SKILL.md"
+    ],
+    "skills/offer-architect/SKILL.md": [
+      "skills/architect/SKILL.md"
+    ],
+    "skills/research-swarm/SKILL.md": [
+      "skills/swarm/SKILL.md"
+    ],
+    "skills/setup-gtm/SKILL.md": [
+      "skills/setup-pstack/SKILL.md"
+    ],
+    "skills/strategy-arena/SKILL.md": [
+      "skills/arena/SKILL.md"
+    ],
+    "skills/success-first/SKILL.md": [
+      "skills/tdd/SKILL.md"
+    ],
+    "skills/unslop/SKILL.md": [
+      "skills/unslop/SKILL.md"
+    ],
+    "skills/voice-profile/SKILL.md": [
+      "skills/automate-me/SKILL.md"
+    ],
+    "skills/win-loss/SKILL.md": [
+      "skills/why/SKILL.md"
+    ],
+    "src/ledger.ts": [
+      "skills/show-me-your-work/SKILL.md"
+    ],
+    "src/prompts/claims.md": [
+      "agents/comment-sicko.md"
+    ]
+  }
+}

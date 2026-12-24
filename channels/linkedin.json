@@ -1,0 +1,18 @@
+{
+  "channel": "linkedin",
+  "checkedOn": "2026-12-24",
+  "expires": "2027-03-24",
+  "source": "https://www.linkedin.com/help/linkedin/answer/a528176",
+  "rules": [
+    {
+      "kind": "max-chars",
+      "max": 3000,
+      "why": "LinkedIn allows 3,000 characters in a post. Shorten it, or publish it as an article."
+    },
+    {
+      "kind": "forbidden",
+      "pattern": "\\b(?:enter|join) (?:our|the|this|my) (?:\\w+ )?(?:giveaway|sweepstakes|raffle|contest|lottery)\\b|\\benter to win\\b",
+      "why": "LinkedIn does not allow contests, giveaways or lotteries. Offer the item to everyone, or run the giveaway somewhere else."
+    }
+  ]
+}

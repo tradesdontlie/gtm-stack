@@ -1,0 +1,62 @@
+{
+  "channel": "niche",
+  "version": "1.2.0",
+  "checkedOn": "2026-12-24",
+  "expires": "2027-03-24",
+  "source": "https://www.ecfr.gov/current/title-17/section-4.41",
+  "words": [
+    "trading",
+    "trader",
+    "traders",
+    "futures",
+    "forex",
+    "prop firm",
+    "prop firms",
+    "funded account",
+    "funded accounts",
+    "order flow"
+  ],
+  "rules": [
+    {
+      "kind": "forbidden",
+      "pattern": "\\bguarantee[ds]? (?:(?:(?:you|your|daily|weekly|monthly|consistent|trading|\\d+ ?%) ){0,3}(?:profits?|returns?|income|wins?|winners?|gains?)|(?:you )?a (?:profit|win)|(?:that )?(?:you|your \\w+)(?:'ll| will| can) (?:\\w+ )?(?:profit|win|make money|(?:be|become) profitable))\\b",
+      "exceptDenied": true,
+      "why": "Nobody can guarantee profit from trading, and the CFTC names this promise as a sign of fraud. Say what the product teaches or does instead."
+    },
+    {
+      "kind": "forbidden",
+      "pattern": "\\b(?:(?:profits?|returns|income|wins|gains) (?:is |are )?guaranteed|guaranteed to (?:win|profit|make money))\\b",
+      "exceptDenied": true,
+      "why": "Nobody can guarantee profit from trading, and the CFTC names this promise as a sign of fraud. Say what the product teaches or does instead."
+    },
+    {
+      "kind": "forbidden",
+      "pattern": "\\b(?:(?:risk[- ]free|zero[- ]risk|no[- ]risk) (?:profits?|returns?|trades?|trading|income|money|gains?)|(?:no|zero|without(?: any)?) risk of (?:loss|losing))\\b",
+      "exceptDenied": true,
+      "why": "All trading has risk, and the CFTC names \"risk-free\" as a sign of fraud. Remove the phrase. If you mean a refund, say how the refund works."
+    },
+    {
+      "kind": "forbidden",
+      "pattern": "\\b100 ?(?:%|percent) win",
+      "exceptDenied": true,
+      "why": "The CFTC names a 100 percent win rate as a typical false claim. Remove it. Show a real record, with its losses and costs, or show none."
+    },
+    {
+      "kind": "forbidden",
+      "pattern": "\\b(?:(?:approved|endorsed|recommended|sponsored) by (?:the )?(?:CFTC|NFA)|(?:CFTC|NFA)[- ](?:approved|endorsed|recommended))\\b",
+      "exceptDenied": true,
+      "why": "The CFTC and the NFA do not approve or recommend sellers. If it is true, say \"registered with the CFTC\" or \"NFA member\" instead."
+    },
+    {
+      "kind": "required",
+      "when": "(?<![^.!?\\n])(?=(?:[^.!?\\n]|\\.\\d)*\\b(?:back[- ]?test\\w*|simulated|hypothetical|paper[- ]trad\\w+)\\b)(?=(?:[^.!?\\n]|\\.\\d)*\\b(?:results?|performance|returns?|profits?|profitable|win rate|won|wins|winners?|gain(?:s|ed)?|made)\\b)(?=[^.!?\\n]*\\d)",
+      "pattern": "(?:These results are based on simulated or hypothetical performance results that have certain )?inherent limitations(?:\\. Unlike the results shown in an actual performance record, these results do not represent actual trading\\. Also, because these trades have not actually been executed, these results may have under-? ?or over-? ?compensated for the impact, if any, of certain market factors, such as lack of liquidity\\. Simulated or hypothetical trading programs in general are also subject to the fact that they are designed with the benefit of hindsight\\. No representation is being made that any account will or is likely to achieve profits or losses similar to these being shown\\.)?|Unlike the results shown in an actual performance record",
+      "why": "Simulated results need the full statement from CFTC Rule 4.41 right beside them. Copy it from the niche module, or remove the results."
+    },
+    {
+      "kind": "required",
+      "pattern": "\\brisk of (?:(?!(?:zero|no|less)\\b)\\p{L}+ )?(?:loss|losing)\\b|\\b(?:can|could|may) lose (?:more (?:money )?than (?:you (?:deposit|invest|put in)|your (?:initial )?(?:deposit|investment|margin))\\b|(?:(?!(?:less|fewer|no|zero|twice|than|percent|times|dollars?)\\b)\\p{L}+ ){0,4}(?:money|funds|deposit|capital)\\b)",
+      "why": "Every text in this niche must say that trading can lose money. Add a sentence such as \"Futures trading involves substantial risk of loss.\""
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "channel": "whop",
+  "checkedOn": "2026-12-24",
+  "expires": "2027-03-24",
+  "source": "https://docs.whop.com/api-reference/products/create-product",
+  "rules": [
+    {
+      "kind": "max-chars",
+      "max": 1500,
+      "why": "Whop allows 1,500 characters in a product description. This counts the name, headline and description together, so shorten the description. Check the name and the headline by hand, because each has a limit of 80."
+    },
+    {
+      "kind": "forbidden",
+      "pattern": "\\bguaranteed (?:income|earnings|profits?)\\b",
+      "exceptDenied": true,
+      "why": "Whop bans false or unproven earnings claims, and nobody can guarantee what a buyer will earn. Say what the buyer gets instead."
+    }
+  ]
+}

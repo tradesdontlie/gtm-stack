@@ -1,0 +1,23 @@
+{
+  "channel": "youtube",
+  "checkedOn": "2026-12-24",
+  "expires": "2027-03-24",
+  "source": "https://support.google.com/youtube/answer/57407",
+  "rules": [
+    {
+      "kind": "max-chars",
+      "max": 5000,
+      "why": "YouTube allows 5,000 characters in a description. This counts the title and the description together, so shorten the description. Check the title by hand, because its own limit is 100."
+    },
+    {
+      "kind": "forbidden",
+      "pattern": "[<>]",
+      "why": "YouTube does not accept the signs < and > in a title or description. Remove them, also around links."
+    },
+    {
+      "kind": "forbidden",
+      "pattern": "\\bsub[- ]?(?:4|for)[- ]?sub\\b",
+      "why": "YouTube bans trading subscriptions. Ask people to subscribe only if they like the videos."
+    }
+  ]
+}

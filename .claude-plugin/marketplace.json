@@ -1,0 +1,6 @@
+{
+  "name": "gtm-stack",
+  "description": "Go-to-market skills for Claude Code that stop at your signature.",
+  "owner": { "name": "tradesdontlie" },
+  "plugins": [{ "name": "gtm-stack", "source": "./" }]
+}

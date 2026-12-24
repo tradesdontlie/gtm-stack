@@ -1,0 +1,25 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Segoe UI, Helvetica, Arial, sans-serif",
+    "fontSize": "17px",
+    "background": "#ffffff",
+    "primaryColor": "#eef1fd",
+    "primaryBorderColor": "#8c98d8",
+    "primaryTextColor": "#1b2033",
+    "lineColor": "#59607a",
+    "edgeLabelBackground": "#ffffff",
+    "clusterBkg": "#f8f9fc",
+    "clusterBorder": "#c5cadb",
+    "useGradient": false
+  },
+  "themeCSS": ".node rect, .cluster rect { rx: 8px; ry: 8px; } .you rect { fill: #f5b942 !important; stroke: #8a5a00 !important; } .you .nodeLabel { color: #1f1400 !important; } .code rect { fill: #2f6fed !important; stroke: #1b449b !important; } .code .nodeLabel { color: #ffffff !important; }",
+  "flowchart": {
+    "nodeSpacing": 24,
+    "rankSpacing": 38,
+    "padding": 12,
+    "diagramPadding": 16,
+    "wrappingWidth": 320,
+    "curve": "basis"
+  }
+}

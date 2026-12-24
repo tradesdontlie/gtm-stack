@@ -1,0 +1,8 @@
+flowchart TD
+    A["A result, or a mistake<br/>that happened twice"] --> B["<b>The AI writes a proposal</b><br/>one new version of one skill"]
+    B --> C["You run <b>bench</b>"]:::you
+    C --> D["Old and new version<br/>do your secret test tasks"]:::code
+    D --> E["A model from another company<br/>picks the better one, blind"]
+    E -->|"clear win, and safe"| F["You run <b>promote</b>"]:::you
+    E -->|"anything else"| G["Rejected and<br/>remembered"]:::code
+    F --> H["The new version is used"]

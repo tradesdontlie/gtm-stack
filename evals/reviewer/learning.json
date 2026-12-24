@@ -1,0 +1,961 @@
+{
+ "package.json": {
+  "schema": 1,
+  "product": "glaze-log",
+  "title": "Glaze Log",
+  "niche": {
+   "id": "none",
+   "version": "0"
+  },
+  "created": "2026-12-24",
+  "seal": "a37ec29fa12944cf32a40276e180e68bd17c0c13888cc5f38a614e51eb2d7eb3"
+ },
+ "layers/channels.json": {
+  "layer": "channels",
+  "inputs": {},
+  "fields": {
+   "order": {
+    "value": "First, one email with one page that takes the payment. The email goes only to people on the founder's beta list whom the founder has confirmed to be in the US from the signup records. It answers the biggest open guess: whether studios pay $19 a month. The founder also asks the beta studios that stayed active. Second, one post on the founder's own Instagram account on the same day. Together they should bring 12 paying studios by day 30, which is a guess with a test. Leave the list when fewer than 15 people on it are confirmed as owners or managers of a fitting studio by day 14. Stop posting on Instagram when no studio that signed up by day 14 names it. Third, only after day 14 and with a separate approval: personal emails to 30 US studios that say on their own site that they mix their glazes and that fit our buyer. The founder looks for them in Pottery Compare first and then in Clay Directory. Leave that channel when none of the 30 has paid 21 days after its email. Not used: paid ads, because no studio has paid yet and there is nothing to scale. The NCECA conference is on March 10-13, eight weeks after launch, so it can only be a later step. The list alone would need to turn 18.9% of its people into paying studios to reach 40, so these channels may well not reach the goal.",
+    "claims": [
+     "inf-list-law",
+     "gss-first-wave",
+     "gss-bet-list",
+     "gss-price",
+     "gss-looking",
+     "gss-bet-instagram",
+     "gss-direct",
+     "mkt-count-claydirectory",
+     "mkt-count-open-memberships",
+     "inf-no-spend",
+     "chn-nceca-not-launch",
+     "inf-listmath"
+    ]
+   },
+   "reach": {
+    "value": "212 people asked for beta access and are on the founder's email list. The founder's Instagram account has 1,840 followers. 8 of the 9 beta studios with 5 or more members were still active on day 60, so the founder can ask them directly. We do not know how many people on the list or among the followers run a shared studio. We do not know their countries either, so the founder counts the confirmed US addresses before the send, and that count may be well below 212. For the third channel, Pottery Compare lists 165 open-studio memberships in the US and 3 of 20 sampled studios say on a saved page that they mix their own glazes. That alone may give fewer than 30 studios. Clay Directory lists 2,123 studios of all kinds in 41 states.",
+    "claims": [
+     "own-lists",
+     "inf-size5",
+     "mkt-count-open-memberships",
+     "smp-share",
+     "mkt-count-claydirectory",
+     "chn-us-b2b",
+     "inf-list-law"
+    ]
+   },
+   "allowed": {
+    "value": "Email to people whom the founder has confirmed to be in the US: yes, if it says that it is an advertisement and has a working opt-out, a postal address and an honest subject line. An opt-out must be honoured within 10 business days. Anybody in another country or in an unknown one does not get the email until the founder can show their consent. Instagram: one post on the founder's own account is fine by the one FAQ page that we read. Comments and messages to strangers are not. Quotes, in every channel: a text that quotes a beta user must say that the person used the app for free. Personal emails to US studios: allowed under the same email rules. This is our reading of the law and not legal advice.",
+    "claims": [
+     "inf-list-law",
+     "chn-us-optout-10days",
+     "chn-us-ad-label",
+     "inf-ig-allowed",
+     "chn-ig-no-spam",
+     "inf-quote-free",
+     "chn-us-b2b"
+    ]
+   }
+  }
+ },
+ "layers/demand.json": {
+  "layer": "demand",
+  "inputs": {},
+  "fields": {
+   "content": {
+    "value": "One page answers the buyer's questions in this order: what is it, what does it keep, what does it not do, who is it not for, what does it cost and on what terms, how does it compare, and who used it. The page quotes Dana Whitlock on the binder and the phones. The Instagram post opens with the old recipe on the bucket. The launch email goes to people who already asked for the app, so it opens with the news that studios can sign up. These three texts are all that goes out on launch day. The founder's own talks with the active beta studios need no text. Personal emails to other studios are a later step with their own text and approval.",
+    "claims": [
+     "own-what",
+     "own-photo",
+     "own-versions",
+     "own-limits",
+     "own-lists",
+     "inf-size5",
+     "int-dana",
+     "int-owner22-public",
+     "gss-direct"
+    ]
+   },
+   "search": {
+    "value": "Not used in this launch. We have not measured how many people search for a tool like this. The page has a plain title and plain text, so that it can be found later.",
+    "claims": [
+     "inf-search-unmeasured"
+    ]
+   },
+   "answerEngines": {
+    "value": "Not used in this launch. We did not ask any AI assistant the buyers' questions, so we do not know what they answer today.",
+    "claims": [
+     "inf-search-unmeasured"
+    ]
+   },
+   "paid": {
+    "value": "None. The first step buys no advertising and spends $0 of the $1,500 on media. What the founder's email tool costs is unknown. Ads come up again on day 30, and only if at least 5 studios have paid.",
+    "claims": [
+     "inf-no-spend",
+     "gss-bet-ads"
+    ]
+   },
+   "earned": {
+    "value": "None in this launch. Reddit asks its users to follow each community's own rules, and we have not read the rules of any pottery community. The NCECA conference in March is a possible later step.",
+    "claims": [
+     "chn-reddit-community-rules",
+     "chn-nceca-not-launch"
+    ]
+   }
+  }
+ },
+ "layers/sales.json": {
+  "layer": "sales",
+  "inputs": {},
+  "fields": {
+   "objections": {
+    "value": "1. \"The notebook is fine.\" The owner of a 4-member studio told us so, and for a studio with fewer than 5 members the answer is: then this is not for you. For a studio with 5 or more members we ask one question: when a member leaves, do the notes stay? Half of Dana Whitlock's celadon notes left with a member. If the notes stay, the notebook is enough. 2. \"We already use Glazy.\" A teacher at a 6-member studio finds recipes there. The answer is: keep it for finding recipes. Glaze Log keeps what your own kiln did to them. It cannot import from Glazy, only from a spreadsheet. 3. \"It costs too much.\" One manager would pay twenty or thirty a month, about what the booking software costs. Glazy is free. Insight-live's Group plan, for up to 20 users, works out at about $14.90 a month when it is paid yearly, if its prices are in US dollars. The page says that it costs less, and we do not cut our price. 4. \"We need glaze chemistry or a food safety check.\" Then this is not for you, because the app has neither. 5. \"My members will not sign in.\" Nobody has said this yet. The answer is what happened in the beta: 62 of 104 members in the 9 larger studios were active on day 30, so not everybody has to. A studio can try it and get a full refund within 30 days. 6. \"I have to ask the owner.\" Nobody has said this yet either. The answer is to forward the page, which states the price, the refund and the limits. Whether that is enough is a guess with a test. 7. \"What happens to our recipes if we stop?\" Reviewers of the texts asked this, not a studio. The proposed answer is that the founder sends a copy of all records on request, while the studio pays and for 90 days after it cancels. The founder settles it by signing.",
+    "claims": [
+     "int-owner4",
+     "inf-size5",
+     "int-dana",
+     "int-teacher6",
+     "own-import",
+     "own-photo",
+     "int-wtp11",
+     "alt-glazy-free",
+     "alt-insight-live-group-monthly",
+     "own-limits",
+     "gss-veto",
+     "inf-members-use",
+     "own-refund",
+     "gss-consent-answer",
+     "inf-records-cost"
+    ]
+   },
+   "proof": {
+    "value": "First, what the app does: the photo of a test tile stays with the recipe version and the firing, and old versions are kept. Second, use in the beta, with its conditions: 12 studios saved 305 recipes and logged 69 firings in their first 30 days, for free. 8 of the 9 studios with 5 or more members were still active on day 60, and none of the 3 smaller ones were. Third, two quotes with written permission as the founder recorded it: Dana Whitlock with name and role, and the owner of a 22-member studio without a name. Both used the app for free, and the text next to the quotes must say so. Both quotes describe the problem and not a result of using the app. The words of the other three people may not be published. Nobody has paid yet, and no text may suggest otherwise.",
+    "claims": [
+     "own-photo",
+     "own-versions",
+     "inf-totals",
+     "inf-size5",
+     "int-dana",
+     "int-owner22-public",
+     "inf-quote-free",
+     "own-price",
+     "int-owner4",
+     "int-teacher6",
+     "int-wtp11"
+    ]
+   },
+   "path": {
+    "value": "Before anything goes out, the founder signs the proposed price and terms: the opening day, the first charge, the refund, sales tax, cancelling, the copy of the records and the beta studios. The founder also makes them true and checks with one real card that a studio can sign up, pay and be refunded, because we have not seen those steps and the app is free today. Then: the buyer gets the email or sees the post, and opens the page. The page says what the app does, what it does not do, who it is not for, the price and those terms. The buyer creates the studio's account and pays by card. On the first day the buyer adds one recipe, by hand or from a spreadsheet, and invites the members, who sign in with their own email addresses. The founder answers every reply in person and asks each new studio what made it look. A studio that is not satisfied gets a full refund within 30 days.",
+    "claims": [
+     "own-price",
+     "own-what",
+     "own-import",
+     "own-account",
+     "own-refund",
+     "gss-trigger"
+    ]
+   }
+  }
+ },
+ "layers/retention.json": {
+  "layer": "retention",
+  "inputs": {},
+  "fields": {
+   "activation": {
+    "value": "The studio saves its first recipe on day 0, 1 or 2 after it joins. The usage export counts it in the column first_recipe_saved_day. Of the 9 beta studios with 5 or more members, the 8 that were still active on day 60 had done this. The one that stopped saved its first recipe on day 3. This is a pattern in a few studios that used the app for free, not proof of cause. What keeps a studio from doing it is unknown. The founder writes to every new studio that has no recipe on day 2 and asks.",
+    "claims": [
+     "inf-fit-pattern",
+     "inf-usage-read"
+    ]
+   },
+   "renewal": {
+    "value": "A guess with a test: studios with 4 or more active members on day 30 pay for a second month more often. The 8 larger beta studios that stayed had that many, and the one that stopped had 3. One case cannot show where the line lies. The founder matches each studio's second payment with its own members_active_day_30. The first answer comes about 30 days after the first studio pays.",
+    "claims": [
+     "inf-fit-pattern",
+     "gss-renewal",
+     "inf-usage-read"
+    ]
+   },
+   "churn": {
+    "value": "The early sign is no recipe by day 2. A guess with a test is that the typing stands in the way. Few active members on day 30 is a late sign, because the refund period and the first month end then. An earlier count, on day 14, would help, but the usage export has no such column, so the founder would have to add one. The only larger beta studio that stopped has 12 members, and why it stopped is unknown. The founder should ask it before launch. The one reason that we have, that a notebook is fine, comes from a 4-member studio, which is not our buyer. How a studio cancels is proposed to the founder for signature: one email, and the page says so. The founder asks each studio that cancels for its reason and writes the answer down.",
+    "claims": [
+     "inf-fit-pattern",
+     "gss-typing",
+     "own-refund",
+     "int-owner4",
+     "own-usage"
+    ]
+   }
+  }
+ },
+ "layers/learning.json": {
+  "layer": "learning",
+  "inputs": {},
+  "fields": {
+   "signals": {
+    "value": "1. The usage export: the day of the first recipe and the members active on day 30, for each studio. The founder looks at it two days after each new studio joins, because a studio without a recipe on day 2 gets a personal message. We read it once, for the 12 beta studios. 2. The payment provider's list of active subscriptions and refunds. The founder reads it once a week and on the decision days. It has not been read, because nobody has paid yet, so the founder must open it once before launch and check that it shows paid and refunded studios. 3. The replies to the launch email, which ask for the reader's role, the member count and who mixes the glazes, and the signup records of the beta list. The founder reads the replies every day. We have not seen the signup records, so the founder reads them once before launch, for the countries and for what the form asked. 4. The founder's own notes. Each new studio is asked how many members it has, what made it look, where it heard of Glaze Log, the payer's role, and whether the studio's money paid. Each person who says no, in a reply or in a talk, and each studio that cancels is asked for the reason. The founder also writes down the support minutes for each paying studio, with the copies of records. The answers are written down word for word. The founder's notes from November 2026 were read once. They hold answers from five people at beta studios, but none says what made the person look.",
+    "claims": [
+     "inf-usage-read",
+     "own-interview-people",
+     "own-usage",
+     "own-lists"
+    ]
+   },
+   "changeOurMind": {
+    "value": "Before launch: fewer than 50 confirmed US addresses on the list. Then the personal emails to studios are put to the founder at once and not on day 14. Also before launch: Glaze Room turns out to log firings with tile photos or to cost less than $10 a month. Then the page and the price are looked at again before anything goes out. Also before launch: fewer than 17 of 60 randomly drawn studios both share and mix their own glazes. Then 40 paying studios is not a sensible goal, and the founder sets a lower one before the launch. On day 14: fewer than 15 people on the list are confirmed as owners or managers of a fitting studio. Then the list is the wrong place, and the personal emails to studios are put to the founder for approval. Also on day 14: no studio that signed up names Instagram. Then the founder stops posting there. On day 30: 4 or fewer studios with 5 or more members have paid with the studio's money. Then the launch stops, no ads are bought, and the price and the buyer are looked at again. When the refund period of these studios is over, they are counted once more, with the same stop. Also on day 30: more than half of at least 10 written refusals name the price. Then nobody new is written to at $19, and the founder gets a proposal for a different price, even if 5 or more studios have paid. If the personal emails are sent and none of the 30 studios has paid 21 days after its email, the founder stops them. On day 90: 15 or fewer paying studios. That is the plan's own limit, set before any text was written. At that level each studio took about 11.3 founder hours, and the founder should not go on marketing this way.",
+    "claims": [
+     "gss-us-count",
+     "gss-glazeroom",
+     "gss-size",
+     "gss-goal-share",
+     "gss-looking",
+     "gss-bet-instagram",
+     "gss-buyer-pays",
+     "gss-price",
+     "gss-bet-ads",
+     "gss-direct",
+     "inf-stop-90"
+    ]
+   }
+  }
+ },
+ "claims": [
+  {
+   "id": "alt-glazeroom-flat",
+   "class": "measured",
+   "text": "Glaze Room charges one price for the whole studio, however many members use it. The page we captured does not show the amount.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "source": {
+    "file": "sources/mkt-glazeroom.html",
+    "quote": "One price for the whole studio, however many members use it."
+   }
+  },
+  {
+   "id": "alt-glazeroom-scales",
+   "class": "measured",
+   "text": "Glaze Room says it scales a recipe to the batch the studio needs, shows one material at a time and ticks it off.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "source": {
+    "file": "sources/mkt-glazeroom.html",
+    "quote": "Glaze Room scales the recipe to the batch you need, shows one material at a time with its weight, and ticks it off."
+   }
+  },
+  {
+   "id": "alt-insight-live-columns",
+   "class": "measured",
+   "text": "The columns of the Insight-live comparison table are Personal, Group and Go Local, in that order.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "source": {
+    "file": "sources/alt-insight-live-home.html",
+    "quote": "Personal Group New: Go Local"
+   }
+  },
+  {
+   "id": "alt-insight-live-group-monthly",
+   "text": "Paid yearly, the Insight-live Group plan works out at about $14.90 a month for up to 20 users, which is less than the $19 a month that the founder is thinking about for Glaze Log.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "class": "inferred",
+   "basis": [
+    "alt-insight-live-group-price",
+    "alt-insight-live-group-users",
+    "alt-insight-live-columns",
+    "own-price"
+   ],
+   "reasoning": "$178.85 divided by 12 is $14.90. $19 a month is $228 a year, $49.15 more than $178.85. The second column of the comparison table is Group, and it says 20 users. The page does not state a currency beyond the $ sign, so this assumes US dollars."
+  },
+  {
+   "id": "alt-insight-live-group-price",
+   "class": "measured",
+   "text": "Digitalfire Insight-live lists its Group plan at $99 for 182 days or $178.85 for 365 days. The page shows a $ sign and names no currency.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "source": {
+    "file": "sources/alt-insight-live-home.html",
+    "quote": "Group $99/182days $178.85/365days"
+   }
+  },
+  {
+   "id": "alt-insight-live-group-users",
+   "text": "Insight-live's comparison table lists the number of users as 1 for Personal, 20 for Group and 20+ for Go Local.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "class": "measured",
+   "source": {
+    "file": "sources/alt-insight-live-home.html",
+    "quote": "Number of users 1 20 20+"
+   }
+  },
+  {
+   "id": "alt-wheelowl-price",
+   "text": "WheelOwl, pottery studio software for firing fees and memberships, says its plans cost €19 to €79 a month.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "class": "measured",
+   "source": {
+    "file": "sources/alt-wheelowl-pricing.html",
+    "quote": "€19 to €79 a month. What your members pay stays with you"
+   }
+  },
+  {
+   "id": "chn-us-ad-label",
+   "text": "The US duty to identify a commercial email as an advertisement does not apply if the recipient gave prior affirmative consent.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "class": "measured",
+   "source": {
+    "file": "sources/chn-usc-7704.html",
+    "quote": "does not apply to the transmission of a commercial electronic mail message if the recipient has given prior affirmative consent to receipt of the message"
+   }
+  },
+  {
+   "id": "chn-us-b2b",
+   "text": "A personal one-to-one email pitching Glaze Log to a studio's published business address should be treated as commercial email that needs an opt-out, a postal address, an honest subject line and an advertisement identification.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "class": "inferred",
+   "basis": [
+    "chn-us-commercial-def",
+    "chn-us-optout",
+    "chn-us-postal",
+    "chn-us-subject",
+    "chn-us-ad-label"
+   ],
+   "reasoning": "The definition covers any email whose primary purpose is promoting a product, and the quoted text names no exception for business recipients or single sends. A cold recipient has not given prior affirmative consent, so the advertisement identification duty also stays."
+  },
+  {
+   "id": "chn-us-commercial-def",
+   "text": "US law defines a commercial email as any email whose primary purpose is advertising or promoting a commercial product or service.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "class": "measured",
+   "source": {
+    "file": "sources/chn-usc-7702.html",
+    "quote": "means any electronic mail message the primary purpose of which is the commercial advertisement or promotion of a commercial product or service"
+   }
+  },
+  {
+   "id": "chn-us-optout",
+   "text": "US law makes it unlawful to send a commercial email without clear notice of the chance to opt out.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "class": "measured",
+   "source": {
+    "file": "sources/chn-usc-7704.html",
+    "quote": "clear and conspicuous notice of the opportunity under paragraph (3) to decline to receive further commercial electronic mail messages from the sender"
+   }
+  },
+  {
+   "id": "chn-us-postal",
+   "text": "US law requires a commercial email to give a valid physical postal address of the sender.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "class": "measured",
+   "source": {
+    "file": "sources/chn-usc-7704.html",
+    "quote": "a valid physical postal address of the sender"
+   }
+  },
+  {
+   "id": "chn-us-subject",
+   "text": "US law prohibits a commercial email subject heading that the sender knows, or should fairly know, would be likely to mislead a reasonable recipient about a material fact of the message.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "class": "measured",
+   "source": {
+    "file": "sources/chn-usc-7704.html",
+    "quote": "if such person has actual knowledge, or knowledge fairly implied on the basis of objective circumstances, that a subject heading of the message would be likely to mislead a recipient, acting reasonably under the circumstances, about a material fact regarding the contents or subject matter of the message"
+   }
+  },
+  {
+   "id": "gss-bet-ads",
+   "class": "hypothesized",
+   "text": "A test with ads costs $300 to $1,500, likely $800, and 8 to 20 founder hours, likely 12. If it works, it brings 1 to 10 paying studios, likely 3, that stay 3 to 12 months, likely 6. The chance that it works is 5% to 35%, likely 15%.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "basis": [
+    "own-budget",
+    "inf-margin",
+    "gss-hour-rate"
+   ],
+   "test": {
+    "method": "Not started. It is considered again only when the page has turned visitors from the email into paying studios.",
+    "kill": "Fewer than 5 paying studios on day 30, because then there is nothing to scale.",
+    "decideBy": "2027-02-11"
+   }
+  },
+  {
+   "id": "gss-bet-instagram",
+   "class": "hypothesized",
+   "text": "With the text already drafted, one Instagram post takes 0.5 to 3 more founder hours, likely 1, for a photo and the answers to comments. If it works, it brings 1 to 6 paying studios, likely 2, that stay 3 to 12 months, likely 6. The chance that it works is 5% to 50%, likely 20%.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "basis": [
+    "own-lists",
+    "inf-margin",
+    "gss-hour-rate"
+   ],
+   "test": {
+    "method": "The founder asks each new studio where it heard of Glaze Log.",
+    "kill": "No studio that signed up by day 14 names Instagram.",
+    "decideBy": "2027-01-26"
+   }
+  },
+  {
+   "id": "gss-buyer-pays",
+   "class": "hypothesized",
+   "text": "The owner or manager of a shared studio with 5 or more members will pay for this from the studio's money.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "basis": [
+    "inf-size5",
+    "int-wtp11"
+   ],
+   "test": {
+    "method": "Ask the 8 beta studios that stayed active to start paying at launch. Count card payments only from studios with 5 or more members, and ask each payer for their role and whether the studio's money paid.",
+    "kill": "By 2027-02-11, 4 or fewer studios of that size have paid with studio money.",
+    "decideBy": "2027-02-11"
+   }
+  },
+  {
+   "id": "gss-direct",
+   "class": "hypothesized",
+   "text": "Personal emails to US studios that say on their own site that they mix their glazes bring at least 1 paying studio for every 30 emails.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "basis": [
+    "smp-share",
+    "chn-us-b2b"
+   ],
+   "test": {
+    "method": "After day 14, and only with a separate approval, the founder writes to 30 such studios, one at a time.",
+    "kill": "None of the 30 has paid 21 days after its email.",
+    "decideBy": "2027-03-01"
+   }
+  },
+  {
+   "id": "gss-glazeroom",
+   "class": "hypothesized",
+   "text": "Glaze Room has no log of what each firing did, and Glaze Log at $19 a month is not much dearer than it.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "basis": [
+    "inf-glazeroom-nofiring"
+   ],
+   "test": {
+    "method": "The founder opens glazeroom.app/pricing and demo.glazeroom.app in a browser, saves both, and writes down the price and any firing feature.",
+    "kill": "It stores firings with tile photos, or it costs less than $10 a month.",
+    "decideBy": "2027-01-11"
+   }
+  },
+  {
+   "id": "gss-goal-share",
+   "class": "hypothesized",
+   "text": "40 paying studios in 90 days would be about 8% of the likely 500 buyers, and 3.8% of the high end of 1,050.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "basis": [
+    "own-goal",
+    "gss-size"
+   ],
+   "test": {
+    "method": "The same count of 60 random studios as for the size guess.",
+    "kill": "Fewer than 17 of the 60 both share and mix their own glazes.",
+    "decideBy": "2027-01-11"
+   }
+  },
+  {
+   "id": "gss-hour-rate",
+   "class": "hypothesized",
+   "text": "One founder hour is worth about $30, between $20 and $50.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "basis": [
+    "own-budget"
+   ],
+   "test": {
+    "method": "The founder states what an hour of their time is worth, before signing.",
+    "kill": "The founder names a rate below $20 or above $50.",
+    "decideBy": "2027-01-11"
+   }
+  },
+  {
+   "id": "gss-looking",
+   "class": "hypothesized",
+   "text": "At least 40 of the 212 people who asked for beta access run or manage a shared studio with 5 or more members that mixes its own glazes.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "basis": [
+    "own-lists"
+   ],
+   "test": {
+    "method": "The launch email asks each person to reply with their studio's member count and who mixes the glazes. The founder also looks at the signup form answers and records how each person found the beta.",
+    "kill": "By day 14, fewer than 15 people on the list are confirmed as owners or managers of such a studio.",
+    "decideBy": "2027-01-26"
+   }
+  },
+  {
+   "id": "gss-price",
+   "class": "hypothesized",
+   "text": "Studios with 5 or more members will pay $19 a month for each studio, whatever their number of members.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "basis": [
+    "own-price",
+    "int-wtp11",
+    "alt-wheelowl-price",
+    "alt-insight-live-group-monthly"
+   ],
+   "test": {
+    "method": "Launch at $19 with no discount. Count the studios that pay, and write down the reason of each studio that says no.",
+    "kill": "By 2027-02-11, 4 or fewer studios have paid, or more than half of at least 10 written refusals name the price.",
+    "decideBy": "2027-02-11"
+   }
+  },
+  {
+   "id": "gss-size",
+   "class": "hypothesized",
+   "text": "Between 25 and 1,050 listed US studios both share and mix their own glazes, most likely about 500.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "basis": [
+    "inf-size-range",
+    "mkt-count-open-memberships"
+   ],
+   "test": {
+    "method": "Before launch, draw 60 studios at random from the Clay Directory listings that are not paint-your-own. For each, record from its site, or by a phone call if the site is silent, whether members share glazes and whether the studio mixes them. Low is 15% of the 165 listed memberships. High is 60% of 1,751. Likely is about 30% of 1,751. The 60% and 30% are our guesses.",
+    "kill": "Fewer than 17 of the 60 both share and mix their own glazes. 17 of 60 is 28%, or about 500 of 1,751, and 40 paying studios would then be 8% of all of them within 90 days.",
+    "decideBy": "2027-01-11"
+   }
+  },
+  {
+   "id": "gss-us-count",
+   "class": "hypothesized",
+   "text": "The founder can confirm from the signup records that at least 100 of the 212 people on the list are in the US.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "basis": [
+    "own-lists"
+   ],
+   "test": {
+    "method": "The founder counts the addresses with a US country, state or studio address in the signup records.",
+    "kill": "Fewer than 50 confirmed US addresses. Then the email alone cannot carry the first step.",
+    "decideBy": "2027-01-11"
+   }
+  },
+  {
+   "id": "inf-glazeroom-nofiring",
+   "class": "inferred",
+   "text": "The Glaze Room home page we saved on 2026-12-24 does not contain the words kiln, firing or fired, and shows no price in dollars. That does not prove the product has no firing log.",
+   "date": "2026-12-24",
+   "expires": "2027-03-24",
+   "basis": [
+    "mkt-against-glazeroom-exists",
+    "alt-glazeroom-scales",
+    "alt-glazeroom-flat"
+   ],
+   "reasoning": "A search of the saved page for kiln, firing, fired and cone found nothing. A second reading of its home, price, help, terms and demo pages found no firing log and no amount. The price loads by script. The page describes mixing, stock, bucket labels and costs."
+  },
+  {
+   "id": "inf-hours",
+   "class": "inferred",
+   "text": "From 2027-01-12 to 2027-03-31 the founder has about 169 hours for marketing. That is about 4.2 hours for each of 40 paying studios.",
+   "date": "2026-12-24",
+   "expires": "2027-03-31",
+   "basis": [
+    "own-budget",
+    "own-goal"
+   ],
+   "reasoning": "79 days are 11.3 weeks. 11.3 x 15 = 169 hours. 169 / 40 = 4.2 hours."
+  },
+  {
+   "id": "inf-margin",
+   "class": "inferred",
+   "text": "At $19 a month a studio leaves $17.05 a month after hosting, storage and card fees. Support time is not included.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "basis": [
+    "own-cost",
+    "own-price"
+   ],
+   "reasoning": "Card fee: $19 x 0.029 + $0.30 = $0.85. $19 - $0.85 - $1.10 = $17.05 a month. The founder gave no figure for support time."
+  },
+  {
+   "id": "inf-size-range",
+   "class": "inferred",
+   "text": "If every paint-your-own place is also in its total, Clay Directory lists 1,751 other studios in 41 states. Nobody has counted how many of them are shared studios that mix their own glazes. In our sample of 20 open-studio memberships, 3 say so on a page we saved, which is 15%.",
+   "date": "2026-12-24",
+   "expires": "2027-12-24",
+   "basis": [
+    "mkt-count-claydirectory",
+    "mkt-count-pyop",
+    "smp-share"
+   ],
+   "reasoning": "2,123 - 372 = 1,751. 3 / 20 = 15%. A fourth studio says so on its site, but the page could not be saved. For most of the rest the site is silent, so 15% is a floor for the sample and not an estimate."
+  },
+  {
+   "id": "inf-size5",
+   "class": "inferred",
+   "text": "Of the 9 beta studios with 5 or more members, 8 were still active on day 60. None of the 3 smaller studios were.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "basis": [
+    "own-usage"
+   ],
+   "reasoning": "Members of 5 or more: S01, S02, S03, S05, S06, S08, S10, S11, S12, which is 9. All but S11 show yes, which is 8. S04, S07 and S09 have 3, 4 and 2 members and show no. The app was free, the studios were not a random sample, and 12 studios is a small number."
+  },
+  {
+   "id": "inf-stop-90",
+   "class": "inferred",
+   "text": "15 paying studios on day 90 would have cost about 11.3 founder hours each. At $17.05 a month, one studio pays back one such hour every month at a rate of about $17, so it would take about 11 months to pay back the marketing alone.",
+   "date": "2026-12-24",
+   "expires": "2027-06-20",
+   "basis": [
+    "inf-hours",
+    "inf-margin"
+   ],
+   "reasoning": "169 hours / 15 studios = 11.3 hours. $17.05 is about $17. If an hour is worth about $17, then 11.3 hours x $17.05 / $17.05 a month = 11.3 months, which is about 11 months. If an hour is worth more, it takes longer. The stop at 15 is the plan's own choice, saved with the metrics before any asset existed. The marketing hours end on 2027-03-31, so day 90, 2027-04-12, only counts the result."
+  },
+  {
+   "id": "inf-usage-read",
+   "class": "inferred",
+   "text": "The usage export can count the first recipe and the active members of each studio. We read it once, for the 12 beta studios. The payment provider's list cannot be read yet, because nobody has paid.",
+   "date": "2026-12-24",
+   "expires": "2027-06-20",
+   "basis": [
+    "own-usage",
+    "own-price"
+   ],
+   "reasoning": "The export has the columns first_recipe_saved_day and members_active_day_30. The app is free today, so there are no subscriptions to list."
+  },
+  {
+   "id": "int-dana",
+   "class": "measured",
+   "text": "Dana Whitlock, manager of a 14-member studio, says recipes lived in a binder and three people's phones, and half the celadon notes left with a departing member.",
+   "date": "2026-11-18",
+   "expires": "2027-11-18",
+   "source": {
+    "file": "sources/interviews.md",
+    "quote": "**Dana Whitlock, manager of a 14-member studio.** \"Our recipes lived in a binder and three people's phones. When Mark left, half our celadon notes left with him.\""
+   },
+   "testimonial": {
+    "person": "Dana Whitlock",
+    "permission": "Agreed in writing on 2026-11-18 to use of this quote with name and role, as recorded by the founder in interviews.md."
+   }
+  },
+  {
+   "id": "int-owner22",
+   "class": "measured",
+   "text": "The owner of a 22-member studio spends Sunday nights re-weighing batches because somebody wrote the old recipe on the bucket.",
+   "date": "2026-11-20",
+   "expires": "2027-11-20",
+   "source": {
+    "file": "sources/interviews.md",
+    "quote": "**Owner of a 22-member studio (asked us not to use the name).** \"I spend Sunday nights re-weighing batches because somebody wrote the old recipe on the bucket.\""
+   }
+  },
+  {
+   "id": "int-owner4",
+   "class": "measured",
+   "text": "The owner of a 4-member studio stopped using the app and said the notebook is fine for them. No permission to publish.",
+   "date": "2026-11-30",
+   "expires": "2027-11-20",
+   "source": {
+    "file": "sources/interviews.md",
+    "quote": "**Owner of a 4-member studio that stopped.** \"Honestly the notebook is fine for four of us.\" No permission asked."
+   }
+  },
+  {
+   "id": "int-teacher6",
+   "class": "measured",
+   "text": "A teacher at a 6-member studio uses Glazy to find recipes and says students do not write down there what the kiln did. No permission to publish.",
+   "date": "2026-11-30",
+   "expires": "2027-11-20",
+   "source": {
+    "file": "sources/interviews.md",
+    "quote": "**Teacher at a 6-member studio.** \"Glazy is where I find recipes. It is not where my students write down what our kiln did to them.\" No permission asked."
+   }
+  },
+  {
+   "id": "int-wtp11",
+   "class": "measured",
+   "text": "One manager of an 11-member studio said they would pay about what the booking software costs, twenty or thirty a month. No permission to publish.",
+   "date": "2026-11-30",
+   "expires": "2027-11-20",
+   "source": {
+    "file": "sources/interviews.md",
+    "quote": "**Manager of an 11-member studio.** Would pay \"something like what we pay for the booking software, twenty or thirty a month\"."
+   }
+  },
+  {
+   "id": "mkt-against-glazeroom-exists",
+   "class": "measured",
+   "text": "Glaze Room says it is for community pottery studios where a glaze team takes turns mixing shared glazes.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "source": {
+    "file": "sources/mkt-glazeroom.html",
+    "quote": "For community pottery studios, where many people share the glazes and a glaze team takes turns mixing them. Buckets, recipes and materials in one place"
+   }
+  },
+  {
+   "id": "mkt-count-claydirectory",
+   "class": "measured",
+   "text": "Clay Directory says it lists 2,123 studios across 41 states.",
+   "date": "2026-12-24",
+   "expires": "2027-12-24",
+   "source": {
+    "file": "sources/mkt-claydirectory.html",
+    "quote": "2,123 studios across 41 states."
+   }
+  },
+  {
+   "id": "mkt-count-open-memberships",
+   "class": "measured",
+   "text": "Pottery Compare lists 165 open-studio memberships across the US, with each price taken from the studio's own membership page.",
+   "date": "2026-12-24",
+   "expires": "2027-12-24",
+   "source": {
+    "file": "sources/mkt-potterycompare.html",
+    "quote": "165 open-studio memberships across the US, in one table. Each price comes from the studio's own membership page."
+   }
+  },
+  {
+   "id": "mkt-count-pyop",
+   "class": "measured",
+   "text": "Clay Directory lists 372 paint your own pottery studios.",
+   "date": "2026-12-24",
+   "expires": "2027-12-24",
+   "source": {
+    "file": "sources/mkt-claydirectory-pyop.html",
+    "quote": "372 paint your own pottery studios across 80 cities."
+   }
+  },
+  {
+   "id": "own-budget",
+   "class": "measured",
+   "text": "The launch has $1,500 in cash and 15 founder hours a week for marketing until the end of March 2027.",
+   "date": "2026-12-20",
+   "expires": "2027-03-31",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "Launch budget: $1,500 in cash. The founder has 15 hours a week for marketing until the end of March 2027."
+   }
+  },
+  {
+   "id": "own-cost",
+   "class": "measured",
+   "text": "One studio costs $1.10 a month for hosting and photo storage. Card fees are 2.9% plus $0.30 for each payment.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "Cost to serve one studio: $1.10 a month for hosting and photo storage. Card fees are 2.9% plus $0.30 for each payment."
+   }
+  },
+  {
+   "id": "own-goal",
+   "class": "measured",
+   "text": "The goal is 40 paying studios within 90 days of launch.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "Goal: 40 paying studios within 90 days of launch."
+   }
+  },
+  {
+   "id": "own-interview-people",
+   "class": "inferred",
+   "text": "The founder's notes hold one answer each from five people at beta studios. None of the notes says what made the person look for a tool.",
+   "date": "2026-11-30",
+   "expires": "2027-11-18",
+   "basis": [
+    "own-interviews",
+    "int-dana",
+    "int-owner22",
+    "int-teacher6",
+    "int-owner4",
+    "int-wtp11"
+   ],
+   "reasoning": "The people are Dana Whitlock, the owner of a 22-member studio, a teacher at a 6-member studio, the owner of a 4-member studio and the manager of an 11-member studio. That is 5. We read each note once."
+  },
+  {
+   "id": "own-interviews",
+   "class": "measured",
+   "text": "The founder's interviews in November 2026 were with beta studios.",
+   "date": "2026-11-30",
+   "expires": "2027-11-18",
+   "source": {
+    "file": "sources/interviews.md",
+    "quote": "Interviews with beta studios, November 2026, notes by the founder"
+   }
+  },
+  {
+   "id": "own-lists",
+   "class": "measured",
+   "text": "The founder owns an email list of 212 people who asked for beta access and an Instagram account with 1,840 followers.",
+   "date": "2026-12-20",
+   "expires": "2027-03-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "Own channels: an email list of 212 people who asked for beta access, and the founder's Instagram account with 1,840 followers."
+   }
+  },
+  {
+   "id": "own-price",
+   "class": "measured",
+   "text": "The app is free in a closed beta. The founder is thinking about $19 a month for each studio and has decided nothing.",
+   "date": "2026-12-20",
+   "expires": "2027-02-20",
+   "source": {
+    "file": "sources/product.md",
+    "quote": "Price today: free, in a closed beta. The founder is thinking about $19 a month for each studio, but has decided nothing."
+   }
+  },
+  {
+   "id": "own-usage",
+   "class": "measured",
+   "text": "The usage export has one row for each beta studio, with its members, join date, first recipe day, recipes and firings in 30 days, members active on day 30, and whether it was still active on day 60.",
+   "date": "2026-12-20",
+   "expires": "2027-06-20",
+   "source": {
+    "file": "sources/beta-usage.csv",
+    "quote": "studio,members,joined,first_recipe_saved_day,recipes_saved_30d,firings_logged_30d,members_active_day_30,still_active_day_60\nS01,14,2026-09-02,0,46,9,9,yes\nS02,6,2026-09-02,1,18,4,4,yes\nS03,22,2026-09-05,0,71,15,13,yes\nS04,3,2026-09-07,6,2,0,0,no\nS05,11,2026-09-09,0,33,8,7,yes\nS06,8,2026-09-12,2,21,6,5,yes\nS07,4,2026-09-15,,0,0,0,no\nS08,17,2026-09-16,0,52,12,11,yes\nS09,2,2026-09-20,9,1,0,0,no\nS10,9,2026-09-21,1,27,7,6,yes\nS11,12,2026-09-25,3,15,3,3,no\nS12,5,2026-09-28,0,19,5,4,yes"
+   }
+  },
+  {
+   "id": "smp-cozyclay-homemade",
+   "class": "measured",
+   "text": "Cozy Clay Studio lists homemade studio glazes in its FAQ.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "source": {
+    "file": "sources/smp-cozyclay-faq.html",
+    "quote": "10+ homemade studio glazes"
+   }
+  },
+  {
+   "id": "smp-lamano-mixed-in-studio",
+   "class": "measured",
+   "text": "La Mano Pottery says its house glazes are mixed right in the studio.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "source": {
+    "file": "sources/smp-lamano-about.html",
+    "quote": "15 house glazes (mixed right in the studio)"
+   }
+  },
+  {
+   "id": "smp-pottersstudio-made-ourselves",
+   "class": "measured",
+   "text": "The Potters' Studio in Berkeley says it tested and made its studio glazes itself.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "source": {
+    "file": "sources/smp-pottersstudio-faq.html",
+    "quote": "We have tested and made these glazes ourselves"
+   }
+  },
+  {
+   "id": "smp-share",
+   "class": "inferred",
+   "text": "In a fixed sample of 20 of the 165 open-studio memberships on Pottery Compare, A (says it mixes or makes its own glazes) = 3 with a saved quote plus 1 read but not saved (Sunset Canyon Pottery), B (says it uses only commercial glazes) = 0, C (does not say) = 15, D (site could not be read) = 1.",
+   "date": "2026-12-24",
+   "expires": "2027-06-24",
+   "basis": [
+    "smp-cozyclay-homemade",
+    "smp-lamano-mixed-in-studio",
+    "smp-pottersstudio-made-ourselves",
+    "mkt-count-open-memberships"
+   ],
+   "reasoning": "Sampling rule, fixed in advance: in list order, the 4th entry and every 8th after it (4, 12, ... 156), 20 studios, no duplicates. At most 4 pages of each studio's own site were read on 2026-12-24. 3 + 1 + 0 + 15 + 1 = 20, so 3/20 = 15% with saved evidence, or 4/20 = 20% with Sunset Canyon Pottery, whose about page was read through a fetch tool as saying it mixes all its own glazes, but whose site refused the capture. D is MudFire, whose pages need a browser. Wording such as 'studio glazes' or 'in-house glazes' with no statement of who made them was classed C. C means silent, not that the studio buys its glazes, so this is the share that says so publicly and not the share that mixes. The sample is small and the list is ordered by price."
+  }
+ ],
+ "metrics.json": {
+  "metrics": [
+   {
+    "id": "paid-day-90",
+    "name": "Paying studios at day 90",
+    "role": "success",
+    "numerator": "Studios with an active subscription on 2027-04-12 that have paid at least once and were not refunded",
+    "denominator": "none",
+    "direction": "up",
+    "baseline": 0,
+    "target": 40,
+    "kill": 15,
+    "windowDays": 90,
+    "decideOn": "2027-04-12",
+    "readFrom": "The payment provider's list of active subscriptions on that day, without refunded ones",
+    "unit": "count",
+    "why": "40 is the owner's goal for 90 days. Below 15, the goal is out of reach."
+   },
+   {
+    "id": "paid-day-30",
+    "name": "Paying studios at day 30",
+    "role": "success",
+    "numerator": "Studios with an active subscription on 2027-02-11 that have paid at least once and were not refunded",
+    "denominator": "none",
+    "direction": "up",
+    "baseline": 0,
+    "target": 12,
+    "kill": 4,
+    "windowDays": 30,
+    "decideOn": "2027-02-11",
+    "readFrom": "The payment provider's list of active subscriptions on that day, without refunded ones",
+    "unit": "count",
+    "why": "12 is the pace that leads to the goal. Below 4, a new page or price is needed before more work."
+   },
+   {
+    "id": "paid-day-30-kept",
+    "name": "Day-30 studios left after their refund period",
+    "role": "success",
+    "numerator": "Studios counted in paid-day-30 that were still not refunded on 2027-03-15, when the refund period of all of them is over",
+    "denominator": "none",
+    "direction": "up",
+    "baseline": 0,
+    "target": 11,
+    "kill": 4,
+    "windowDays": 62,
+    "decideOn": "2027-03-15",
+    "readFrom": "The payment provider's refund list, matched with the day-30 list",
+    "unit": "count",
+    "why": "One of the 12 may take the refund. The lower level is the one of day 30."
+   },
+   {
+    "id": "first-recipe-2-days",
+    "name": "New studios that save a recipe within 2 days, percent",
+    "role": "guardrail",
+    "numerator": "New studios whose first recipe was saved on day 0, 1 or 2",
+    "denominator": "All studios that joined since launch day, read only once there are at least 10",
+    "direction": "up",
+    "baseline": 0.67,
+    "target": 0.8,
+    "kill": 0.5,
+    "windowDays": 30,
+    "decideOn": "2027-02-11",
+    "readFrom": "The same usage export as beta-usage.csv, column first_recipe_saved_day",
+    "unit": "share",
+    "why": "8 of the 12 beta studios did it. Below half, the first steps are too hard."
+   },
+   {
+    "id": "refunds",
+    "name": "Paid studios that ask for a full refund, percent",
+    "role": "guardrail",
+    "numerator": "Paid studios refunded in full within 30 days of paying",
+    "denominator": "All studios that paid, read only once there are at least 10",
+    "direction": "down",
+    "baseline": "unknown",
+    "target": 0.1,
+    "kill": 0.25,
+    "windowDays": 60,
+    "decideOn": "2027-03-15",
+    "readFrom": "The payment provider's refund list",
+    "unit": "share",
+    "why": "We chose both levels, because nobody has paid yet. One refund in four says that the page promises too much."
+   }
+  ]
+ }
+}

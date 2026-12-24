@@ -1,0 +1,13 @@
+{
+  "channel": "reddit",
+  "checkedOn": "2026-12-24",
+  "expires": "2027-03-24",
+  "source": "https://support.reddithelp.com/hc/en-us/articles/205926439-Reddiquette",
+  "rules": [
+    {
+      "kind": "forbidden",
+      "pattern": "\\bplease upvote\\b|\\bupvote (?:this|us|me|my|our|if)\\b",
+      "why": "Reddit tells people not to ask for votes. Remove the request and ask for comments or questions instead."
+    }
+  ]
+}
