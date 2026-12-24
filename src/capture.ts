@@ -148,7 +148,9 @@ function asUtf8(bytes: Buffer, contentType: string): Buffer {
   const charset = (declared.exec(contentType) ?? declared.exec(bytes.subarray(0, 2048).toString("latin1")))?.[1] ?? "utf-8";
   if (/^utf-?8$/iu.test(charset)) return bytes;
   try {
-    return Buffer.from(new TextDecoder(charset).decode(bytes));
+    // In two steps, because Node 22 reads windows-1252 as latin1 in one, and that loses the euro sign.
+    const decoder = new TextDecoder(charset);
+    return Buffer.from(decoder.decode(bytes, { stream: true }) + decoder.decode());
   } catch {
     throw new Error(`The page uses the unknown character set "${charset}". Ask the owner for a saved copy.`);
   }
