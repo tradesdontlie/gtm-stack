@@ -17,10 +17,10 @@ type Job = {
 
 /**
  * `fast`: words or advice that nobody outside sees until the owner uses them. No package and no reviewer.
- * `package`: work that ends in something to sign. `work`: everything else, with a playbook of its own.
+ * `package`: work that ends in something to say yes to. `work`: everything else, with a playbook of its own.
  */
 export const JOBS: Readonly<Record<string, Job>> = {
-  launch: { about: "Take a product to market, end to end: price, page, emails and plan. Nothing is signed yet.", lane: "package", written: true },
+  launch: { about: "Take a product to market, end to end: price, page, emails and plan. Nothing is approved yet.", lane: "package", written: true },
   "launch-records": { about: "Go on with a launch whose package already holds records, such as claims and layers. Never for a new one.", lane: "package", first: ["success-first", "claims"], fields: ["market", "icp"] },
   "market-intel": { about: "Learn about a market, buyers, rivals or their prices. Only findings are wanted.", lane: "work" },
   "demand-validation": { about: "Find out whether anyone would buy, before building or spending more.", lane: "work" },
@@ -34,7 +34,7 @@ export const JOBS: Readonly<Record<string, Job>> = {
   "phased-rollout": { about: "One product in stages: a pilot, then the launch, then expansion.", lane: "package" },
   "brief-to-ready": { about: "A plan is nearly finished. Close its gaps.", lane: "package" },
   "launch-brief": { about: "The plan is finished. Submit it for approval.", lane: "package" },
-  release: { about: "It was signed or approved. Carry it out.", lane: "package" },
+  release: { about: "The owner approved it. Carry it out.", lane: "package" },
   "launch-queue": { about: "Several products or launches side by side, with shared dates and people.", lane: "package" },
   "research-run": { about: "Research that goes on alone, for hours or until a count is reached.", lane: "work" },
   pickup: { about: "Go on with earlier work, or find what went out of date in it.", lane: "package" },

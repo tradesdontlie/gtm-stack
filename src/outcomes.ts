@@ -1,11 +1,11 @@
-import { appendFileSync, existsSync, readFileSync } from "node:fs";
+import { appendFileSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Forecast } from "./calibration.ts";
-import { canonical, sha256, shortDigest } from "./canonical.ts";
+import { canonical, sha256 } from "./canonical.ts";
 import { announce, removed } from "./ledger.ts";
 import { check, type Schema } from "./schema.ts";
 import type { Sealer } from "./seal.ts";
-import { signCommand, verifySignature } from "./signature.ts";
+import { yesTo } from "./yes.ts";
 import { loadPackage, readInside, RESULTS_FOLDER } from "./store.ts";
 import { contains, normalize, numbers, readable } from "./text.ts";
 import { NO_DENOMINATOR, type Day, type Metric, type Package, type Sealed, type SourceLogEntry, type SourceRecord } from "./types.ts";
@@ -118,7 +118,7 @@ const describe = (outcome: Outcome): string => (outcome.kind === "bet" ? `${outc
   : `${outcome.metric}: ${outcome.numerator}${outcome.denominator === undefined ? "" : ` of ${outcome.denominator}`}`);
 
 /**
- * Adds one result to the log in the results folder. The approval does not sign that folder, so results can arrive later.
+ * Adds one result to the log in the results folder. The approval does not cover that folder, so results can arrive later.
  * The decision log names the result first, so one that went badly cannot be removed unseen.
  */
 export function recordOutcome(root: string, outcome: Outcome, { sealer, now }: { sealer: Sealer; now: () => Date }): Sealed<Outcome> {
@@ -178,7 +178,7 @@ function recorded(pkg: Pick<Package, "read">, sealer: Sealer): Outcome[] {
 }
 
 /** What it takes to tell a confirmed result from one that an agent could have written itself. */
-export type Trust = { sealer: Sealer; signersFile: string };
+export type Trust = { sealer: Sealer };
 export type Worth = {
   /** Whether the result may count as what real buyers did: for a promotion, for calibration, or in words. */
   realBuyers: boolean;
@@ -192,21 +192,18 @@ const RESTS_ON: Readonly<Record<Exclude<Evidence, "market">, string>> = {
 
 /**
  * What a result says about real buyers. Anyone can write a file or publish a page, so a market result counts only
- * when the owner has signed the saved copy that it was read from.
+ * when the owner has said that the saved copy is right.
  */
-export function worthOf(root: string, outcome: Outcome, { sealer, signersFile }: Trust): Worth {
+export function worthOf(root: string, outcome: Outcome, { sealer }: Trust): Worth {
   const { evidence, source: { file } } = outcome;
   if (evidence !== "market") return { realBuyers: false, note: RESTS_ON[evidence] };
   // Throws when the copy is no longer the one that the quote was found in.
   sourceOf(root, outcome, sealer);
-  const path = join(root, RESULTS_FOLDER, file);
-  const signature = `${path}.sig`;
-  const signed = verifySignature({ file: path, signature, signersFile, purpose: "gtm-result" });
-  if (signed.ok) return { realBuyers: true, note: `This rests on what real buyers did, in ${file}, which the owner signed with the key ${signed.fingerprint}.` };
+  const yes = yesTo(join(root, RESULTS_FOLDER, file), sealer);
+  if (yes.ok) return { realBuyers: true, note: `This rests on what real buyers did, in ${file}. The owner said that it is right.` };
   return {
     realBuyers: false,
-    note: `${file} is not signed by the owner, so it shows nothing about real buyers yet.${existsSync(signature) ? ` ${signed.reason}` : ""} `
-      + `If the file is right, the owner confirms it with this command: ${signCommand(path, "gtm-result", shortDigest(readFileSync(path)))}`,
+    note: `${file} shows nothing about real buyers yet. ${yes.reason} When they gave you these numbers or say that they are right, call gtm_approve with of "${file}" and their words.`,
   };
 }
 

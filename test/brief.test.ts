@@ -141,7 +141,7 @@ test("the decision says how long the plan goes on after the last action", () => 
 test("what a person must judge stands before the texts, and a guess is told once", () => {
   const text = brief();
   const [toDecide = "", record = ""] = text.split("The decision ends here.");
-  assert.match(toDecide, /## Weak points you accept\n\n- Claims rest on this file that you are said to have handed over: `sources\/facts\.csv`\. If you did not, do not sign\.\n[^]*a statement by Ana Ruiz[^]*## What goes out/u);
+  assert.match(toDecide, /## Weak points you accept\n\n- Claims rest on this file that you are said to have handed over: `sources\/facts\.csv`\. If you did not, say no\.\n[^]*a statement by Ana Ruiz[^]*## What goes out/u);
   assert.match(record, /## Smaller weak points you accept[^]*`supplied:/u);
   assert.doesNotMatch(toDecide, /a file you supplied|states a conclusion/u);
   assert.equal(text.match(/^- `(?:guess:)?c-size`/gmu)?.length, 1);
@@ -228,7 +228,7 @@ test("the owner reads right after the decision who the new buyers are and where 
   assert.match(section(answers("unknown"), "New buyers"), /do not know this yet:\*\* Nobody has looked\./u);
 });
 
-test("the brief names the digest of the record, so one signature covers both", () => {
+test("the brief names the digest of the record, so one yes covers both", () => {
   const { pkg } = validated();
   const approval = approvalOf(pkg);
   const { brief: page, record } = renderBrief({ pkg, approval, report: validate(pkg, CONTEXT, approval), ranking: null });

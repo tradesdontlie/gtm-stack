@@ -14,7 +14,7 @@ Every launch needs a repeatable way to walk the real path as a buyer would. This
 2. **Write `launch/verify.md`**, beside the packages and not inside one, with a section for each product. Write for an agent that has never seen it:
    - **Open:** each address and what shows that it is really ready.
    - **Walk:** exact steps, with names of buttons as shown, on a phone and on a computer.
-   - **Check:** price, promise, link, tracking tag, preview text and opt-out against the signed package.
+   - **Check:** price, promise, link, tracking tag, preview text and opt-out against the approved package.
    - **Stop line:** never submit a real form, pay or create an account, unless the owner gave a test mode. Say how to recognize test mode.
    - **Evidence:** which pages to save with `gtm_capture` and `place: "results"`.
 3. **Prove it.** Run it once from the start. Then break one thing on purpose in a copy, such as the price, and see that the check catches it. A check that was never seen to fail is a draft.

@@ -1,6 +1,6 @@
 {
   "name": "gtm-stack",
-  "description": "Go-to-market skills for Claude Code that stop at your signature.",
+  "description": "Go-to-market skills for Claude Code that stop for your yes.",
   "owner": { "name": "tradesdontlie" },
   "plugins": [{ "name": "gtm-stack", "source": "./" }]
 }

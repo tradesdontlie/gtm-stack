@@ -14,6 +14,6 @@ Give the asset and its claims to the `claim-hunter` agent, or run `gtm_review` w
 - **Narrow** a sentence to what its claim shows.
 - **Support** it, if the evidence exists and was only missing.
 
-The author does not decide that a flagged claim is fine. The evidence decides, or the person who signs.
+The author does not decide that a flagged claim is fine. The evidence decides, or the owner.
 
 <!-- Adapted from pstack `no-comments` and `comment-sicko`, MIT, Copyright (c) 2026 Lauren Tan. -->

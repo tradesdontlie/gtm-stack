@@ -6,7 +6,7 @@ import { anyOf } from "./assets.ts";
 import { claimsUnder, sourceFiles, type Facts } from "./facts.ts";
 import { reviewPoints } from "./reviews.ts";
 
-/** Something true about the package that the brief names, so that the owner knows it before signing. */
+/** Something true about the package that the brief names, so that the owner knows it before they decide. */
 /** `proof` is what a reviewer gave for an objection. The record shows it. */
 export type WeakPoint = { id: string; message: string; proof?: string };
 

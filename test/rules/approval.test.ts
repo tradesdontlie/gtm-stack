@@ -316,7 +316,7 @@ test("the plan of a test may rest on the guess it settles, and on no other", () 
   assert.deepEqual(rulesIn(check(made, { kind: "test", settles: "c-calm" })), ["launch-ready"]);
 });
 
-test("the case for signing may name a guess, but its numbers need claims like the copy", () => {
+test("the case for a plan may name a guess, but its numbers need claims like the copy", () => {
   const why = launch(good).why;
   assert.deepEqual(check(good, { why: { ...why, reason: "Between 3,000 and 9,000 studios would consider it. {claim:c-size}" } }), []);
   for (const reason of ["It will bring 400 studios.", "It costs $5 less. {claim:c-price}", "Everyone wants it. {claim:c-gone}"]) {
@@ -324,7 +324,7 @@ test("the case for signing may name a guess, but its numbers need claims like th
   }
 });
 
-test("the case for signing may name the thresholds, the budget and the cap of this package, and compare in plain words", () => {
+test("the case for a plan may name the thresholds, the budget and the cap of this package, and compare in plain words", () => {
   const why = launch(good).why;
   const { target, kill, windowDays } = good.pkg.metrics!.metrics[0]!;
   const budget = good.pkg.bets!.budgetUsd;

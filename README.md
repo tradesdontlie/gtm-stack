@@ -2,7 +2,7 @@
 
 Give it a product and a niche. Agents research the market, design the offer, draft the launch and check their own work. You get one launch package and a brief that starts with what you have to decide. For single texts, such as emails, posts and answers, its copy engine finds what is worth writing, writes several versions, takes them through seven gates and puts the best ones on one page for you.
 
-You do two things for a launch. You ask for it, and you sign it. Nothing in between waits for you. The suite publishes, sends and buys nothing. A person reads the brief, signs that exact package, and carries it out.
+You do two things for a launch. You ask for it, and you say yes to the result in the chat. Nothing in between waits for you, and there is no key, no password and no command to type. The suite publishes, sends and buys nothing by itself.
 
 **New here? Read [How gtm-stack works](docs/how-it-works.md).** It explains the router, the playbooks, the checks and your approval in plain words, with pictures.
 
@@ -12,18 +12,17 @@ It is a Claude Code plugin that adapts [pstack](https://github.com/cursor/plugin
 
 - Claude Code
 - Node 22.18 or newer. There is nothing else to install: the suite has no runtime dependencies.
-- OpenSSH, for your signature. Windows 11, macOS and most Linux systems have it.
 - Recommended: the command-line program of a second model vendor, so that a different model reviews the work. The suite knows `claude` and `gemini` (the Antigravity program, `agy`). With one vendor, the brief marks every review as weaker.
 
 ## How it works
 
-<img src="docs/pictures/flow.png" width="273" alt="You type a request. The router picks the kind of job and opens one playbook. Skills explain each step. The program saves the work or refuses it. When every check passes, it writes the brief. You sign it or send it back, and a person carries it out.">
+<img src="docs/pictures/flow.png" width="322" alt="You type a request. The router picks the kind of job and opens one playbook. Skills explain each step. The program saves the work or refuses it. When every check passes, it writes the brief. You say yes or send it back. Then it is carried out, and you are asked before each step that goes out.">
 
 Yellow is a person, blue is code, and the rest is the AI.
 
 Text files tell the AI what to do. Code checks what it did. You decide what goes out. [The guide](docs/how-it-works.md) explains each step.
 
-For a launch, a second Claude session first writes the whole package in its own words, from your request, your files and the web: one page for you, the two or three texts that your first buyers meet, and a file with every sum and source. Then the program checks it. It opens each page that the package names, looks up every statement, works out every sum, and hands the AI at most twelve points to repair, the worst first. You cannot be asked to sign while a text tells buyers something that is neither proven nor worded as an assumption or as a promise of yours.
+For a launch, a second Claude session first writes the whole package in its own words, from your request, your files and the web: one page for you, the two or three texts that your first buyers meet, and a file with every sum and source. Then the program checks it. It opens each page that the package names, looks up every statement, works out every sum, and hands the AI at most twelve points to repair, the worst first. You are not asked for your yes while a text tells buyers something that is neither proven nor worded as an assumption or as a promise of yours.
 
 ## Set it up
 
@@ -34,21 +33,7 @@ git clone https://github.com/tradesdontlie/gtm-stack
 claude plugin install gtm-stack --marketplace ./gtm-stack
 ```
 
-Keep the folder, because your own commands run from there. To try the suite for one session without installing it, use `claude --plugin-dir ./gtm-stack`.
-
-Then run one command yourself, in your own terminal and in the gtm-stack folder:
-
-```
-node src/cli.ts setup
-```
-
-It checks the computer and makes your signing key. Choose a passphrase that no program knows, and type it twice. The third time you type it, you sign the list of the files that judge the agents' work, such as the validator, the hook, the reviewers' instructions and the channel rules. At the end it shows the fingerprint of your key. Write that down.
-
-An agent must not do this for you, because your key is what stops an agent from approving its own work. If you stop halfway, run the command again. It trusts a key only when you have just made it or have just opened it with your passphrase.
-
-**After an update of the suite,** run `setup` again. It names the files that changed before you sign. The list is kept in `~/.gtm-stack`, so one signature holds for this folder and for the installed copy.
-
-**Later, before you let the suite improve its own skills,** add your own test tasks. `node src/cli.ts heldout <folder>` copies them to a place that agents cannot read. Then run `setup` once more, because your signature also covers these tasks. Until then only a benchmark waits, and no approval.
+That is all. To try the suite for one session without installing it, use `claude --plugin-dir ./gtm-stack`.
 
 ## Use it
 
@@ -75,39 +60,37 @@ It asks once for facts with their sources and for your customers' own words. The
 
 ## Approve it
 
-<img src="docs/pictures/approval.png" width="384" alt="Four steps. The AI asks for an approval. The program checks everything and refuses, or writes the brief. Then you run one command. It shows the brief, takes your signature and gives you the finished texts.">
+<img src="docs/pictures/approval.png" width="364" alt="Four steps. The AI asks for an approval. The program checks everything and refuses, or writes the brief. The AI shows it to you and asks. You say yes in the chat, and the finished texts are ready.">
 
-In the folder of the launch, in your own terminal:
+The agent tells you what you decide, links the brief and asks. Answer in your own words, such as "yes, go", or say what should change. In the same answer, give it the links, names and addresses that only you have. The finished texts are then in `texts/<product>/`.
 
-```
-node <path to gtm-stack>/src/cli.ts sign <product>
-```
-
-The agent gives you this command in full. It prints the brief and asks for your passphrase. To agree, type it. To refuse, press Ctrl+C. Then it asks for the links, names and addresses that only you have, writes the finished texts to `texts/<product>/`, and shows the fingerprint of your key. Compare that with the one you wrote down.
-
-Read the brief that this command prints, and not a brief in the chat. The command makes it from the records and checks it. If something still stops a signature, it says so and asks for no passphrase.
+The program writes the brief from the records, and the agent cannot change a word of it. While something still speaks against the launch, there is nothing to say yes to.
 
 The brief starts with the decision. It keeps three things apart:
 
-- **What you decide by signing.** A text promises something that nobody had decided, such as a new price. The agent proposes one answer.
+- **What you decide with your yes.** A text promises something that nobody had decided, such as a new price. The agent proposes one answer.
 - **What you have to find out first.** Only a question whose answer changes what goes out, and that nobody but you can answer. Often there is none.
 - **What we assume.** Everything else that is open, with the day on which it is checked. You read it and answer nothing.
 
-`record <product>` prints the evidence and the reviews behind the brief, and the drafts that were not taken. `brief`, `verify` and `texts` do the parts of `sign` one at a time.
+The evidence, the reviews and the drafts that were not taken are in the record beside the brief.
 
-Your signature covers the exact package, the exact list of actions, a spend cap, an end date and the weak points in the brief. Any later change to any of them breaks it. If an agent prepares another approval while you read, the command on your screen signs nothing usable.
+Your yes covers the exact package, the exact list of actions, a spend cap, an end date and the weak points in the brief. The program saves your words with the date. If one word of the package changes afterwards, the yes no longer counts. If the agent prepares another brief while you read, your yes to the first one does not count for the second.
 
-Once you have signed, the program refuses to change that package. The next phase, or a correction, starts as a copy with a new product ID. The copy keeps the evidence and the reviews, and it needs its own signature.
+After your yes, the program refuses to change that package. The next phase, or a correction, starts as a copy with a new product ID. The copy keeps the evidence and the reviews, and you say yes to it separately.
 
-Until you sign, a hook refuses the outward tools it knows, such as mail and social posting, in that folder. Once you have signed, it asks you about each of them instead, until the approval runs out. To end a run that you give up, or to stop the questions, use `node <path to gtm-stack>/src/cli.ts finish`.
+Before your yes, a hook refuses the outward tools it knows, such as mail and social posting, in that folder. After it, Claude Code asks you before each of them, until the approval runs out. For a single text, which has no approval, it asks you in the same way. To end a run that you give up, or to stop the questions, tell the agent to finish it.
+
+**The program believes the agent that you said yes.** It cannot hear you itself. So the last word is the question that Claude Code asks you before something goes out.
+
+After an update of the suite, or when something else changed the files that judge the agents' work, the agent tells you so in one line before your next yes.
 
 ## Learn from it
 
-When numbers come in, give the agent the export and ask what they mean. `gtm_outcome` compares each number with the target and the kill threshold that were fixed before the launch. It says "too few to tell" when that is the truth. Anyone can write a file or publish a page, so its numbers stay "not confirmed by the owner" until you have read the saved copy and signed it with the command that is printed. Results do not touch what you signed.
+When numbers come in, give the agent the export and ask what they mean. `gtm_outcome` compares each number with the target and the kill threshold that were fixed before the launch. It says "too few to tell" when that is the truth. Anyone can write a file or publish a page, so its numbers stay "not confirmed by the owner" until you say that they are right. When you type the numbers or hand over your own export, saying so is enough. Results do not touch what you approved.
 
-`node <path to gtm-stack>/src/cli.ts next` compares the results of every signed launch with its plan. For each number that is due it writes one proposal with the figures behind it: go on, wait and read it again, or stop and find the cause. You answer in your terminal with `next accept` or `next refuse`, and nothing else happens by itself. `next weekly` prints the command that lets your computer do this comparison every week.
+Ask "what is due?" and the agent runs `next`, which compares the results of every approved launch with its plan. For each number that is due it writes one proposal with the figures behind it: go on, wait and read it again, or stop and find the cause. You answer yes or no in the chat, and nothing else happens by itself. `next weekly` prints the command that lets your computer do this comparison every week.
 
-A lesson becomes a proposal: one new version of one skill, in `proposals/` beside `launch/`. In that project folder, `node <path to gtm-stack>/src/cli.ts bench <proposal>` lets the old and the new version do your test tasks, and a model from another vendor judges them without knowing which is which. A new version wins only if luck is an unlikely explanation and it passes every safety trap. Then `promote <proposal>` puts it into the copy of gtm-stack that you named in the command, if you agree. Name the folder that you installed the plugin from, because an update can replace any other copy. A skill that changed in any other way stops every approval until you undo the change or sign the list again.
+A lesson becomes a proposal: one new version of one skill, in `proposals/` beside `launch/`. The command `bench <proposal>` lets the old and the new version do your test tasks, and a model from another vendor judges them without knowing which is which. A new version wins only if luck is an unlikely explanation and it passes every safety trap. Then `promote <proposal>` puts it into the suite, if you agree. For this you need your own test tasks. `heldout <folder>` copies them to a place that agents cannot read. The agent runs these commands for you, and Claude Code asks you first.
 
 ## What the program checks
 
@@ -133,7 +116,7 @@ Everything is saved as plain files in your project folder. gtm-stack has no serv
 - It cannot prove that a page it quotes is right, or that a strategy is good.
 - It takes longer and costs more than asking the model directly: 8.5 to 10.5 minutes and about $3 to $4 for a launch, against 4 to 8 minutes and $1.15 to $2.05. In our own blind comparisons, launches made the present way won 15 of 16 votes against a plain agent, on four invented products that the suite had not seen before, and two complete runs from a single request won 6 of 8. The older way, from records, never won. The judges are models, so this says nothing yet about real buyers. [The numbers](docs/architecture.md#compared-with-a-plain-agent) are in the design document.
 - It cannot tell you that a text will sell. The gates found about 140 of 147 planted defects, and real ones can be harder.
-- It is not a sandbox. Agents run under your account. It stops mistakes, shortcuts and self-approval, and it makes tampering visible if you compare the fingerprint. It does not stop a hostile program.
+- It is not a sandbox. Agents run under your account. It stops mistakes and shortcuts. It does not stop a hostile program, or an agent that claims a yes you never gave. That is why Claude Code asks you again before each thing that goes out.
 - The hook knows many outward tools, not all of them. It does not recognise a click in a browser or a script written for the purpose.
 - The channel and niche rules are not legal advice.
 - It is new, and it has not run a real launch yet. Playbooks that need a live campaign are labelled "not proven on a live campaign" until one has run.

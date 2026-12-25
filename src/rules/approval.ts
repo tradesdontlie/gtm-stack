@@ -67,13 +67,13 @@ export function approvalFits({ pkg, channels }: Pick<Facts, "pkg" | "channels">,
   const found: Found[] = [];
   const bad = (message: string): void => void found.push({ where: WHERE, message });
 
-  if (approval.product !== pkg.meta.product) bad(`The approval is for "${approval.product}", but this package is for "${pkg.meta.product}". Sign an approval for this product.`);
-  if (approval.packageDigest !== packageDigest(pkg.root)) bad("The package changed after this approval was written. Read the new brief and sign again.");
+  if (approval.product !== pkg.meta.product) bad(`The approval is for "${approval.product}", but this package is for "${pkg.meta.product}". Prepare one for this product.`);
+  if (approval.packageDigest !== packageDigest(pkg.root)) bad("The package changed after this approval was written. Prepare it again and show the owner the new brief.");
 
   const left = Date.parse(approval.expires) - now.getTime();
-  if (Number.isNaN(left)) bad(`The expiry ${approval.expires} is not a real time. Correct it and sign again.`);
+  if (Number.isNaN(left)) bad(`The expiry ${approval.expires} is not a real time. Correct it.`);
   else if (left <= 0) bad(`The approval expired at ${approval.expires}. Prepare a new one with gtm_propose.`);
-  else if (left > LONGEST_APPROVAL_DAYS * DAY_MS) bad(`The approval lasts longer than ${LONGEST_APPROVAL_DAYS} days. Choose an earlier expiry and sign again.`);
+  else if (left > LONGEST_APPROVAL_DAYS * DAY_MS) bad(`The approval lasts longer than ${LONGEST_APPROVAL_DAYS} days. Choose an earlier expiry.`);
 
   if (!(Date.parse(approval.prepared) <= now.getTime())) bad(`The approval says that it was prepared at ${approval.prepared}, which is not a time in the past. Prepare it again.`);
   if (approval.log !== START && !pkg.decisions.some(({ chain }) => chain === approval.log)) bad("The decision log lost rows that it had when this approval was prepared. Restore the log from its last good copy.");
@@ -161,7 +161,7 @@ function settlesOneGuess({ claims }: Package, now: Date, settles: string | undef
   return [];
 }
 
-/** What the signer should know about the actions themselves. The other weak points come from the package. */
+/** What the owner should know about the actions themselves. The other weak points come from the package. */
 export function weakActions({ pkg }: Facts, approval: Approval): WeakPoint[] {
   const budget = pkg.bets?.budgetUsd ?? 0;
   return [

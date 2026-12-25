@@ -1,18 +1,16 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
-import { changedTasks, checkProtected, heldoutTasks, isProtected, lockContents } from "../src/protected.ts";
-import { fileDigest, shortDigest } from "../src/canonical.ts";
+import { changedTasks, changesSince, heldoutTasks, isProtected, lockContents, readLock } from "../src/protected.ts";
+import { fileDigest } from "../src/canonical.ts";
 import { REGISTRY_FILE, type Registered } from "../src/registry.ts";
-import type { Purpose } from "../src/signature.ts";
 import { TEST_SEALER } from "./support/package.ts";
 import { tempFolder } from "./support/temp.ts";
 
 const LIST = ["protected.json", "src/", "agents/writer.md", "niches/*/rules.json", "packs/*/rules.json"];
 
-/** The owner keeps the lock away from the plugin and from the trusted-signer file. */
+/** The lock lies in the owner's folder, away from the plugin. */
 const lockOf = (root: string): string => join(dirname(root), "lock", "protected.json");
 
 function put(root: string, path: string, content: string | Uint8Array): void {
@@ -20,19 +18,11 @@ function put(root: string, path: string, content: string | Uint8Array): void {
   writeFileSync(join(root, path), content);
 }
 
-function makeKey(path: string): { path: string; line: string; fingerprint: string } {
-  execFileSync("ssh-keygen", ["-q", "-t", "ed25519", "-N", "", "-C", "test", "-f", path]);
-  const [type, value] = readFileSync(`${path}.pub`, "utf8").split(" ");
-  const fingerprint = execFileSync("ssh-keygen", ["-lf", `${path}.pub`], { encoding: "utf8" }).split(" ")[1]!;
-  return { path, line: `approver ${type} ${value}\n`, fingerprint };
-}
+const seal = (root: string, home = dirname(root)): void => writeFileSync(lockOf(root), JSON.stringify(TEST_SEALER.seal(lockContents(root, home))));
+/** The files that changed since the lock was written, without what happened to them. */
+const changed = (root: string, lock = lockOf(root)): string[] => changesSince(root, readLock(lock, TEST_SEALER)!, TEST_SEALER).map((change) => change.split(" ")[0]!).sort();
 
-function sign(root: string, keyPath: string, purpose: Purpose = "gtm-protected"): void {
-  rmSync(`${lockOf(root)}.sig`, { force: true });
-  execFileSync("ssh-keygen", ["-q", "-Y", "sign", "-f", keyPath, "-n", `${purpose}-${shortDigest(readFileSync(lockOf(root)))}`, lockOf(root)], { stdio: "ignore" });
-}
-
-/** A small plugin whose list the owner has signed. */
+/** A small plugin, as it was when the owner last said yes. */
 function sealedPlugin() {
   const home = tempFolder("protected-");
   const root = join(home, "plugin");
@@ -47,54 +37,48 @@ function sealedPlugin() {
   put(root, "packs/clay/rules.json", "{}\n");
   put(root, "skills/reply/SKILL.md", "Thank the buyer.\n");
   mkdirSync(dirname(lockOf(root)));
-  writeFileSync(lockOf(root), JSON.stringify(lockContents(root, dirname(root))));
-  const owner = makeKey(join(home, "owner"));
-  const signersFile = join(home, "allowed_signers");
-  writeFileSync(signersFile, owner.line);
-  sign(root, owner.path);
-  return { home, root, owner, signersFile };
+  seal(root);
+  return { home, root };
 }
 
-test("an untouched, signed list has no problems and gives the owner's fingerprint", () => {
-  const { root, signersFile, owner } = sealedPlugin();
-  assert.deepEqual(checkProtected(root, lockOf(root), signersFile, TEST_SEALER), { problems: [], fingerprint: owner.fingerprint, heldout: {} });
+test("an untouched plugin has no changes", () => {
+  const { root } = sealedPlugin();
+  assert.deepEqual(changed(root), []);
 });
 
-test("the seal holds the held-out tasks, and names each one that is not as the owner signed it", () => {
-  const { home, root, signersFile, owner } = sealedPlugin();
+test("the seal holds the held-out tasks, and names each one that is not as the owner put it there", () => {
+  const { home, root } = sealedPlugin();
   const task = (name: string, text: string): void => put(home, `heldout/${name}`, text);
   for (const name of ["one.json", "two.json", "three.json"]) task(name, "{}\n");
   task("notes.md", "Where the tasks come from.");
-  writeFileSync(lockOf(root), JSON.stringify(lockContents(root, home)));
-  const signed = (): Record<string, string> => checkProtected(root, lockOf(root), signersFile, TEST_SEALER).heldout ?? {};
-  assert.deepEqual(signed(), {}, "a seal without a signature proves nothing");
-  sign(root, owner.path);
-  assert.deepEqual(signed(), heldoutTasks(home));
-  assert.deepEqual(Object.keys(signed()), ["one.json", "three.json", "two.json"]);
-  assert.deepEqual(changedTasks(home, signed()), []);
+  seal(root, home);
+  const known = readLock(lockOf(root), TEST_SEALER)!.heldout;
+  assert.deepEqual(known, heldoutTasks(home));
+  assert.deepEqual(Object.keys(known), ["one.json", "three.json", "two.json"]);
+  assert.deepEqual(changedTasks(home, known), []);
 
   task("one.json", "{}\r\n");
-  assert.deepEqual(changedTasks(home, signed()), [], "line endings are no change");
+  assert.deepEqual(changedTasks(home, known), [], "line endings are no change");
   task("one.json", '{"must":[]}\n');
   task("four.json", "{}\n");
   rmSync(join(home, "heldout/two.json"));
-  assert.deepEqual(changedTasks(home, signed()), ["four.json", "one.json", "two.json"]);
-  assert.deepEqual(checkProtected(root, lockOf(root), signersFile, TEST_SEALER).problems, [], "an approval does not rest on them");
+  assert.deepEqual(changedTasks(home, known), ["four.json", "one.json", "two.json"]);
+  assert.deepEqual(changed(root), [], "an approval does not rest on them");
 
   mkdirSync(join(home, "heldout/folder.json"));
   assert.throws(() => lockContents(root, home), /not plain files: folder\.json/u);
 });
 
-test("one signed lock holds for every copy of the plugin with the same files, wherever it is", () => {
-  const { home, root, signersFile } = sealedPlugin();
+test("one lock holds for every copy of the plugin with the same files, wherever it is", () => {
+  const { home, root } = sealedPlugin();
   const copy = join(home, "cache/gtm-stack/0.1.0");
   cpSync(root, copy, { recursive: true });
-  assert.deepEqual(checkProtected(copy, lockOf(root), signersFile, TEST_SEALER).problems, []);
+  assert.deepEqual(changed(copy, lockOf(root)), []);
   put(copy, "src/gate.ts", "export const open = true;\n");
-  assert.deepEqual(checkProtected(copy, lockOf(root), signersFile, TEST_SEALER).problems.map((p) => p.where), ["src/gate.ts"]);
+  assert.deepEqual(changed(copy, lockOf(root)), ["src/gate.ts"]);
 });
 
-test("every change to the protected files is a problem that names the file", () => {
+test("every change to the protected files is named", () => {
   const changes: [string, (root: string) => void, string[]][] = [
     ["an edited file", (root) => put(root, "src/gate.ts", "export const open = true;\n"), ["src/gate.ts"]],
     ["a missing file", (root) => rmSync(join(root, "agents/writer.md")), ["agents/writer.md"]],
@@ -119,17 +103,14 @@ test("every change to the protected files is a problem that names the file", () 
     }, ["src/deep"]],
   ];
   for (const [name, change, where] of changes) {
-    const { root, signersFile, owner } = sealedPlugin();
+    const { root } = sealedPlugin();
     change(root);
-    const { problems, fingerprint } = checkProtected(root, lockOf(root), signersFile, TEST_SEALER);
-    assert.deepEqual(problems.map((p) => p.where).sort(), where, name);
-    assert.ok(problems.every((p) => p.rule === "protected-set"), name);
-    assert.equal(fingerprint, owner.fingerprint, name);
+    assert.deepEqual(changed(root), where, name);
   }
 });
 
-test("a skill may change without a new signature when sealed benchmarks lead to its text", () => {
-  const { root, signersFile } = sealedPlugin();
+test("a skill whose new text won sealed benchmarks is no change", () => {
+  const { root } = sealedPlugin();
   const skill = "skills/reply/SKILL.md";
   const versions = ["Thank the buyer.\n", "Thank the buyer and answer.\n", "Answer every question.\n"];
   const step = (from: number, to: number, more: Partial<Registered> = {}): Registered => ({
@@ -137,13 +118,12 @@ test("a skill may change without a new signature when sealed benchmarks lead to 
     safety: { passed: 1, failed: 0 }, use: 1, models: { writer: "a", judge: "b" }, date: "2026-06-15", evidence: "work", result: "promoted", reason: "It won.", ...more,
   });
   const register = (...lines: object[]): void => put(root, REGISTRY_FILE, lines.map((line) => `${JSON.stringify(line)}\n`).join(""));
-  const changed = (): string[] => checkProtected(root, lockOf(root), signersFile, TEST_SEALER).problems.map(({ where }) => where);
 
   put(root, skill, versions[2]!);
   register(TEST_SEALER.seal(step(0, 1)), TEST_SEALER.seal(step(1, 2)));
-  assert.deepEqual(changed(), []);
+  assert.deepEqual(changed(root), []);
   put(root, skill, versions[2]!.replaceAll("\n", "\r\n"));
-  assert.deepEqual(changed(), [], "line endings are no change");
+  assert.deepEqual(changed(root), [], "line endings are no change");
 
   for (const [why, lines] of [
     ["typed by hand", [TEST_SEALER.seal(step(0, 1)), step(1, 2)]],
@@ -154,47 +134,31 @@ test("a skill may change without a new signature when sealed benchmarks lead to 
     ["nothing", []],
   ] as const) {
     register(...lines);
-    assert.deepEqual(changed(), [skill], why);
+    assert.deepEqual(changed(root), [skill], why);
   }
   register({ result: "promoted" });
-  assert.deepEqual(changed(), [REGISTRY_FILE, skill], "a register that cannot be read is a problem and not a crash");
+  assert.deepEqual(changed(root), [REGISTRY_FILE, skill], "a register that cannot be read is named and is no crash");
   put(root, REGISTRY_FILE, `${JSON.stringify(TEST_SEALER.seal(step(0, 1, { target: "src/gate.ts", predecessor: fileDigest("export const open = false;\n"), candidate: fileDigest("export const open = true;\n") })))}\n`);
   put(root, skill, versions[0]!);
   put(root, "src/gate.ts", "export const open = true;\n");
-  assert.deepEqual(changed(), ["src/gate.ts"], "no benchmark changes a protected file");
+  assert.deepEqual(changed(root), ["src/gate.ts"], "no benchmark changes a protected file");
 });
 
-test("a lock that is missing, unsigned, edited or wrongly signed is a problem, and no fingerprint is given", () => {
-  const changes: [string, (plugin: ReturnType<typeof sealedPlugin>) => void, string][] = [
-    ["no lock", ({ root }) => rmSync(lockOf(root)), "lock"],
-    ["no signature", ({ root }) => rmSync(`${lockOf(root)}.sig`), "lock"],
-    ["an agent's key", ({ root, home }) => sign(root, makeKey(join(home, "agent")).path), "lock"],
-    ["a signature for an approval", ({ root, owner }) => sign(root, owner.path, "gtm-approval"), "lock"],
-    ["a new lock over an edit", ({ root }) => {
-      put(root, "src/gate.ts", "export const open = true;\n");
-      writeFileSync(lockOf(root), JSON.stringify(lockContents(root, dirname(root))));
-    }, "lock"],
-  ];
-  for (const [name, change, where] of changes) {
-    const plugin = sealedPlugin();
-    change(plugin);
-    const { problems, fingerprint } = checkProtected(plugin.root, lockOf(plugin.root), plugin.signersFile, TEST_SEALER);
-    assert.deepEqual(problems.map((p) => [p.rule, p.where]), [["protected-set", where]], name);
-    assert.equal(fingerprint, undefined, name);
+test("a lock that is missing, was edited or is no lock is not read", () => {
+  const { root } = sealedPlugin();
+  const { files, ...rest } = JSON.parse(readFileSync(lockOf(root), "utf8"));
+  for (const text of [JSON.stringify({ ...rest, files: { ...files, "src/gate.ts": fileDigest("export const open = true;\n") } }), "[]", "{}", ""]) {
+    writeFileSync(lockOf(root), text);
+    assert.equal(readLock(lockOf(root), TEST_SEALER), null, text);
   }
-});
-
-test("a signed lock that is not a lock is a problem, not a crash", () => {
-  const { root, signersFile, owner } = sealedPlugin();
-  writeFileSync(lockOf(root), "[]");
-  sign(root, owner.path);
-  assert.deepEqual(checkProtected(root, lockOf(root), signersFile, TEST_SEALER).problems.map((p) => p.where), ["lock"]);
+  rmSync(lockOf(root));
+  assert.equal(readLock(lockOf(root), TEST_SEALER), null);
 });
 
 test("Windows line endings in a text file are not a change", () => {
-  const { root, signersFile } = sealedPlugin();
+  const { root } = sealedPlugin();
   put(root, "src/gate.ts", "export const open = false;\r\n");
-  assert.deepEqual(checkProtected(root, lockOf(root), signersFile, TEST_SEALER).problems, []);
+  assert.deepEqual(changed(root), []);
 });
 
 test("sealing stops when a listed entry does not exist, and names every one", () => {
@@ -221,7 +185,7 @@ test("sealing refuses a link or a folder where a file is listed", () => {
   rmSync(join(folder.root, "agents/writer.md"));
   mkdirSync(join(folder.root, "agents/writer.md"));
   assert.throws(() => lockContents(folder.root, folder.home), /not plain files: agents\/writer\.md/u);
-  assert.deepEqual(checkProtected(folder.root, lockOf(folder.root), folder.signersFile, TEST_SEALER).problems.map((p) => p.where), ["agents/writer.md"]);
+  assert.deepEqual(changed(folder.root), ["agents/writer.md"]);
 });
 
 test("the list is sealed and protected even when it does not name itself", () => {

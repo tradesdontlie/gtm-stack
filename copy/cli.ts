@@ -2,6 +2,7 @@
 import { createInterface } from "node:readline/promises";
 import { parseArgs } from "node:util";
 import { localHost } from "../src/host.ts";
+import { askBeforeSending } from "../src/workspace.ts";
 import type { Ask, Command } from "./commands/command.ts";
 import { JOBS } from "./commands/jobs.ts";
 import { LAUNCH } from "./commands/launch.ts";
@@ -29,7 +30,9 @@ export async function runCopy(args: readonly string[], { engineOf = (project) =>
   const command = Object.hasOwn(COMMANDS, name) ? COMMANDS[name]! : undefined;
   if (!command) return ["Commands:", ...Object.values(COMMANDS).map(({ usage, about, owner }) => `  ${usage}\n      ${about}${owner ? " For the owner, in their own terminal." : ""}`)].join("\n");
   if (command.owner && !isTerminal) throw new Error(`"${name}" is for a person at their own terminal. Give them the command and wait.`);
-  return command.run(engineOf(values.in ?? process.cwd()), rest, values, ask);
+  const engine = engineOf(values.in ?? process.cwd());
+  askBeforeSending(engine.host);
+  return command.run(engine, rest, values, ask);
 }
 
 if (import.meta.main) {

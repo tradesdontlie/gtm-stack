@@ -23,11 +23,11 @@ Answer the question, then give the person a sentence they can send. Do not start
 
 **What people ask most**
 
-- *Will it post something by itself?* No. It has no code for that. It prepares, you sign, you carry it out.
-- *What do I have to do for a launch?* Two things. You ask for it, and you sign it. Nothing in between waits for you.
-- *Who picks the wording?* In a launch a writer of its own does, and you sign the whole plan. If you want other words, say so before you sign. For a single text you pick. Up to three versions wait on your desk, best first.
-- *How do I approve?* Run the `sign` command in your own terminal. `gtm_propose` gives it in full. It prints the brief, asks for your passphrase and writes the final texts. Compare the fingerprint it shows with yours.
-- *What happens after the launch?* Give the agent the numbers. `gtm next` compares them with the plan and proposes what to do. You accept or refuse.
+- *Will it post something by itself?* No. It has no code for that. It prepares, and you say yes in the chat. Before each tool that posts, sends or pays, Claude Code asks you.
+- *What do I have to do for a launch?* Two things. You ask for it, and you say yes. Nothing in between waits for you.
+- *Who picks the wording?* In a launch a writer of its own does, and you say yes to the whole plan. If you want other words, say so first. For single texts up to three versions wait on your desk, best first. You pick, or you let the reviewer pick.
+- *How do I approve?* Say yes in the chat, in your own words. There is no key, no password and no command. Then the finished texts lie in `texts/<product>/`.
+- *What happens after the launch?* Give the agent the numbers. It compares them with the plan and proposes what to do. You say yes or no.
 - *Why does it say `unknown`?* Because nobody could show a source. Give it the fact, or let it test it.
 - *Why is a gate closed?* Ask for `gtm_check`. It names the rule and what fixes it.
 - *The `gtm` tools are missing.* Run `/mcp` and look for `gtm`. It needs Node 22.18 or newer on the path. A session started with `--strict-mcp-config` switches it off.

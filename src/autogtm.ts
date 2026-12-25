@@ -91,7 +91,7 @@ function create(host: Host, pkg: Package, run: Run, site = ""): string {
   const address = URL.parse(site);
   if (address?.protocol !== "https:" || address.username) throw new Error("Give the product's own web address after its name, starting with https://. AutoGTM ties its brand rules to it.");
   const { state, approval } = approvalState(host, pkg);
-  if (state !== "signed and valid" || !approval) throw new Error(`Only an approved package goes to AutoGTM. This one is: ${state}.`);
+  if (state !== "approved" || !approval) throw new Error(`Only an approved package goes to AutoGTM. This one is: ${state}.`);
   const made = ask(run, "create", pkg.meta.product, JSON.stringify(projectFile(pkg, approval, site)));
   limitsStayZero(made.product?.limits);
   return `Added "${pkg.meta.product}" to the rehearsal ledger. Nothing can be sent or spent: every limit is zero.`;

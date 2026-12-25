@@ -226,7 +226,7 @@ function isEvidence({ claims, decisions, read }: Package, evidence: string): boo
   return claims.has(evidence) || (isFile && read(evidence) !== null);
 }
 
-/** Puts the author's reason beside a finding they do not accept. The owner reads both before signing. */
+/** Puts the author's reason beside a finding they do not accept. The owner reads both before they decide. */
 export function answerFinding(root: string, { lens, target, finding: id, reason, evidence }: AnswerInput, { sealer, now }: Pick<ReviewDeps, "sealer" | "now">): Sealed<Answer> {
   const pkg = load(root);
   const stateOf = (each: Lens): Standing => standing(pkg, each, target, readWork(pkg, each, target).digest);

@@ -92,7 +92,7 @@ export const claimsOfBet = ({ inputs }: Bet): string[] => Object.values(inputs).
 /** `chooses` says which numbers a sentence sets itself, so that they need no proof: a stop rule sets any, and a question only small counts. */
 export type ToTheOwner = { part: string; text: string; chooses: "any" | "counts" | "none" };
 
-/** What an agent wrote for the owner to read before signing: the case for it, what to find out, the plan and how it is judged. */
+/** What an agent wrote for the owner to read before they decide: the case for it, what to find out, the plan and how it is judged. */
 export function toTheOwner(approval: Pick<Approval, "why" | "questions" | "assumptions" | "steps"> | null, metrics: Metrics | null): ToTheOwner[] {
   if (!approval) return [];
   const told = (part: string, text: string, chooses: ToTheOwner["chooses"] = "none"): ToTheOwner => ({ part, text, chooses });
@@ -107,11 +107,11 @@ export function toTheOwner(approval: Pick<Approval, "why" | "questions" | "assum
   ];
 }
 
-/** The claims cited in what the owner reads: in the case for signing, in the plan, and in the reason for each decision. */
+/** The claims cited in what the owner reads: in the case for the plan, in the plan, and in the reason for each decision. */
 export const reasonsOf = ({ approval, owner, pkg }: Facts): string[] =>
   [...toTheOwner(approval, pkg.metrics).map(({ text }) => text), ...owner.terms.map(({ why }) => why)].flatMap((text) => parseAsset(text).claims);
 
-/** Everything the owner would sign for: the plan, the texts, the reasons given for signing and the guess that a test settles. */
+/** Everything the owner would agree to: the plan, the texts, the reasons given for it and the guess that a test settles. */
 export const claimsInUse = (facts: Facts): Claim[] => withBasis(facts.pkg.claims, [
   ...planClaims(facts).map(({ id }) => id), ...facts.assets.flatMap(({ claims }) => claims),
   ...reasonsOf(facts), ...(facts.settles ? [facts.settles] : []),

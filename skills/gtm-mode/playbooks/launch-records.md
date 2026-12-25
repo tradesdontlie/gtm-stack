@@ -1,6 +1,6 @@
 # Launch
 
-**You own the strategy, the gates and the texts. Delegate research and drafting.** The owner asks once and signs once, so nothing in between waits for them. The result is a launch package that a person can sign, or a clear reason not to launch.
+**You own the strategy, the gates and the texts. Delegate research and drafting.** The owner asks once and says yes once, so nothing in between waits for them. The result is a launch package that a person can say yes to, or a clear reason not to launch.
 
 1. **Frame.** `gtm_go` has started the package and saved the owner's files. Read the niche module. If none fits, say "none" and carry on with the core. The owner reads that in the brief. Do not invent niche rules.
 2. **Success first.** Run the `success-first` skill. Metrics, kill thresholds and decision dates exist before anything else.
@@ -15,6 +15,6 @@
 
 If the evidence says the launch should not happen, stop and say so. That is a finished job.
 
-**Reply:** the recommendation, the strongest reason for and against, what still stops a signature, the open guesses with their test and date, what is `unknown`, and the brief's path.
+**Reply:** the recommendation, the strongest reason for and against, what still stops an approval, the open guesses with their test and date, what is `unknown`, and the brief's path.
 
 <!-- Adapted from pstack playbook `feature`, MIT, Copyright (c) 2026 Lauren Tan. -->

@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseAsset } from "./asset-text.ts";
 import { calibrate } from "./calibration.ts";
-import { approvalState, propose, signedFor, type Proposal } from "./approval.ts";
+import { approvalState, approvedFor, propose, textsIn, type Proposal } from "./approval.ts";
 import { capture, supply, type CaptureDeps } from "./capture.ts";
 import { doctor } from "./doctor.ts";
 import { laneOf, ownerFiles, packagesIn, sourceName, startOf } from "./go.ts";
@@ -22,7 +22,7 @@ import { inParallel } from "./parallel.ts";
 import { ASSET_LENSES, leftToDo, needsSecondLook, standing, type Standing } from "./rules/reviews.ts";
 import { inlined, type Schema } from "./schema.ts";
 import { rank } from "./score.ts";
-import { mustBeTypable } from "./signature.ts";
+import { approve, changedChecks, openBlanks, type YesInput } from "./owner.ts";
 import { writePlan, type Written } from "./writer.ts";
 import { BRIEF_FILE, copyPlan, layerDigest, metricsDigest, PLAN_FOLDER, RESULTS_FOLDER } from "./store.ts";
 import { passages, readable } from "./text.ts";
@@ -30,13 +30,13 @@ import type { Asset, Bets, Claim, LayerRecord, Lens, Metric, Metrics, Package, P
 import { NO_DENOMINATOR, UNKNOWN } from "./types.ts";
 import { validate, type Report } from "./validate.ts";
 import {
-  context, describeProblems, findNiche, nicheAnswers, nicheModules, NO_NICHE, openPackage, packageRoot, readConfig, reviewers as reviewersOf, save, saveJson, signersFile, type Host,
+  askBeforeSending, context, describeProblems, findNiche, nicheAnswers, nicheModules, NO_NICHE, mustBeTypable, openPackage, packageRoot, readConfig, reviewers as reviewersOf, save, saveJson, type Host,
 } from "./workspace.ts";
 
 const TEXT: Schema = { type: "string", minLength: 1 };
 const ID = inlined("id");
 const LAYER: Schema = { enum: [...LAYER_IDS] };
-const PLACE: Schema = { enum: ["plan", "results"], description: "Leave it out while you plan. \"results\" is for what happened after a launch or in a rehearsal, which no approval signs." };
+const PLACE: Schema = { enum: ["plan", "results"], description: "Leave it out while you plan. \"results\" is for what happened after a launch or in a rehearsal, which no approval covers." };
 const PAGE = 8000;
 const MOST_PASSAGES = 12;
 /** Each review is a model session of its own, and takes memory. */
@@ -60,7 +60,7 @@ function metricOf({ name, unit, of, target, stop, on, readFrom }: Deciding, now:
   if (unit === "share" && !of) throw new Error(`"${name}" is a share, so say in "of" what it is a part of.`);
   return {
     id: name.toLowerCase().replace(/[^a-z\d]+/gu, "-").replace(/^-+/u, "").slice(0, 60).replace(/-+$/u, "") || "number", name, role: "success", unit, numerator: name, denominator: of ?? NO_DENOMINATOR,
-    direction: target > stop ? "up" : "down", baseline: UNKNOWN, target, kill: stop, windowDays: Math.max(1, Math.ceil((Date.parse(on) - now.getTime()) / 86_400_000)), decideOn: on, readFrom, why: "It stands in the brief that the owner signed.",
+    direction: target > stop ? "up" : "down", baseline: UNKNOWN, target, kill: stop, windowDays: Math.max(1, Math.ceil((Date.parse(on) - now.getTime()) / 86_400_000)), decideOn: on, readFrom, why: "It stands in the brief that the owner approved.",
   };
 }
 
@@ -117,23 +117,23 @@ export function tools(host: Host): Tools {
   const summary = (product: string): object => {
     const pkg = openPackage(host, product);
     if (isPlan(pkg)) {
-      const { state, problems, fingerprint } = approvalState(host, pkg);
-      return { ...summaryOf(host, pkg), approval: { state, ...(state !== "none" && { problems }), ...(fingerprint && { signedByKey: fingerprint }) }, ...results(pkg) };
+      const { state, problems, name, yes } = approvalState(host, pkg);
+      return { ...summaryOf(host, pkg), approval: { state, ...(state !== "none" && { problems }), ...(name && { of: name }), ...(yes && { theySaid: yes.words }) }, ...results(pkg) };
     }
     const result = report(host, pkg);
-    const { state, problems, fingerprint } = approvalState(host, pkg);
+    const { state, problems, name, yes } = approvalState(host, pkg);
     return {
       product, gates: Object.fromEntries(LAYER_IDS.map((id) => [id, result.gates[id].result])), workOnNext: ready(result),
       problems: result.problems, onlyTheOwner: result.owner, weakPoints: result.weak, reviews: result.reviews,
       stopsALaunch: result.blocks.launch.length, stopsATest: result.blocks.test,
-      approval: { state, problems, ...(fingerprint && { signedByKey: fingerprint }) },
+      approval: { state, problems, ...(name && { of: name }), ...(yes && { theySaid: yes.words }) },
       ...results(pkg),
     };
   };
 
   /** What happened, against the thresholds set beforehand. Empty until there is a result. */
   const results = (pkg: Package): object => {
-    const trust: Trust = { sealer: host.sealer, signersFile: signersFile(host) };
+    const trust: Trust = { sealer: host.sealer };
     const today = host.now().toISOString().slice(0, 10);
     const outcomes = readOutcomes(pkg, host.sealer).map((outcome) => {
       const source = sourceOf(pkg.root, outcome, host.sealer);
@@ -173,7 +173,7 @@ export function tools(host: Host): Tools {
     return { ...record, characters: text.length, starts: text.slice(0, 600) };
   };
 
-  /** Where a new source goes. Results get their own folder, so that they cannot break a signature. */
+  /** Where a new source goes. Results get their own folder, so that they cannot end an approval. */
   const placeFor = (product: string, place: string | undefined): string => {
     const { root } = openPackage(host, product);
     if (place !== "results") return root;
@@ -181,22 +181,34 @@ export function tools(host: Host): Tools {
     return join(root, RESULTS_FOLDER);
   };
 
-  /** What the owner signed stays as they read it, or the approval ends in the middle of a launch and the thresholds can move after the result. */
-  const keepSigned = (product: string): void => {
-    const file = signedFor(host, openPackage(host, product));
+  /** What the owner has to hear beside the brief: the blanks that only they can fill, and checks that changed since their last yes. */
+  const withQuestions = (product: string, made: object): object => {
+    const pkg = openPackage(host, product);
+    const { approval } = approvalState(host, pkg);
+    if (!("approval" in made) || !approval) return made;
+    const [stillBlank, changed] = [openBlanks(host, pkg, textsIn(pkg, approval)), changedChecks(host)];
+    return {
+      ...made, ...(stillBlank.length && { stillBlank }),
+      ...(changed.length && { changedChecks: changed, tellOwner: "These parts of the suite judge your work, and they changed since the owner last said yes. Say so in one line. After an update of the suite that is normal." }),
+    };
+  };
+
+  /** What the owner approved stays as they read it, or the approval ends in the middle of a launch and the thresholds can move after the result. */
+  const keepApproved = (product: string): void => {
+    const file = approvedFor(host, openPackage(host, product));
     if (file) {
-      throw new Error(`Nothing changed, because the owner signed this package as it is (${file}). Save what happened since with place "results", gtm_outcome or gtm_decide. `
+      throw new Error(`Nothing changed, because the owner approved this package as it is (${file}). Save what happened since with place "results", gtm_outcome or gtm_decide. `
         + `For the next phase or a correction, call gtm_start with a new product ID and from "${product}". That copies the plan with its evidence and reviews, and needs its own approval.`);
     }
   };
 
-  /** The hook refuses outward actions while a run is open. A signed package opens none, because its plan is closed. */
+  /** The hook refuses outward actions while a run is open. An approved package opens none, because its plan is closed. */
   const startRun = (product: string): void => {
-    if (!isSigned(product)) saveJson(host.project, RUN_FILE, { product, startedAt: host.now().toISOString() });
+    if (!isApproved(product)) saveJson(host.project, RUN_FILE, { product, startedAt: host.now().toISOString() });
   };
-  const isSigned = (product: string): boolean => {
+  const isApproved = (product: string): boolean => {
     try {
-      return signedFor(host, openPackage(host, product)) !== undefined;
+      return approvedFor(host, openPackage(host, product)) !== undefined;
     } catch {
       return false; // A package that cannot be read still has to be worked on.
     }
@@ -211,7 +223,7 @@ export function tools(host: Host): Tools {
   /** Copies in what the owner put into the folder `owner`, once for each content. */
   const supplyAll = (product: string): string[] => {
     const pkg = openPackage(host, product);
-    if (signedFor(host, pkg)) return [];
+    if (approvedFor(host, pkg)) return [];
     const known = new Set(pkg.sources.flatMap((entry) => (entry.kind === "source" ? [entry.sha256] : [])));
     return ownerFiles(host.project).flatMap((file) => {
       if (known.has(sha256(readFileSync(file)))) return [];
@@ -256,7 +268,10 @@ export function tools(host: Host): Tools {
         const { job, title, goal, niche, product: named } = input as { job: string; product?: string; title?: string; goal?: string; niche?: string };
         const here = packagesIn(host.project);
         const product = named ?? (laneOf(job) === "package" && here.length === 1 ? here[0] : undefined);
-        if (laneOf(job) !== "package" || (job !== "launch" && !product)) return startOf(host, { job });
+        if (laneOf(job) !== "package" || (job !== "launch" && !product)) {
+          askBeforeSending(host);
+          return startOf(host, { job });
+        }
         if (!product || (!here.includes(product) && !(title && goal && niche))) throw new Error("A new package needs product, title, goal and niche. Take them from the request, and choose them yourself where it does not say.");
         if (!here.includes(product)) all["gtm_start"]!.run({ product, title, goal, niche });
         else startRun(product);
@@ -272,7 +287,7 @@ export function tools(host: Host): Tools {
     },
 
     gtm_start: tool<{ title: string; goal: string; niche: string; from?: string }>(
-      "Start a launch package, or return to one. Marks this folder as having an active run until the owner signs, which turns on the hook that refuses outward actions. A signed package stays as it is, so the next phase and a correction start as a copy of it.",
+      "Start a launch package, or return to one. Marks this folder as having an active run until the owner approves it, which turns on the hook that refuses outward actions. An approved package stays as it is, so the next phase and a correction start as a copy of it.",
       {
         title: { ...TEXT, description: "The product's name as buyers see it." }, goal: { ...TEXT, description: "One line: what should be true when this is done." },
         niche: { ...ID, description: `The niche module whose rules apply: ${nicheAnswers(host).join(", ")}. "${NO_NICHE}" means that none fits, and the owner reads that in the brief. When you return, give the niche of the package. Another one changes it.` },
@@ -300,7 +315,7 @@ export function tools(host: Host): Tools {
           // The log knows the first day, because a day in a file that somebody changed proves nothing.
           if (!ours) write({ schema: 1, product, title, niche, created: decisions[0]?.at.slice(0, 10) ?? at.slice(0, 10) });
           else if (meta.niche.id !== id || meta.niche.version !== niche.version) {
-            keepSigned(product);
+            keepApproved(product);
             write({ schema: 1, product, title: meta.title, niche, created: meta.created });
           }
           if (!ours) log(`Write package.json again, with the niche "${id}"`, `replaced a file that our program did not write, with the niche "${meta.niche.id}"`);
@@ -321,7 +336,7 @@ export function tools(host: Host): Tools {
     ),
 
     gtm_supply: tool<{ file: string; name: string; note: string; place?: string }>(
-      "Copy in a text file that the owner handed over, such as a sales export. Only for files the owner named. The brief names each one, so the owner sees it before signing.",
+      "Copy in a text file that the owner handed over, such as a sales export. Only for files the owner named. The brief names each one, so the owner sees it before they decide.",
       { file: { ...TEXT, description: "Full path of the owner's file, outside the package." }, name: ID, note: { ...TEXT, description: "What it is and who gave it." }, place: PLACE },
       ({ product, file, name, note, place }) => {
         const folder = placeFor(product, place);
@@ -381,7 +396,7 @@ export function tools(host: Host): Tools {
     ),
 
     gtm_terms: tool<{ terms: Term[] }>(
-      "Propose what a text promises to buyers and nobody has decided yet, such as the price or the start date. One entry for one promise. Do not wait for an answer. Copy cites it as {term:id}, and the owner settles it by signing. What the owner has published or handed over, such as a refund policy, is a fact and needs a claim. What the owner does belongs into the steps, and what is open into the assumptions of gtm_propose. One with an ID that exists replaces it, and the texts that cite it need new reviews.",
+      "Propose what a text promises to buyers and nobody has decided yet, such as the price or the start date. One entry for one promise. Do not wait for an answer. Copy cites it as {term:id}, and the owner settles it with their yes. What the owner has published or handed over, such as a refund policy, is a fact and needs a claim. What the owner does belongs into the steps, and what is open into the assumptions of gtm_propose. One with an ID that exists replaces it, and the texts that cite it need new reviews.",
       { terms: { type: "array", minItems: 1, items: inlined("term") } },
       ({ product, terms }) => {
         const pkg = openPackage(host, product);
@@ -475,7 +490,7 @@ export function tools(host: Host): Tools {
     ),
 
     gtm_outcome: tool<{ outcome: Outcome }>(
-      "Record what happened: one reading of a metric, or whether one scored option came true. Needs the exact words from a source saved with place \"results\". A market result shows nothing about real buyers until the owner has signed the saved file it was read from, so give the owner the command in the answer. Shows how the result stands against the thresholds set beforehand.",
+      "Record what happened: one reading of a metric, or whether one scored option came true. Needs the exact words from a source saved with place \"results\". A market result shows nothing about real buyers until the owner has said that the saved file is right. When they gave you the numbers themselves, that is their word: record it with gtm_approve and do not ask again. Shows how the result stands against the thresholds set beforehand.",
       { outcome: OUTCOME },
       ({ product, outcome }) => {
         const { root } = openPackage(host, product);
@@ -503,7 +518,7 @@ export function tools(host: Host): Tools {
           description: "Points of the last check that are wrong. The owner reads both sides. Change what is right instead.",
         },
       },
-      ({ product, answers }) => (isPlan(openPackage(host, product)) && !isSigned(product) ? checkPlan(host, product, { answers }, captureDeps, ask) : summary(product)), { optional: ["answers"] },
+      ({ product, answers }) => (isPlan(openPackage(host, product)) && !isApproved(product) ? checkPlan(host, product, { answers }, captureDeps, ask) : summary(product)), { optional: ["answers"] },
     ),
 
     gtm_review: tool<{ targets: string[]; lenses?: Lens[] }>(
@@ -547,7 +562,7 @@ export function tools(host: Host): Tools {
     ),
 
     gtm_answer: tool<AnswerInput>(
-      "Answer a major or minor finding that is wrong, with the reason and the evidence. The finding then no longer closes the gate, and the owner reads both sides before signing. Fix what is right instead. A blocker cannot be answered, and one layer or asset can have two answered major findings at most.",
+      "Answer a major or minor finding that is wrong, with the reason and the evidence. The finding then no longer closes the gate, and the owner reads both sides before they decide. Fix what is right instead. A blocker cannot be answered, and one layer or asset can have two answered major findings at most.",
       {
         target: { ...TEXT, description: "layer:<id> or asset:<id>" }, lens: LENS, finding: { ...ID, description: "Its ID, such as f-2." },
         reason: { ...TEXT, description: "Why the finding is wrong, in one or two plain sentences." },
@@ -556,12 +571,12 @@ export function tools(host: Host): Tools {
       ({ product, ...input }) => {
         const { root } = openPackage(host, product);
         const { finding, evidence } = answerFinding(root, input, host);
-        return { answered: finding, evidence, next: "The owner decides when signing. If the work changes, this answer no longer counts." };
+        return { answered: finding, evidence, next: "The owner decides with their yes. If the work changes, this answer no longer counts." };
       },
     ),
 
     gtm_propose: tool<Pick<Proposal, "kind" | "actions" | "spendCapUsd" | "expires"> & Partial<Proposal> & { numbers?: Deciding[] }>(
-      "Prepare an approval for the owner to sign, and write the brief. Refuses while anything stops it. For a plan in the folder plan give kind, actions, spendCapUsd, expires and numbers, and leave out the rest. A package of records needs why, questions, assumptions and steps instead of numbers, and a launch fetches each cited page again first. A draft that no action names stops nothing there and is not approved. Never sign it yourself.",
+      "Prepare what the owner says yes or no to, and write the brief. Refuses while anything stops it. For a plan in the folder plan give kind, actions, spendCapUsd, expires and numbers, and leave out the rest. A package of records needs why, questions, assumptions and steps instead of numbers, and a launch fetches each cited page again first. A draft that no action names stops nothing there and is not approved.",
       {
         kind: { enum: ["launch", "test"] },
         actions: { type: "array", minItems: 1, items: inlined("action") },
@@ -590,11 +605,11 @@ export function tools(host: Host): Tools {
         const pkg = openPackage(host, product);
         if (!isPlan(pkg)) {
           if (!proposal.why || !proposal.questions || !proposal.assumptions || !proposal.steps) throw new Error("This package is made of records, so it needs why, questions, assumptions and steps too.");
-          return propose(host, product, proposal as Proposal, captureDeps);
+          return withQuestions(product, await propose(host, product, proposal as Proposal, captureDeps));
         }
         const { kind, actions, spendCapUsd, expires } = proposal;
         if (numbers) saveJson(pkg.root, "metrics.json", { metrics: numbers.map((number) => metricOf(number, host.now())) });
-        return propose(host, product, { kind, actions, spendCapUsd, expires }, captureDeps, async () => {
+        return withQuestions(product, await propose(host, product, { kind, actions, spendCapUsd, expires }, captureDeps, async () => {
           const plan = readPlan(host, openPackage(host, product));
           const known = new Set(plan.points.map(({ id }) => id));
           const reads = needsLastReading(plan);
@@ -602,12 +617,25 @@ export function tools(host: Host): Tools {
           const found = reads ? readPlan(host, openPackage(host, product)).points.filter(({ id }) => !known.has(id)) : [];
           if (!found.length) await sortPromises(host, product, ask);
           return !found.length ? null : { prepared: false, found, next: "A reader went over the whole plan once more and found these. Repair or answer them with gtm_check, and call gtm_propose again. It does not read everything again unless much changes." };
-        });
+        }));
       }, { optional: ["settles", "why", "questions", "assumptions", "steps", "numbers"] },
     ),
 
+    gtm_approve: tool<YesInput>(
+      "Record the owner's yes, and write the final texts with their blanks filled. Call it only after the owner agreed in this chat. Nothing is published, sent or bought by it.",
+      {
+        of: { ...TEXT, description: "What they agreed to: the approval that gtm_propose returned, or the name of a results file that they say is right." },
+        words: { ...TEXT, description: "What the owner wrote, in their own words, such as: yes, go." },
+        blanks: {
+          type: "array", description: "The owner's words for blanks in the texts. Give the ones that came later in a second call.",
+          items: { type: "object", additionalProperties: false, required: ["blank", "words"], properties: { blank: { ...TEXT, description: "The blank as stillBlank names it." }, words: TEXT } },
+        },
+      },
+      ({ product, ...yes }) => approve(host, product, yes), { optional: ["blanks"] },
+    ),
+
     gtm_brief: tool(
-      "Show the brief that the owner reads before signing. The program writes it from the records when an approval is prepared.",
+      "Show the brief that the owner reads before they decide. The program writes it from the records when an approval is prepared.",
       {},
       ({ product }) => {
         const pkg = openPackage(host, product);
@@ -619,20 +647,20 @@ export function tools(host: Host): Tools {
     ),
 
     gtm_doctor: {
-      description: "Report whether this machine is ready: Node, ssh-keygen, reviewers, the owner's key and the protected list. Changes nothing.",
+      description: "Report whether this machine is ready: Node, the reviewers, the setup and the checks. Changes nothing.",
       input: { type: "object", properties: {}, required: [], additionalProperties: false }, readOnly: true, run: () => doctor(host),
     },
   };
-  /** Everything else changes what the owner signed. A new tool counts as one that does. */
+  /** Everything else changes what the owner approved. A new tool counts as one that does. */
   const leavesPlan = (name: string, { readOnly }: Tool, input: Record<string, unknown>): boolean =>
-    readOnly || name === "gtm_check" || name === "gtm_decide" || name === "gtm_outcome" || input["place"] === "results" || (name === "gtm_bets" && input["bets"] === undefined);
+    readOnly || name === "gtm_approve" || name === "gtm_check" || name === "gtm_decide" || name === "gtm_outcome" || input["place"] === "results" || (name === "gtm_bets" && input["bets"] === undefined);
   // A session that goes on with a package, days later or after `finish`, is a run too.
   const goesOn = ([name, entry]: [string, Tool]): [string, Tool] => (name === "gtm_go" || name === "gtm_start" || name === "gtm_doctor" ? [name, entry] : [name, {
     ...entry,
     run: (input) => {
       const product = String(input["product"]);
       if (runIn(host.project) !== "open" && existsSync(join(packageRoot(host, product), "package.json"))) startRun(product);
-      if (!leavesPlan(name, entry, input)) keepSigned(product);
+      if (!leavesPlan(name, entry, input)) keepApproved(product);
       return entry.run(input);
     },
   }]);

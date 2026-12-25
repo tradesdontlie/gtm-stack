@@ -1,5 +1,5 @@
 {
-  "description": "Keeps signatures, protected files and outward actions in the owner's hands",
+  "description": "Keeps publishing, sending and buying, and the files that judge the work, in the owner's hands",
   "hooks": {
     "PreToolUse": [
       {

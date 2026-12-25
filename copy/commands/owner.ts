@@ -45,7 +45,7 @@ export const OWNER_COMMANDS: Record<string, Command> = {
     usage: "compare <proposal>", about: `Read ${PAIRS} pairs without knowing which one is new. ${WINS} wins let a change in.`, owner: true,
     run: async ({ host }, args, _, ask) => {
       const { wins, of, passed } = await compare(host, proposalFolder(host, need(args, 0, "proposal")), ask);
-      return `The new version won ${wins} of ${of}. ${passed ? "It passes. Put the change in yourself, and sign the protected list again." : `It needed ${WINS}, so the old version stays.`}`;
+      return `The new version won ${wins} of ${of}. ${passed ? "It passes. The change can go in." : `It needed ${WINS}, so the old version stays.`}`;
     },
   },
 };

@@ -21,7 +21,7 @@ export type Report = {
   gates: Record<LayerId, Gate>;
   /** The gates as they would be if work that nobody has read yet were in order. Drafts may build on it. An approval may not. */
   drafting: Record<LayerId, Gate>;
-  /** What the owner should know before signing. */
+  /** What the owner should know before they decide. */
   weak: WeakPoint[];
   owner: OwnerPart;
   /** Where the links in the texts lead. */
@@ -101,7 +101,7 @@ export function validate(pkg: Package, ctx: Context, approval: Approval | null =
   };
 }
 
-/** Everything that speaks against an approval, except its signature. `report` is the one for this approval. */
+/** Everything that speaks against an approval, except the owner's yes that is missing. `report` is the one for this approval. */
 export const checkApproval = (pkg: Package, approval: Approval, report: Report, ctx: Context): Problem[] => [
   ...report.blocks[approval.kind],
   ...named("approval-match", approvalMatch(gatherFacts(pkg, asPrepared(ctx, approval), approval), approval, ctx.now)),

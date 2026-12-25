@@ -6,7 +6,7 @@ import { canonical } from "./canonical.ts";
 import type { Sealed } from "./types.ts";
 
 /**
- * Machine-local state that agents must not write: the seal key, the trusted-signer file, held-out tasks.
+ * Machine-local state that agents must not write: the seal key and the held-out tasks.
  * It is outside every repository on purpose.
  */
 export const gtmHome = (): string => join(homedir(), ".gtm-stack");

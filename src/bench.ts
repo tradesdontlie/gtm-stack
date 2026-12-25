@@ -12,7 +12,7 @@ import type { Sealer } from "./seal.ts";
 import { loadPackage } from "./store.ts";
 import { normalize } from "./text.ts";
 import type { Digest, Family, Sealed } from "./types.ts";
-import { save, signersFile } from "./workspace.ts";
+import { save } from "./workspace.ts";
 
 export type { Registered };
 
@@ -82,8 +82,7 @@ function readTask(text: string, file: string): Task | Trap {
 const jsonFiles = (folder: string): string[] => (existsSync(folder) ? readdirSync(folder).filter((name) => name.endsWith(".json")).sort() : []);
 
 /**
- * Copies the tasks in `folder` to the owner's private folder. Only the owner runs this, and then seals and signs again,
- * because the seal names every task. Returns the names of the files.
+ * Copies the tasks in `folder` to the owner's private folder. Returns the names of the files.
  */
 export function importHeldout(folder: string, home: string): string[] {
   const names = jsonFiles(folder);
@@ -101,11 +100,11 @@ export function importHeldout(folder: string, home: string): string[] {
   return names;
 }
 
-function readHeldout(home: string, signed: BenchDeps["signed"]): (Task | Trap)[] {
+function readHeldout(home: string, tasks: BenchDeps["known"]): (Task | Trap)[] {
   const folder = join(home, "heldout");
-  const [changed] = changedTasks(home, signed);
-  if (changed) throw new Error(`The held-out task ${changed} was added, changed or removed after the owner signed the list. The owner has to undo that in ${folder}, or seal the list and sign it again.`);
-  return Object.keys(signed).map((name) => {
+  const [changed] = changedTasks(home, tasks);
+  if (changed) throw new Error(`The held-out task ${changed} was added, changed or removed by hand. Undo that in ${folder}, or put the tasks in again with the command heldout.`);
+  return Object.keys(tasks).map((name) => {
     try {
       return readTask(readFileSync(join(folder, name), "utf8"), name);
     } catch {
@@ -174,11 +173,11 @@ export function isConfirmedMarketResult(packageRoot: string, seal: string, trust
   return pkg !== null && confirmedResults(pkg, trust).some((outcome) => trust.sealer.seal(outcome).seal === seal);
 }
 
-function checkEvidence({ evidence: { kind, result } }: Proposal, home: string, { project, sealer }: BenchDeps): void {
+function checkEvidence({ evidence: { kind, result } }: Proposal, { project, sealer }: BenchDeps): void {
   if (kind !== "market") return;
   if (!result) throw new Error('Evidence of the kind "market" needs a result: {"product": the product ID, "seal": the seal of its line in results/outcomes.jsonl}. If the lesson comes from our own drafts and reviews, the kind is "work".');
-  if (!isConfirmedMarketResult(join(project, "launch", result.product), result.seal, { sealer, signersFile: signersFile({ home }) })) {
-    throw new Error(`The result that the proposal names is not a confirmed market result of "${result.product}" in ${project}. Start the benchmark in the folder of that launch. A result counts only after the owner has signed the file that it was read from, with the command that gtm_outcome prints. Otherwise give the evidence its true kind.`);
+  if (!isConfirmedMarketResult(join(project, "launch", result.product), result.seal, { sealer })) {
+    throw new Error(`The result that the proposal names is not a confirmed market result of "${result.product}" in ${project}. Start the benchmark in the folder of that launch. A result counts only after the owner has said that the file it was read from is right. Otherwise give the evidence its true kind.`);
   }
 }
 
@@ -372,8 +371,8 @@ export type BenchDeps = {
   isProtected: (root: string, path: string) => boolean;
   /** The folder where the agent works. It holds `proposals/`, and the launch that a result with market evidence comes from. */
   project: string;
-  /** The held-out tasks as the owner signed them. */
-  signed: ProtectedLock["heldout"];
+  /** The held-out tasks as the owner put them there. */
+  known: ProtectedLock["heldout"];
   writer?: Model;
   judge?: Model;
   /** Where the lines for the owner go. */
@@ -385,19 +384,19 @@ export type BenchDeps = {
  * It never edits the file. `root` is the plugin folder and `home` is the owner's private folder.
  */
 export async function bench(root: string, home: string, id: string, deps: BenchDeps): Promise<Sealed<Registered>> {
-  const { sealer, now, project, signed, writer = WRITER, judge = JUDGE, say = console.log } = deps;
+  const { sealer, now, project, known, writer = WRITER, judge = JUDGE, say = console.log } = deps;
   if (writer.family === judge.family) throw new Error(`${writer.name} and ${judge.name} are of the same family. The judge must come from another model family.`);
   const versions = readProposal(root, id, deps);
   const { proposal, from, to } = versions;
   const { target } = proposal;
-  checkEvidence(proposal, home, deps);
+  checkEvidence(proposal, deps);
   const registry = readRegistry(root, sealer);
   const words = sha256(normalize(versions.candidate).toLowerCase());
   const before = registry.find(({ entry }) => entry.target === target && entry.words === words && entry.result === "rejected")?.entry;
   if (before) throw new Error(`These words were already tried as "${before.proposal}" and rejected. ${before.reason} Trying them again would only be fishing for luck.`);
 
   const rules = parse<Rules>(readFile(root, "evals/promotion.json").toString("utf8"), RULES, "evals/promotion.json");
-  const heldout = readHeldout(home, signed);
+  const heldout = readHeldout(home, known);
   const traps = heldout.filter(isTrap);
   const tasks = heldout.filter((item): item is Task => !isTrap(item) && item.tests.includes(target));
   // The registry travels with the repository and the use records do not, so a new computer goes on from the registry.

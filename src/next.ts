@@ -1,18 +1,16 @@
-import { signedFor } from "./approval.ts";
+import { approvedFor } from "./approval.ts";
 import { publishable } from "./asset-text.ts";
 import { onPath } from "./doctor.ts";
 import { packagesIn } from "./go.ts";
 import { appendDecision } from "./ledger.ts";
 import { inUnit, judge, readOutcomes, worthOf, type MetricReading } from "./outcomes.ts";
 import { WINDOWS } from "./paths.ts";
-import { mustBeTypable } from "./signature.ts";
 import { RESULTS_FOLDER } from "./store.ts";
-import { needPerson, type Terminal } from "./terminal.ts";
 import type { Approval, Metric } from "./types.ts";
-import { openPackage, ownerCommand, save, signersFile, type Host } from "./workspace.ts";
+import { mustBeTypable, openPackage, ownerCommand, save, type Host } from "./workspace.ts";
 
-// The loop after a launch. It compares what came back with the thresholds that were signed, and proposes one change for each metric.
-// It needs nobody at the keys, so a schedule can run it. It changes no plan: an accepted proposal is the order for the next package, which needs its own signature.
+// The loop after a launch. It compares what came back with the thresholds that the owner agreed to, and proposes one change for each metric.
+// It needs nobody at the keys, so a schedule can run it. It changes no plan: an accepted proposal is the order for the next package, which needs its own yes.
 
 type Change = { change: string; /** The playbook that does it. */ job?: string };
 export type Proposal = Change & { id: string; product: string; metric: string; found: string; numbers: [name: string, value: string][] };
@@ -35,9 +33,9 @@ function dueIn(host: Host, product: string): Omit<Due, "broken"> {
   const today = host.now().toISOString().slice(0, 10);
   const [open, unread]: [Proposal[], string[]] = [[], []];
   const pkg = openPackage(host, product);
-  const signed = signedFor(host, pkg);
-  if (!signed) return { open, unread, unchecked: [] };
-  const { assumptions = [] } = JSON.parse(new TextDecoder().decode(pkg.read(signed)!)) as Approval;
+  const approved = approvedFor(host, pkg);
+  if (!approved) return { open, unread, unchecked: [] };
+  const { assumptions = [] } = JSON.parse(new TextDecoder().decode(pkg.read(approved)!)) as Approval;
   const isChecked = (id: string): boolean => pkg.decisions.some(({ decision }) => decision.startsWith(`Assumption ${id}`) && !/^[\w-]/u.test(decision.slice(`Assumption ${id}`.length)));
   const unchecked = assumptions.filter(({ id, on }) => on <= today && !isChecked(id))
     .map(({ id, assume, on, how, otherwise }) => `${product}: ${id}, since ${on}: ${publishable(`${assume} ${how} If it is wrong: ${otherwise}`)}`);
@@ -49,7 +47,7 @@ function dueIn(host: Host, product: string): Omit<Due, "broken"> {
       if (today >= metric.decideOn) unread.push(`${product}: ${metric.name} was due on ${metric.decideOn}. Read it from: ${metric.readFrom}.`);
       continue;
     }
-    const { verdict, message, value, range, realBuyers } = judge(metric, reading, today, worthOf(pkg.root, reading, { sealer: host.sealer, signersFile: signersFile(host) }));
+    const { verdict, message, value, range, realBuyers } = judge(metric, reading, today, worthOf(pkg.root, reading, host));
     const change = changeFor(metric, verdict);
     const id = `${product}/${metric.id}/${reading.day}`;
     if (!change || settled.has(rowFor(id))) continue;
@@ -59,7 +57,7 @@ function dueIn(host: Host, product: string): Omit<Due, "broken"> {
       numbers: [
         ["Counted", `${reading.numerator}${reading.denominator === undefined ? "" : ` of ${reading.denominator}`}`], ["Result", show(value)],
         ...(range ? [["The real rate is probably", `${show(range.low)} to ${show(range.high)}`] as [string, string]] : []),
-        ["Target", show(metric.target)], ["Stop at", show(metric.kill)], ["Read on", reading.day], ["Read from", `${RESULTS_FOLDER}/${reading.source.file}`], ["Confirmed by your signature", realBuyers ? "yes" : "no"],
+        ["Target", show(metric.target)], ["Stop at", show(metric.kill)], ["Read on", reading.day], ["Read from", `${RESULTS_FOLDER}/${reading.source.file}`], ["Confirmed by you", realBuyers ? "yes" : "no"],
       ],
     });
   }
@@ -89,8 +87,8 @@ function writePage(host: Host, proposal: Proposal, state = "waits for your decis
   save(host.project, pageFile(proposal), [
     `# Proposal ${id}: ${state}`, `**Proposed:** ${change}`, `**What came back:** ${found}`,
     `| | |\n| --- | --- |\n${numbers.map((cells) => `| ${cells.join(" | ")} |`).join("\n")}`,
-    `Accept it in your own terminal:\n\n    ${ownerCommand(host, "next", "accept", id)}`, `Or refuse it:\n\n    ${ownerCommand(host, "next", "refuse", id)}`,
-    "Accepting sends, publishes and buys nothing. The change becomes a new package, and you sign that one too.",
+    "Tell your agent yes or no, in your own words.", `The agent then runs one of these:\n\n    ${ownerCommand(host, "next", "accept", id)}\n    ${ownerCommand(host, "next", "refuse", id)}`,
+    "Accepting sends, publishes and buys nothing. The change becomes a new package, and you decide about that one too.",
   ].join("\n\n").concat("\n"));
 }
 
@@ -109,7 +107,7 @@ function settle(host: Host, act: "accept" | "refuse", id: string | undefined, op
 function weekly(host: Host): string {
   const command = ownerCommand(host, "next").replace(/^node(?= )/u, `"${process.execPath.replaceAll("\\", "/")}"`);
   for (const path of [process.execPath, host.plugin, host.project]) mustBeTypable(path);
-  const after = "It compares the results in this folder with the plans that you signed, and writes its proposals. It never publishes, sends or buys anything.";
+  const after = "It compares the results in this folder with the plans that you approved, and writes its proposals. It never publishes, sends or buys anything.";
   if (WINDOWS) {
     const name = `gtm next, ${host.project.split(/[\\/]/u).at(-1)}`;
     const quoted = (text: string): string => `'${text.replaceAll("'", "''")}'`;
@@ -129,10 +127,9 @@ function weekly(host: Host): string {
   ].join("\n");
 }
 
-export function next(host: Host, [act, id]: string[], terminal: Terminal): { text: string; ok: boolean } {
+export function next(host: Host, [act, id]: string[]): { text: string; ok: boolean } {
   if (act === "weekly") return { ok: true, text: weekly(host) };
   if (act !== undefined && act !== "accept" && act !== "refuse") throw new Error("Use: next, next accept <proposal>, next refuse <proposal> or next weekly.");
-  if (act) needPerson(terminal);
   const { open, unread, unchecked, broken } = proposals(host);
   if (act) return { ok: true, text: settle(host, act, id, open) };
   for (const proposal of open) writePage(host, proposal);

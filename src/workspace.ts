@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFile
 import { dirname, join } from "node:path";
 import type { CaptureDeps } from "./capture.ts";
 import { loadChannelRules, readChannelRules, type ChannelRules } from "./channel-rules.ts";
+import { RUN_FILE, runIn } from "./paths.ts";
 import { REVIEWERS, type ReviewerConfig } from "./reviewers.ts";
 import { check } from "./schema.ts";
 import type { Sealer } from "./seal.ts";
@@ -14,7 +15,7 @@ export type Host = {
   /** The folder the session works in. Packages are in its `launch` folder. */
   project: string;
   plugin: string;
-  /** Private state: seal key, trusted signers, reviewer choice. */
+  /** Private state: seal key, reviewer choice, what the owner gave for blanks. */
   home: string;
   now: () => Date;
   sealer: Sealer;
@@ -24,14 +25,27 @@ export type Host = {
   writer?: readonly string[];
 };
 
-export const signersFile = (host: Pick<Host, "home">): string => join(host.home, "allowed_signers");
-/** In a folder of its own, away from the trusted-signer file. */
+/** The checks as they were when the owner last said yes. */
 export const lockFile = (host: Host): string => join(host.home, "lock/protected.json");
 export const reviewers = (host: Host): Readonly<Record<string, ReviewerConfig>> => host.reviewers ?? REVIEWERS;
 
-/** The command a person types in their own terminal. The plugin puts nothing on the PATH. */
+/** Refuses a path that is not safe to print in a command. These characters act inside double quotes in at least one of cmd, PowerShell and bash. */
+export function mustBeTypable(path: string): void {
+  if (/[$`"%!\p{Cc}\u201C-\u201F]/u.test(path)) {
+    throw new Error(`The path ${path} contains a character that a terminal could run as a command. Rename the folder and try again.`);
+  }
+}
+
+/** The whole command, because the plugin puts nothing on the PATH. */
 export const ownerCommand = (host: Host, ...args: string[]): string =>
   [`node "${join(host.plugin, "src/cli.ts")}"`, ...args, `--in "${host.project}"`].join(" ").replaceAll("\\", "/");
+
+const ASKING_HOURS = 2;
+/** A job without a package has no approval, so for a while Claude Code asks the owner before anything leaves the folder. */
+export function askBeforeSending(host: Host): void {
+  const state = runIn(host.project);
+  if (state === null || state === "asks") saveJson(host.project, RUN_FILE, { asksUntil: new Date(Date.now() + ASKING_HOURS * 3_600_000).toISOString() });
+}
 
 export type Config = {
   authorFamily: string;

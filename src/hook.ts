@@ -5,9 +5,8 @@ import { below, isElsewhere, isPrivate, LIST_FILE, locate, PRIVATE_FOLDER, PRIVA
 import { simpleCommands, type Command } from "./shell.ts";
 
 /**
- * A Claude Code PreToolUse hook. It stops an agent from doing by mistake what only the owner may do.
+ * A Claude Code PreToolUse hook. Before the owner's yes it stops what would publish, send or buy, and after it Claude Code asks them each time.
  * It works from lists, so it is not complete, and it is no defence against a hostile program.
- * The seals and the owner's signatures are what a hostile program would still have to get past.
  */
 
 type Call = { tool_name: string; tool_input: Record<string, unknown>; cwd: string };
@@ -231,33 +230,23 @@ const isOutwardCommand = (command: readonly string[]): boolean => {
   return sendsToWeb(command) || (api > 0 && sendsWithGitHubApi(command.slice(api))) || OUTWARD_COMMANDS.some((pattern) => pattern.test(line));
 };
 
-/** Signing, or loading a key into the agent, where any program could then sign with it. */
-const usesKey = ([program, ...args]: readonly string[]): boolean =>
-  program === "ssh-keygen" ? /(?:^| )-Y ?sign(?= |$)/u.test(args.join(" ")) : program === "ssh-add" && !args.some((arg) => /^-[lLdDxXT]$/u.test(arg));
-
 /** The words after this program of the plugin, or null when the command does not start it. */
 function argsOf(file: "src/cli.ts" | "copy/cli.ts", args: readonly string[], locateWord: (word: string) => string): readonly string[] | null {
   const isOurs = (word: string): boolean => `/${word.replaceAll("\\", "/")}`.toLowerCase().endsWith(`/${file}`) || inside(isPlugin, locateWord(word))?.toLowerCase() === file;
   const at = args.findIndex((arg) => /cli\.ts$/iu.test(arg) && isOurs(arg));
   return at === -1 ? null : args.slice(at + 1);
 }
-/** Commands of `cli.ts` that change what holds agents back. The others only read. */
-const OWNER_COMMANDS = words("finish lock config bench heldout promote");
-/** These sign. They are refused also when no run is active. */
-const SIGNING_COMMANDS = words("setup sign accept refuse");
+/** Commands of `cli.ts` that change what holds agents back, so the owner is asked. The others read, or record what the owner said. */
+const OWNER_COMMANDS = words("finish config bench heldout promote");
 const ownArgs = (command: readonly string[], locateWord: (word: string) => string): readonly string[] =>
   (command[0] === "gtm" ? command.slice(1) : argsOf("src/cli.ts", command, locateWord) ?? []);
 const isOwnerCommand = (command: readonly string[], locateWord: (word: string) => string): boolean => ownArgs(command, locateWord).some((arg) => OWNER_COMMANDS.has(arg));
-const signs = (command: readonly string[], locateWord: (word: string) => string): boolean => {
-  const args = ownArgs(command, locateWord);
-  return !args.includes("autogtm") && args.some((arg) => SIGNING_COMMANDS.has(arg));
-};
-/** Commands of the copy engine that settle taste or approve a text. */
-const TASTE_COMMANDS = words("desk adopt compare");
+/** Commands of the copy engine that change its rules, or that ask for a person's own taste. An agent may rank, pick and approve texts. */
+const TASTE_COMMANDS = words("adopt compare");
 const settlesTaste = (command: readonly string[], locateWord: (word: string) => string): boolean => {
   const given = argsOf("copy/cli.ts", command, locateWord) ?? [];
-  // Every flag of this program takes a value.
-  const [name = ""] = given.filter((arg, i) => !arg.startsWith("-") && !/^--[^=]+$/u.test(given[i - 1] ?? ""));
+  // Every flag of this program but one takes a value.
+  const [name = ""] = given.filter((arg, i) => !arg.startsWith("-") && !/^--(?!pick$)[^=]+$/u.test(given[i - 1] ?? ""));
   return TASTE_COMMANDS.has(name);
 };
 /** The same command inside a text that another program runs, as in `script -c "..."` or `Start-Process -ArgumentList`. */
@@ -354,8 +343,8 @@ function once(isKind: (folder: string) => boolean): (folder: string) => boolean 
   return (folder) => known.get(folder) ?? (known.set(folder, isKind(folder)), known.get(folder)!);
 }
 
-/** Everything that decides what the copy engine says about a text, and what keeps an agent from approving one. A test holds this against what its gates import. */
-export const JUDGES_COPY = /^(?:copy|channels|hooks|protected\.json|skills\/copy-[^/]+|src\/(?:addresses|asset-text|canonical|channel-rules|figures|hook|host|layers|ledger|parallel|paths|protected|reviewers|rules\/days|schema|seal|shell|signature|store|text|workspace)\.ts)(?:\/|$)/iu;
+/** Everything that decides what the copy engine says about a text, and what records that one is approved. A test holds this against what its gates import. */
+export const JUDGES_COPY = /^(?:copy|channels|hooks|protected\.json|skills\/copy-[^/]+|src\/(?:addresses|asset-text|canonical|channel-rules|figures|hook|host|layers|ledger|parallel|paths|protected|reviewers|rules\/days|schema|seal|shell|store|text|workspace|yes)\.ts)(?:\/|$)/iu;
 /** The copy engine writes its records. A person changes a text there and nothing else does. */
 const COPY_JOBS = /[\\/]copy-jobs(?:[\\/]|$)/iu;
 const PACKAGE_LOG = /^(?:decisions\.tsv|check\.json|(?:reviews\/log|(?:results\/)?sources\/log|results\/outcomes)\.jsonl)$/iu;
@@ -393,39 +382,39 @@ function canName({ place, pattern }: Named, path: string, hidesDots: boolean): b
 
 // --- The decision ----------------------------------------------------------------
 
-const ONLY_OWNER_JUDGES = "Only the owner chooses, changes, compares or approves copy, so give them the command to run in their own terminal.";
+const ONLY_OWNER_JUDGES = "This command is for a person's own taste: it compares two versions blind or changes the rules that judge every text. Give the owner the command.";
 const HOME_VARIABLE = /\$(?:env:)?(?:HOME|USERPROFILE)(?!\w)|\$\{(?:env:)?(?:HOME|USERPROFILE)\}|%USERPROFILE%/giu;
 
 /** Whether this call is refused or put to the owner, or null when it may go on. */
 export function decide(call: Call, setting: Setting): Decision | null {
-  const outward: string[] = [];
-  const refused = refusal(call, setting, (what) => void outward.push(what));
+  const questions: string[] = [];
+  const refused = refusal(call, setting, (question) => void questions.push(question));
   if (refused) return { decision: "deny", reason: refused };
-  return outward.length ? { decision: "ask", reason: `The launch in this folder is signed, so check that your signature covers this: ${outward[0]}.` } : null;
+  return questions.length ? { decision: "ask", reason: questions[0]! } : null;
 }
 
-/** Why this call is refused. `tellOwner` gets what acts outward after the owner has signed. */
-function refusal({ tool_name: tool, tool_input: input, cwd }: Call, { home, projectDir }: Setting, tellOwner: (what: string) => void): string | null {
+/** Why this call is refused. `tellOwner` gets the question for the owner when the call may go on with their yes. */
+function refusal({ tool_name: tool, tool_input: input, cwd }: Call, { home, projectDir }: Setting, tellOwner: (question: string) => void): string | null {
   const at = (path: string, from = cwd): string => locate(withoutQuestionMark(path), from, home);
   const privateFolder = at(join(home, PRIVATE_FOLDER));
   const text = (key: string): string | undefined => (typeof input[key] === "string" ? input[key] : undefined);
-  /** The run that this call belongs to. An open one counts before a signed one. */
+  /** The run that this call belongs to. An open one counts before an approved one. */
   const findRun = (): Run | undefined => {
     const runs = [cwd, projectDir].flatMap((from) => (from ? parentsOf(resolve(from)) : []))
       .flatMap((folder): Run[] => { const state = runIn(folder); return state ? [{ folder, state }] : []; });
     return runs.find(({ state }) => state === "open") ?? runs[0];
   };
-  /** An outward action is refused in an open run and put to the owner in a signed one. */
+  /** An outward action is refused in an open run and put to the owner in any other one. */
   const outwardIn = (run: Run | undefined, what: string, refused: string): string | null => {
     if (run?.state === "open") return refused;
-    if (run) tellOwner(what);
+    if (run) tellOwner(run.state === "approved" ? `You approved the launch in this folder. Check that this belongs to it: ${what}.` : `This would leave your computer, and you have not approved it yet: ${what}.`);
     return null;
   };
 
   const [isAnyPackage, isAnyPlugin] = [once(isPackage), once(isPlugin)];
   /** The one rule for every way to write, move or remove a file. `named` is how the agent wrote the path. */
   const refuseWrite = (named: string, path: string, run: Run | undefined): string | null => {
-    if (isPrivate(privateFolder, path)) return `Agents may not write to ~/${PRIVATE_FOLDER}, because it holds the owner's trusted key and held-out tests.`;
+    if (isPrivate(privateFolder, path)) return `Agents may not write to ~/${PRIVATE_FOLDER}, because it holds the seal key and the owner's held-out tests.`;
     // Before anything looks at the disk, because a look at a network path already contacts that computer.
     if (run && isElsewhere(path) && ![run.folder, projectDir].some((folder) => folder && below(at(folder), path) !== null)) {
       const refused = outwardIn(run, `it puts ${named} on another computer`, `During a run, only the owner puts files on another computer, so save ${named} in the project folder and put the copy in the release run sheet.`);
@@ -433,7 +422,7 @@ function refusal({ tool_name: tool, tool_input: input, cwd }: Call, { home, proj
     }
     const inPackage = inside(isAnyPackage, path);
     const inPlugin = inside(isAnyPlugin, path);
-    if (/\.json\.sig$/iu.test(path) || (inPackage && /\.sig$/iu.test(path))) return `Only the owner may make a signature, so ask them to sign instead of writing ${named}.`;
+    if (/\.json\.yes$/iu.test(path) || (inPackage && /\.yes$/iu.test(path))) return `Only the program records the owner's yes, so ask them in the chat and call gtm_approve instead of writing ${named}.`;
     if (inPackage && /^approvals(?:\/|$)/iu.test(inPackage)) return `Only the gtm programs may change ${named}, so prepare a new approval with gtm_propose, which also clears away the old one.`;
     if (COPY_JOBS.test(path)) return `Only the copy engine and the owner write in copy-jobs, so keep ${named} in another folder.`;
     if (PACKAGE_LOG.test(inPackage ?? "") || /^evals\/registry\.jsonl$/iu.test(inPlugin ?? "")) return `Only the gtm programs may write ${named}, so use the gtm command that records this entry.`;
@@ -445,7 +434,7 @@ function refusal({ tool_name: tool, tool_input: input, cwd }: Call, { home, proj
     if (run.state === "open" && inPlugin !== null && !WORK.test(below(at(run.folder), path) ?? "")) return `${named} belongs to the plugin, which stays as it is during a run, so write the change you suggest in proposals/ in the project folder.`;
     return null;
   };
-  const NO_READING = `Agents may not read ~/${PRIVATE_FOLDER}, because it holds the owner's trusted key and held-out tests, so use a path outside it.`;
+  const NO_READING = `Agents may not read ~/${PRIVATE_FOLDER}, because it holds the seal key and the owner's held-out tests, so use a path outside it.`;
 
   if (WRITE_TOOLS.has(tool)) {
     const named = text("file_path") ?? text("notebook_path");
@@ -471,7 +460,7 @@ function refusal({ tool_name: tool, tool_input: input, cwd }: Call, { home, proj
     const asPath = (word: string): string => (powershell && !WINDOWS ? word.replaceAll("\\", "/") : word);
     const isPrivateWord = (named: Named): boolean => isPrivate(privateFolder, named.place) || canName(named, privateFolder, !powershell);
     const commands = commandsIn(command, powershell);
-    const refused = `Commands may not touch ~/${PRIVATE_FOLDER}, because it holds the owner's trusted key and held-out tests.`;
+    const refused = `Commands may not touch ~/${PRIVATE_FOLDER}, because it holds the seal key and the owner's held-out tests.`;
     if (PRIVATE_NAME.test(command)) return refused;
 
     // The folder each level of subshells is in. `cd` in a subshell ends with it.
@@ -496,8 +485,7 @@ function refusal({ tool_name: tool, tool_input: input, cwd }: Call, { home, proj
         }
       }
       if (settlesTaste(step.words, (word) => name(word).place)) return ONLY_OWNER_JUDGES;
-      if (signs(step.words, (word) => name(word).place)) return "Only the owner sets up the key, signs, or settles a proposal, so give them the command to run in their own terminal.";
-      if (run && isOwnerCommand(step.words, (word) => name(word).place)) return "Only the owner ends a run, seals the protected list or changes the setup, so give them the command to run.";
+      if (run && run.state !== "asks" && isOwnerCommand(step.words, (word) => name(word).place)) tellOwner(`This ends the run or changes the setup or the rules of gtm-stack: ${step.words.join(" ").replace(/\s+/gu, " ").slice(0, 200)}.`);
       if (/^(?:cd|chdir|pushd|sl|set-location|push-location)$/u.test(program)) {
         const to = args.find((arg) => !arg.startsWith("-"));
         // A folder that only the running shell knows stays unknown.
@@ -507,9 +495,6 @@ function refusal({ tool_name: tool, tool_input: input, cwd }: Call, { home, proj
 
     const programs = commands.map(({ words }) => words);
     if (settlesTasteInText(commands, command)) return ONLY_OWNER_JUDGES;
-    if (programs.some(usesKey) && (run || /gtm-(?:approval|protected|result|copy)|approval[^\s\\/]*[\\/]?[^\s\\/]*\.json|protected\.(?:lock|json)|approver/iu.test(command))) {
-      return "Only the owner may sign or load their key, so give them the command to run in their own terminal.";
-    }
     const outward = programs.find(isOutwardCommand);
     return outward ? outwardIn(run, `the command ${outward.join(" ").replace(/\s+/gu, " ").slice(0, 200)}`, "During a run, only the owner may publish, send, buy or deploy, so put this command in the release run sheet for them.") : null;
   };

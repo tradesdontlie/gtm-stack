@@ -74,7 +74,7 @@ if (import.meta.main) {
   const names = (Object.keys(PLANTED) as Planted[]).filter((name) => !wanted.length || wanted.includes(name));
   const runs = await Promise.allSettled(names.map(async (name): Promise<[Registered, string]> => {
     const { root, home } = plant(name);
-    const line = await bench(root, home, name, { sealer: localSealer(home), now: () => new Date(), isProtected: () => false, project: root, signed: heldoutTasks(home), writer, judge, say: () => {} });
+    const line = await bench(root, home, name, { sealer: localSealer(home), now: () => new Date(), isProtected: () => false, project: root, known: heldoutTasks(home), writer, judge, say: () => {} });
     return [line, home];
   }));
   for (const [i, run] of runs.entries()) {

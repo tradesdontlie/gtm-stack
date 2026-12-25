@@ -2,18 +2,19 @@ import { existsSync, lstatSync, readFileSync, readlinkSync, realpathSync } from 
 import { homedir, hostname, networkInterfaces } from "node:os";
 import { dirname, isAbsolute, join, parse, relative, resolve, sep } from "node:path";
 
-/** Marks a folder in which a launch is being worked on. `signedUntil` stands in it from the owner's signature on. */
+/** Marks a folder in which a launch is being worked on. `approvedUntil` stands in it from the owner's yes on. */
 export const RUN_FILE = ".gtm-run.json";
-/** In an open run the hook refuses outward actions. In a signed one it asks the owner, until the approval runs out. */
-export type RunState = "open" | "signed";
-/** The run of a folder. A file that does not say clearly that it is signed belongs to an open run. */
+/** In an open run the hook refuses outward actions. In an approved one it asks the owner, until the approval runs out. After a job without an approval, such as one text, it asks them for a while too. */
+export type RunState = "open" | "approved" | "asks";
+/** The run of a folder. A file that does not say clearly until when the owner is asked belongs to an open run. */
 export function runIn(folder: string): RunState | null {
   const file = join(folder, RUN_FILE);
   if (!existsSync(file)) return null;
   try {
-    const { signedUntil } = JSON.parse(readFileSync(file, "utf8")) as { signedUntil?: unknown };
-    const until = typeof signedUntil === "string" ? Date.parse(signedUntil) : NaN;
-    return Number.isNaN(until) ? "open" : until > Date.now() ? "signed" : null;
+    const { approvedUntil, asksUntil } = JSON.parse(readFileSync(file, "utf8")) as { approvedUntil?: unknown; asksUntil?: unknown };
+    const end = approvedUntil ?? asksUntil;
+    const until = typeof end === "string" ? Date.parse(end) : NaN;
+    return Number.isNaN(until) ? "open" : until <= Date.now() ? null : approvedUntil === undefined ? "asks" : "approved";
   } catch {
     return "open";
   }

@@ -4,12 +4,11 @@ import { fileDigest } from "./canonical.ts";
 import { below, LIST_FILE, locate, WINDOWS } from "./paths.ts";
 import { promotions, readRegistry, REGISTRY_FILE, type RegistryLine } from "./registry.ts";
 import type { Sealer } from "./seal.ts";
-import { verifySignature } from "./signature.ts";
-import type { Digest, Problem } from "./types.ts";
+import type { Digest, Sealed } from "./types.ts";
 
 /**
- * The SHA-256 of files, by their path in the plugin. Only the owner's signature lets a protected file change.
- * A benchmarked one may also change when it wins against the signed version.
+ * The SHA-256 of files, by their path in the plugin, as they were when the owner last said yes. The owner hears of every change since then.
+ * A benchmarked file may also change when it wins against the version from then.
  * The held-out tasks are named by their files in the owner's folder. They judge a benchmark and never an approval.
  */
 export type ProtectedLock = { files: Record<string, Digest>; benchmarked: Record<string, Digest>; heldout: Record<string, Digest> };
@@ -44,7 +43,7 @@ function filesFor(root: string, entry: string): string[] {
   if (end !== undefined) {
     const isFolder = lstatSync(join(root, start!), { throwIfNoEntry: false })?.isDirectory();
     const items = isFolder ? readdirSync(join(root, start!), { withFileTypes: true }) : [];
-    // A link could lead to files that nobody signed, so it is listed itself and then found not to be a plain file.
+    // A link could lead to files outside the plugin, so it is listed itself and then found not to be a plain file.
     return items.flatMap((item) => (item.isDirectory() ? filesFor(root, `${start}${item.name}/${end}`) : item.isSymbolicLink() ? [`${start}${item.name}`] : []));
   }
   const stat = lstatSync(join(root, entry), { throwIfNoEntry: false });
@@ -74,10 +73,10 @@ export function heldoutTasks(home: string): Record<string, Digest> {
   return digestsOf(folder, existsSync(folder) ? readdirSync(folder).filter((name) => name.endsWith(".json")) : []);
 }
 
-/** The tasks that were added, changed or removed since the owner signed them. */
-export function changedTasks(home: string, signed: ProtectedLock["heldout"]): string[] {
+/** The tasks that were added, changed or removed since the owner put them there. */
+export function changedTasks(home: string, known: ProtectedLock["heldout"]): string[] {
   const now = heldoutTasks(home);
-  return Object.keys({ ...signed, ...now }).filter((name) => signed[name] !== now[name]).sort();
+  return Object.keys({ ...known, ...now }).filter((name) => known[name] !== now[name]).sort();
 }
 
 /** The lock for the files as they are now. It names no folder, so it holds for every copy of the suite with the same files. */
@@ -96,75 +95,48 @@ export function lockContents(pluginRoot: string, home: string): ProtectedLock {
   return lock;
 }
 
-function readLock(lockFile: string): ProtectedLock | null {
+/** The lock that this program wrote, or null when there is none that it can trust. */
+export function readLock(lockFile: string, sealer: Sealer): ProtectedLock | null {
   try {
-    const { files, benchmarked, heldout } = JSON.parse(readFileSync(lockFile, "utf8")) as ProtectedLock;
-    return [files, benchmarked, heldout].every((group) => Object.values(group).every((digest) => typeof digest === "string")) ? { files, benchmarked, heldout } : null;
+    const { seal, ...lock } = JSON.parse(readFileSync(lockFile, "utf8")) as Sealed<ProtectedLock>;
+    return sealer.valid({ ...lock, seal }) ? lock : null;
   } catch {
     return null;
   }
 }
 
-/**
- * Compares the plugin with the lock the owner signed. Show the fingerprint, so the owner can compare it with their own.
- * `sealer` tells which benchmarks were really run. `heldout` are the test tasks that the owner signed.
- */
-export function checkProtected(pluginRoot: string, lockFile: string, signersFile: string, sealer: Sealer): { problems: Problem[]; fingerprint?: string; heldout?: ProtectedLock["heldout"] } {
-  const problems: Problem[] = [];
-  const report = (where: string, message: string): void => void problems.push({ rule: "protected-set", where, message });
-
-  if (!existsSync(lockFile)) {
-    report("lock", "The protected files are not sealed yet, so the owner must seal the list and sign it.");
-    return { problems };
-  }
-  const signed = verifySignature({
-    file: lockFile, signature: `${lockFile}.sig`, signersFile, purpose: "gtm-protected",
-  });
-  if (!signed.ok) {
-    report("lock", signed.reason);
-    return { problems };
-  }
-  const { fingerprint } = signed;
-  const lock = readLock(lockFile);
-  if (!lock) {
-    report("lock", "The seal file cannot be read, so the owner must seal the list and sign it again.");
-    return { problems, fingerprint };
-  }
-  const { heldout } = lock;
-
-  const fix = "so undo that, or ask the owner to review it and sign the list again.";
-  for (const [path, digest] of Object.entries(lock.files)) {
+/** Every file that is not as the lock knows it, each with what happened. `sealer` tells which benchmarks were really run. */
+export function changesSince(pluginRoot: string, lock: ProtectedLock, sealer: Sealer): string[] {
+  const changes: string[] = [];
+  const compare = (path: string, known: ReadonlySet<string>): void => {
     const now = digestOf(pluginRoot, path);
-    if (now === null) report(path, `The protected file ${path} is missing, ${fix}`);
-    else if (now !== digest) report(path, `The protected file ${path} changed after the owner signed the list, ${fix}`);
-  }
+    if (now === null) changes.push(`${path} is missing`);
+    else if (!known.has(now)) changes.push(`${path} changed`);
+  };
+  for (const [path, digest] of Object.entries(lock.files)) compare(path, new Set([digest]));
   let list: string[];
   try {
     list = readList(pluginRoot);
   } catch {
-    // A broken list differs from the signed one, so the loop above has already named it.
-    return { problems, fingerprint, heldout };
+    // A broken list differs from the known one, so the loop above has already named it.
+    return changes;
   }
   const present = new Set(list.flatMap((entry) => filesFor(pluginRoot, entry)));
-  for (const path of present) if (!Object.hasOwn(lock.files, path)) report(path, `${path} is new in a protected place, ${fix}`);
+  for (const path of present) if (!Object.hasOwn(lock.files, path)) changes.push(`${path} is new`);
 
   let register: RegistryLine[] = [];
   try {
     register = readRegistry(pluginRoot, sealer);
   } catch (error) {
-    report(REGISTRY_FILE, `${(error as Error).message} Restore the file from its last good version.`);
+    changes.push(`${REGISTRY_FILE} cannot be read: ${(error as Error).message}`);
   }
   for (const [path, digest] of Object.entries(lock.benchmarked)) {
-    const now = digestOf(pluginRoot, path);
     const won = new Set([digest]);
     for (const { predecessor, candidate } of promotions(register, path)) if (won.has(predecessor)) won.add(candidate);
-    if (now === null) report(path, `${path} is missing, ${fix}`);
-    else if (!won.has(now)) report(path, `${path} changed, and no benchmark on this computer promoted that change, ${fix}`);
+    compare(path, won);
   }
-  for (const path of benchmarkedFiles(pluginRoot, list)) {
-    if (!Object.hasOwn(lock.benchmarked, path) && !present.has(path)) report(path, `${path} is new, and no signature or benchmark covers it, ${fix}`);
-  }
-  return { problems, fingerprint, heldout };
+  for (const path of benchmarkedFiles(pluginRoot, list)) if (!Object.hasOwn(lock.benchmarked, path) && !present.has(path)) changes.push(`${path} is new`);
+  return changes;
 }
 
 /** True for a path on the protected list, whether or not the file exists. A relative path starts at the plugin folder. */

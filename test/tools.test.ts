@@ -1,15 +1,15 @@
 import assert from "node:assert/strict";
-import { cpSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
-import { basename, join } from "node:path";
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { after, before, test } from "node:test";
 import { sha256, shortDigest } from "../src/canonical.ts";
 import { runCli } from "../src/cli.ts";
 import { LAYER_IDS } from "../src/layers.ts";
-import { lockFile } from "../src/workspace.ts";
+import { runIn } from "../src/paths.ts";
 import { goodDraft, writePackage } from "./support/package.ts";
-import { ownerKey, saying, waiting, workshop, type Workshop } from "./support/workshop.ts";
+import { saying, waiting, workshop, type Workshop } from "./support/workshop.ts";
 
-// One launch, from an empty folder to a signature, only through the tools that agents have and the owner's commands.
+// One launch, from an empty folder to the owner's yes, only through the tools that agents have.
 
 const draft = goodDraft();
 const post = draft.assets[0]!;
@@ -22,11 +22,11 @@ const PROPOSAL = {
 };
 
 let shop: Workshop;
-let owner: ReturnType<typeof ownerKey>;
-let signed: string;
+let agreed: string;
 before(async () => { shop = await workshop(); });
 after(() => shop.close());
 const root = (): string => join(shop.host.project, "launch/glaze-log");
+const fileOf = (approval: string): string => join(root(), "approvals", `${approval}.json`);
 const cli = (...args: string[]): Promise<{ text: string; code: number }> => runCli([...args, "--in", shop.host.project], () => shop.host);
 
 test("a new package has no open gate, and only the first layer can be worked on", async () => {
@@ -43,8 +43,13 @@ test("going on with a package turns the hook on again, and a product that does n
   assert.equal(existsSync(marker), false);
   await assert.rejects(shop.call("gtm_check", { product: "kiln-log" }), /no launch package/u);
   assert.equal(existsSync(marker), false);
+  // One text needs no package and no approval, but nothing may leave the folder without a question.
+  await shop.call("gtm_go", { job: "copy:produce-asset" });
+  assert.equal(runIn(shop.host.project), "asks");
   await shop.call("gtm_check");
-  assert.ok(existsSync(marker));
+  assert.equal(runIn(shop.host.project), "open");
+  await shop.call("gtm_go", { job: "copy:produce-asset" });
+  assert.equal(runIn(shop.host.project), "open", "a text on the side ends no launch");
 });
 
 test("starting again keeps the package", async () => {
@@ -164,103 +169,81 @@ test("a verdict stands until the work changes, so nobody can ask again for a kin
 });
 
 test("a finished package can be proposed, and the owner can read the brief from the records", async () => {
-  owner = ownerKey(shop.host);
-  await shop.call("gtm_propose", PROPOSAL);
-  const early = await cli("brief", "glaze-log");
-  const checked = await cli("check", "glaze-log");
-  assert.equal(checked.code, 1);
-  assert.match(checked.text, /No rule is broken[^]*These stop a signature:.*not sealed yet/su);
-  assert.equal(early.code, 1);
-  assert.match(early.text, /DO NOT SIGN YET:.*not sealed yet/su);
-  const earlyRecord = await cli("record", "glaze-log");
-  assert.equal(earlyRecord.code, 1);
-  assert.match(earlyRecord.text, /DO NOT SIGN YET:.*not sealed yet/su, "the record gives the same warning");
-  assert.equal((await cli("lock")).code, 0);
-  owner.sign(lockFile(shop.host), "gtm-protected");
+  assert.equal((await shop.call("gtm_propose", PROPOSAL)).changedChecks, undefined);
   assert.equal((await cli("check", "glaze-log")).code, 0);
 
   const { text, code } = await cli("brief", "glaze-log");
   assert.equal(code, 0, text);
-  for (const heading of ["Decision", "New buyers", "Find out first", "Why", "The plan by day", "How we will judge it", "Weak points you accept", "What goes out", "How to approve"]) {
+  for (const heading of ["Decision", "New buyers", "Find out first", "Why", "The plan by day", "How we will judge it", "Weak points you accept", "What goes out"]) {
     assert.ok(text.includes(`\n## ${heading}\n`), heading);
   }
   assert.ok(text.includes("It costs $19 per month.\n"), "the exact text goes in, without markers");
   const record = await cli("record", "glaze-log");
   assert.equal(record.code, 0);
-  assert.ok(text.includes(sha256(`${record.text}`.trimEnd().concat("\n"))), "the brief that is signed names the digest of the record");
+  assert.ok(text.includes(sha256(`${record.text}`.trimEnd().concat("\n"))), "the brief that the owner reads names the digest of the record");
   assert.ok(text.includes("a statement by Ana Ruiz") && record.text.includes("`c-size` (guess"), "weak points are named");
   assert.ok(record.text.includes(`from ${shop.pageUrl}`), "the owner sees which page a claim comes from");
-  assert.ok(text.includes(waiting(root()).replaceAll("\\", "/")), "the signing command names this approval and no other");
   assert.match(record.text, /No niche module was used/u);
-  assert.match((await cli("verify", "glaze-log")).text, /waiting for the owner's signature/u);
-  assert.match((await cli("texts", "glaze-log")).text, /No text is ready to go out/u);
+  assert.match((await cli("verify", "glaze-log")).text, /waiting for the owner's yes/u);
   assert.equal(existsSync(join(shop.host.project, "texts")), false);
 });
 
-test("an approval that replaces the one on screen cannot be signed with the command on screen", async () => {
+test("a yes to the brief on screen does not count for the one that replaced it", async () => {
   const onScreen = waiting(root());
   await shop.call("gtm_propose", { ...PROPOSAL, spendCapUsd: 5000, actions: [...ACTIONS, { id: "act-ad", type: "spend", channel: "studio-forum", what: "Buy a banner", undo: "Stop it" }] });
-  assert.throws(() => owner.sign(onScreen, "gtm-approval", basename(onScreen, ".json")), /No such file/u);
+  await assert.rejects(shop.call("gtm_approve", { of: onScreen, words: "yes" }), /what waits now is/u);
   const swapped = waiting(root());
-  writeFileSync(onScreen, readFileSync(swapped));
+  writeFileSync(fileOf(onScreen), readFileSync(fileOf(swapped)));
   assert.match((await cli("verify", "glaze-log")).text, /refused[^]*changed after the program wrote it/u);
-  owner.sign(onScreen, "gtm-approval", basename(onScreen, ".json"));
-  renameSync(`${onScreen}.sig`, `${swapped}.sig`);
-  assert.match((await cli("verify", "glaze-log")).text, /refused[^]*signature does not match/u, "a signature for other words does not fit");
-  rmSync(`${swapped}.sig`);
-  rmSync(onScreen);
+  rmSync(fileOf(onScreen));
+  writeFileSync(`${fileOf(swapped)}.yes`, JSON.stringify({ content: sha256(readFileSync(fileOf(swapped))), words: "yes", at: "2026-06-15T12:00:00.000Z", seal: "0".repeat(64) }));
+  assert.match((await cli("verify", "glaze-log")).text, /refused[^]*was not written by this program/u, "a yes that somebody typed into a file is none");
+  rmSync(`${fileOf(swapped)}.yes`);
   assert.match((await cli("brief", "glaze-log")).text, /The action "[^"]+" on [a-z-]+ names no text[^]*The spend cap of \$5000 is more than the budget/u);
   await shop.call("gtm_propose", PROPOSAL);
 });
 
 test("a brief that an agent wrote is refused, although the approval names it", async () => {
-  const [genuine, brief] = [waiting(root()), join(root(), "brief.md")];
+  const [genuine, brief] = [fileOf(waiting(root())), join(root(), "brief.md")];
   const [approval, text] = [readFileSync(genuine, "utf8"), readFileSync(brief, "utf8")];
   const polished = text.replace("Weak points you accept", "No weak points");
   const forged = approval.replace(/"brief": ".*"/u, `"brief": "${sha256(polished)}"`);
   rmSync(genuine);
   writeFileSync(brief, polished);
   writeFileSync(join(root(), "approvals", `${shortDigest(forged)}.json`), forged);
-  assert.match((await cli("brief", "glaze-log")).text, /Do not sign[^]*not what the program writes/u);
+  assert.match((await cli("brief", "glaze-log")).text, /Say no[^]*not what the program writes/u);
   writeFileSync(brief, text);
-  assert.match((await cli("brief", "glaze-log")).text, /Do not sign[^]*not what the program writes/u, "the genuine brief beside an approval that names another one");
-  rmSync(waiting(root()));
+  assert.match((await cli("brief", "glaze-log")).text, /Say no[^]*not what the program writes/u, "the genuine brief beside an approval that names another one");
+  rmSync(fileOf(waiting(root())));
   writeFileSync(genuine, approval);
   const record = join(root(), "record.md");
   const behind = readFileSync(record, "utf8");
   writeFileSync(record, behind.replace("guess", "fact"));
-  assert.match((await cli("brief", "glaze-log")).text, /Do not sign[^]*not what the program writes/u);
+  assert.match((await cli("brief", "glaze-log")).text, /Say no[^]*not what the program writes/u);
   await assert.rejects(cli("record", "glaze-log").then(({ code, text }) => (code ? Promise.reject(new Error(text)) : text)), /no record that fits/u);
   writeFileSync(record, behind);
   assert.equal((await cli("brief", "glaze-log")).code, 0);
 });
 
-test("an approval that nobody signed for a week has to be prepared again", async () => {
+test("an approval that nobody agreed to for a week has to be prepared again", async () => {
   const { now } = shop.host;
   shop.host.now = () => new Date("2026-06-22T12:00:01Z");
-  assert.match((await cli("brief", "glaze-log")).text, /DO NOT SIGN YET[^]*Prepare it again/u);
+  assert.match((await cli("brief", "glaze-log")).text, /DO NOT SAY YES YET[^]*Prepare it again/u);
+  await assert.rejects(shop.call("gtm_approve", { of: waiting(root()), words: "yes" }), /cannot be approved as it is[^]*Prepare it again/u);
   shop.host.now = now;
 });
 
-test("the owner's signature makes it valid and shows which key signed", async () => {
-  signed = waiting(root());
-  owner.sign(signed, "gtm-approval");
+test("the owner's yes makes it valid, and their words stay with it", async () => {
+  agreed = waiting(root());
+  const { texts } = await shop.call("gtm_approve", { of: agreed, words: "Looks good, go." });
   const { text, code } = await cli("verify", "glaze-log");
   assert.equal(code, 0, text);
-  assert.ok(text.includes(owner.fingerprint));
-  assert.match(text, /publish on studio-forum, with the text a-post/u);
-});
-
-test("the owner gets the signed texts ready to use, and keeps what they filled in", async () => {
-  const { text, code } = await cli("texts", "glaze-log");
-  assert.equal(code, 0, text);
-  const file = join(shop.host.project, "texts/glaze-log/a-post.md");
-  const clean = readFileSync(file, "utf8");
+  assert.match(text, /You said on 2026-06-15: "Looks good, go\."/u);
+  assert.deepEqual((await shop.call("gtm_check")).approval, { state: "approved", problems: [], of: agreed, theySaid: "Looks good, go." });
+  const clean = readFileSync(texts[0], "utf8");
   assert.match(clean, /It costs \$19 per month\./u);
   assert.doesNotMatch(clean, /[{}]/u);
-  writeFileSync(file, `${clean}\nOur link`);
-  assert.match((await cli("texts", "glaze-log")).text, /kept as you have it/u);
-  assert.match(readFileSync(file, "utf8"), /Our link$/u);
+  assert.match(text, /publish on studio-forum, with the text a-post/u);
 });
 
 test("it stays valid until its end, and in another copy of the suite", async () => {
@@ -274,11 +257,11 @@ test("it stays valid until its end, and in another copy of the suite", async () 
   Object.assign(shop.host, { now, plugin, project });
 });
 
-test("after signing, any change to the text, the brief, the cap or a rule file is refused", async () => {
-  const files = [join(root(), "assets/a-post.md"), join(root(), "brief.md"), signed, join(shop.host.plugin, "channels/studio-forum.json")];
+test("after the yes, any change to the text, the brief or the cap is refused", async () => {
+  const files = [join(root(), "assets/a-post.md"), join(root(), "brief.md"), fileOf(agreed)];
   for (const file of files) {
     const good = readFileSync(file, "utf8");
-    writeFileSync(file, good.replace("19", "18").replace("How we", "How You").replace('"spendCapUsd": 0', '"spendCapUsd": 900').replace("2000", "9000"));
+    writeFileSync(file, good.replace("19", "18").replace("How we", "How You").replace('"spendCapUsd": 0', '"spendCapUsd": 900'));
     assert.notEqual(readFileSync(file, "utf8"), good, file);
     assert.equal((await cli("verify", "glaze-log")).code, 1, file);
     writeFileSync(file, good);
@@ -286,12 +269,12 @@ test("after signing, any change to the text, the brief, the cap or a rule file i
   assert.equal((await cli("verify", "glaze-log")).code, 0);
 });
 
-test("a decision after signing does not break the signature", async () => {
-  await shop.call("gtm_decide", { decision: "Posted", why: "Signed", evidence: "act-post", result: "done" });
+test("a decision after the yes does not end it", async () => {
+  await shop.call("gtm_decide", { decision: "Posted", why: "Approved", evidence: "act-post", result: "done" });
   assert.equal((await cli("verify", "glaze-log")).code, 0);
 });
 
-test("a result after signing is judged against the thresholds, and does not break the signature", async () => {
+test("a result after the yes is judged against the thresholds, and does not end it", async () => {
   const file = join(shop.factsFile, "../june.md");
   writeFileSync(file, "Studios that joined: 12. Saved a recipe: 8.");
   const { file: saved } = await shop.call("gtm_supply", { file, name: "june", note: "Totals from the owner", place: "results" });
@@ -305,27 +288,27 @@ test("a result after signing is judged against the thresholds, and does not brea
   assert.match(results.readings[0].source, /Totals from the owner/u);
   assert.equal(results.forecasts.status, "not enough outcomes");
   assert.deepEqual((await shop.call("gtm_check")).results, results);
-  assert.equal((await cli("verify", "glaze-log")).code, 0, "the signature still holds");
+  assert.equal((await cli("verify", "glaze-log")).code, 0, "the yes still holds");
 
   await shop.call("gtm_outcome", { outcome: { ...outcome, evidence: "market" } });
   const bet = { kind: "bet", bet: "b-forum", happened: true, evidence: "market", source: { file: saved, quote: "Saved a recipe: 8." } };
   const early = (await shop.call("gtm_outcome", { outcome: bet })).results;
   for (const { message, realBuyers } of [early.readings[1], early.bets[0]]) {
     assert.equal(realBuyers, false);
-    assert.match(message, /^Not confirmed by the owner\..*ssh-keygen -Y sign .*gtm-result-/u);
+    assert.match(message, /^Not confirmed by the owner\..*gtm_approve with of/u);
   }
   assert.match(early.bets[0].message, /"Friday forum post" came true\. It was read from: "Saved a recipe: 8\."/u);
   assert.doesNotMatch(JSON.stringify(early), /owner supplied|what real buyers did/u);
   assert.equal(early.forecasts.settled, 0);
 
-  owner.sign(join(root(), "results", saved), "gtm-result");
+  assert.deepEqual((await shop.call("gtm_approve", { of: saved, words: "Yes, those are the numbers." })).confirmed, saved);
   const after = (await shop.call("gtm_check")).results;
   for (const { message, realBuyers } of [after.readings[1], after.bets[0]]) {
     assert.equal(realBuyers, true);
     assert.match(message, /what real buyers did/u);
   }
   assert.equal(after.forecasts.settled, 1);
-  assert.equal((await cli("verify", "glaze-log")).code, 0, "a signed result does not touch the approval");
+  assert.equal((await cli("verify", "glaze-log")).code, 0, "a confirmed result does not touch the approval");
 });
 
 test("the forecasts of every package in the project count together", async () => {
@@ -337,8 +320,8 @@ test("the forecasts of every package in the project count together", async () =>
   await shop.call("gtm_supply", { product: "kiln-club", file: join(shop.factsFile, "../june.md"), name: "june", note: "Totals", place: "results" });
   await shop.call("gtm_outcome", { product: "kiln-club", outcome: { kind: "bet", bet: "b-forum", happened: false, evidence: "market", source: { file: "sources/june.md", quote: "Saved a recipe: 8." } } });
   const settled = async (): Promise<any> => (await shop.call("gtm_check")).results.forecasts;
-  assert.equal((await settled()).settled, 1, "not signed yet");
-  owner.sign(join(other, "results/sources/june.md"), "gtm-result");
+  assert.equal((await settled()).settled, 1, "nobody confirmed it yet");
+  await shop.call("gtm_approve", { product: "kiln-club", of: "sources/june.md", words: "Yes." });
   assert.deepEqual(await settled(), { status: "not enough outcomes", settled: 2, needed: 20 });
 
   writeFileSync(join(other, "results/outcomes.jsonl"), "");
@@ -347,7 +330,7 @@ test("the forecasts of every package in the project count together", async () =>
   assert.match(leftOut.join(), /kiln-club.*was removed/su, "a package that cannot be read is named, and does not stop the others");
 });
 
-test("what the owner signed stays as it is, whichever tool is called", async () => {
+test("what the owner approved stays as it is, whichever tool is called", async () => {
   const late = join(shop.factsFile, "../july.md");
   writeFileSync(late, "Studios that joined: 15.");
   const calls: [string, Record<string, unknown>][] = [
@@ -358,7 +341,7 @@ test("what the owner signed stays as it is, whichever tool is called", async () 
   ];
   mkdirSync(join(shop.host.plugin, "niches/pottery-studios"), { recursive: true });
   writeFileSync(join(shop.host.plugin, "niches/pottery-studios/rules.json"), JSON.stringify({ channel: "niche", version: "1.0.0", checkedOn: "2026-06-01", expires: "2026-08-30", source: "https://forum.example/rules", words: ["pottery"], rules: [] }));
-  for (const [name, input] of calls) await assert.rejects(shop.call(name, input), /signed.*gtm_start.*from "glaze-log"/su, name);
+  for (const [name, input] of calls) await assert.rejects(shop.call(name, input), /approved.*gtm_start.*from "glaze-log"/su, name);
   rmSync(join(shop.host.plugin, "niches"), { recursive: true });
   await shop.call("gtm_start", { title: "Glaze Log", goal: "Go on", niche: "none" });
   await shop.call("gtm_bets");
@@ -367,22 +350,22 @@ test("what the owner signed stays as it is, whichever tool is called", async () 
 
   const { now } = shop.host;
   shop.host.now = () => new Date("2026-07-20T12:00:00Z");
-  await assert.rejects(shop.call("gtm_metrics", draft.metrics as never), /signed/u, "thresholds cannot move after the launch either");
+  await assert.rejects(shop.call("gtm_metrics", draft.metrics as never), /approved/u, "thresholds cannot move after the launch either");
   shop.host.now = now;
 });
 
-test("a package whose signature no longer counts can be repaired", async () => {
+test("a package whose yes no longer counts can be repaired", async () => {
   const wrong = { target: "asset:a-post", lens: "buyer", finding: "f-9", reason: "It is wrong.", evidence: "c-price" };
-  for (const file of [join(root(), "assets/a-post.md"), `${signed}.sig`]) {
+  for (const file of [join(root(), "assets/a-post.md"), `${fileOf(agreed)}.yes`]) {
     const good = readFileSync(file, "utf8");
     writeFileSync(file, good.replace(/.$/mu, "?"));
-    await assert.rejects(shop.call("gtm_answer", wrong), (error: Error) => !/owner signed/u.test(error.message), file);
+    await assert.rejects(shop.call("gtm_answer", wrong), (error: Error) => !/owner approved/u.test(error.message), file);
     writeFileSync(file, good);
   }
-  await assert.rejects(shop.call("gtm_answer", wrong), /owner signed/u);
+  await assert.rejects(shop.call("gtm_answer", wrong), /owner approved/u);
 });
 
-test("the next phase starts as a copy, with its reviews and without the signature", async () => {
+test("the next phase starts as a copy, with its reviews and without the yes", async () => {
   const next = { product: "glaze-log-2", title: "Glaze Log", goal: "Forty paying studios", niche: "none" };
   await assert.rejects(shop.call("gtm_start", { ...next, from: "glaze-lag" }), /no launch package for "glaze-lag"/u);
   const state = await shop.call("gtm_start", { ...next, from: "glaze-log" });
@@ -392,7 +375,10 @@ test("the next phase starts as a copy, with its reviews and without the signatur
   assert.match(readFileSync(join(copy, "decisions.tsv"), "utf8"), /Start as a copy of glaze-log: Forty paying studios/u);
   assert.equal(existsSync(join(copy, "brief.md")), false);
   await assert.rejects(shop.call("gtm_start", { ...next, from: "glaze-log" }), /already a package/u, "a copy never replaces work");
-  await shop.call("gtm_propose", { ...PROPOSAL, product: "glaze-log-2" });
+  writeFileSync(join(shop.host.plugin, "channels/another-forum.json"), readFileSync(join(shop.host.plugin, "channels/studio-forum.json"), "utf8").replace("studio-forum", "another-forum"));
+  const { changedChecks, tellOwner } = await shop.call("gtm_propose", { ...PROPOSAL, product: "glaze-log-2" });
+  assert.deepEqual(changedChecks, ["channels/another-forum.json is new"], "the owner hears that what judges the work has changed, and it stops nothing");
+  assert.match(tellOwner, /changed since the owner last said yes/u);
   assert.equal((await cli("verify", "glaze-log")).code, 0, "the first phase is still approved");
 });
 
@@ -415,7 +401,7 @@ test("a refused proposal leaves the package as it was, and one for a page withou
   await assert.rejects(shop.call("gtm_propose", again), /source-recheck/u);
 });
 
-test("a folder that the signing command cannot name is refused at the start", async () => {
+test("a folder that no command can name safely is refused at the start", async () => {
   const { project } = shop.host;
   shop.host.project = join(project, "Kiln 100%");
   await assert.rejects(shop.call("gtm_start", { title: "Glaze Log", goal: "Ten studios", niche: "none" }), /Kiln 100%.*Rename the folder/su);

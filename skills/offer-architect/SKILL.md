@@ -32,7 +32,7 @@ Pick the one where the promise is provable today, the buyer already pays for the
 Then go through what a buyer has to know before paying: the price with its currency, how often and when the first payment falls, tax, refunds, how to cancel and what happens to their data then, what existing users pay, and the day it starts. For each one that applies, take the first that fits:
 
 1. The owner has published it or handed it over. It is a fact, so save it with the `claims` skill.
-2. A text will promise it and nobody has decided it. Propose **one** answer with `gtm_terms`, with the reason. What belongs to one promise is one decision, so the price, its currency and its rhythm stand together. The owner settles it by signing.
+2. A text will promise it and nobody has decided it. Propose **one** answer with `gtm_terms`, with the reason. What belongs to one promise is one decision, so the price, its currency and its rhythm stand together. The owner settles it with their yes.
 3. No text promises it. It is no decision. If the plan rests on it, it becomes an assumption with the day it is checked.
 
 The owner has to read every decision, so propose only what the texts need.

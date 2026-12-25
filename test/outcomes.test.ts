@@ -10,7 +10,7 @@ import { loadPackage, packageDigest } from "../src/store.ts";
 import type { Metric, Package } from "../src/types.ts";
 import { goodDraft, NOW, TEST_SEALER, writePackage as writeDraft } from "./support/package.ts";
 import { tempFolder } from "./support/temp.ts";
-import { ownerKey } from "./support/workshop.ts";
+import { sayYes } from "../src/yes.ts";
 
 const deps = { sealer: TEST_SEALER, now: () => NOW, home: tempFolder("home-") };
 const EXPORT = "Joined: 12 studios. Saved a recipe: 8. Exported 60 schedules.\nThe forum post brought 3 paying studios.\n7-day activated studios: 8 of Q2 signups: 12";
@@ -34,12 +34,9 @@ function writePackage(draft: ReturnType<typeof goodDraft>): string {
   supply(join(root, "results"), file, "june", "Totals from the billing page, sent by the owner", deps);
   return root;
 }
-/** The owner's private folder, with a key that the test signs with. */
-const home = tempFolder("home-");
-const owner = ownerKey({ home });
-const trust: Trust = { sealer: TEST_SEALER, signersFile: join(home, "allowed_signers") };
+const trust: Trust = { sealer: TEST_SEALER };
 const JUNE = "results/sources/june.md";
-const REAL = { realBuyers: true, note: "Signed." };
+const REAL = { realBuyers: true, note: "The owner said so." };
 const load = (root: string): Package => loadPackage(root).pkg!;
 const file = (root: string): string => join(root, "results/outcomes.jsonl");
 
@@ -129,7 +126,7 @@ test("a results folder that is only a link to another place proves nothing", () 
 
 test("a corrected result counts, and the one before it stays in the log", () => {
   const root = writePackage(goodDraft());
-  owner.sign(join(root, JUNE), "gtm-result");
+  sayYes(join(root, JUNE), "Yes, that is right.", deps);
   for (const outcome of [result({ evidence: "simulated" }), result({ happened: false }), result()]) recordOutcome(root, outcome, deps);
   assert.deepEqual(forecasts(load(root), trust).map((f) => f.outcome), [true]);
   assert.deepEqual(confirmedResults(load(root), trust), [result({ happened: false }), result()]);
@@ -263,7 +260,7 @@ test("the words may be the heading of a column", () => {
   assert.equal(readOutcomes(load(root), TEST_SEALER).length, 1);
 });
 
-test("a market result is not confirmed until the owner signs the file that it stands in", () => {
+test("a market result is not confirmed until the owner says that the file it stands in is right", () => {
   const root = writePackage(goodDraft());
   recordOutcome(root, reading(), deps);
   recordOutcome(root, result(), deps);
@@ -273,29 +270,26 @@ test("a market result is not confirmed until the owner signs the file that it st
     assert.equal(worth().realBuyers, false);
     assert.match(worth().note, /real buyers yet/u);
     assert.match(worth().note, reason);
-    assert.match(worth().note, new RegExp(`ssh-keygen -Y sign .* -n gtm-result-${sha256(readFileSync(join(root, JUNE))).slice(0, 32)} .*june\\.md"`, "u"));
+    assert.match(worth().note, /gtm_approve with of "sources\/june\.md"/u);
     assert.equal(verdict().realBuyers, false);
     assert.match(verdict().message, /^Not confirmed by the owner\. /u);
     assert.doesNotMatch(verdict().message, /what real buyers did/u);
     assert.deepEqual([confirmedResults(load(root), trust), forecasts(load(root), trust)], [[], []]);
   };
-  unconfirmed(/not signed by the owner/u);
-  owner.sign(join(root, JUNE), "gtm-approval");
-  unconfirmed(/another purpose/u);
+  unconfirmed(/has not said yes/u);
+  writeFileSync(join(root, `${JUNE}.yes`), JSON.stringify({ content: sha256(readFileSync(join(root, JUNE))), words: "yes", at: NOW.toISOString(), seal: "0".repeat(64) }));
+  unconfirmed(/was not written by this program/u);
 
-  rmSync(join(root, `${JUNE}.sig`));
-  owner.sign(join(root, JUNE), "gtm-result");
+  sayYes(join(root, JUNE), "Yes, that is right.", deps);
   assert.equal(worth().realBuyers, true);
-  assert.ok(worth().note.includes(owner.fingerprint));
   assert.equal(verdict().realBuyers, true);
-  assert.match(verdict().message, /what real buyers did.*owner signed/u);
-  assert.doesNotMatch(verdict().message, /Not confirmed|ssh-keygen/u);
+  assert.match(verdict().message, /what real buyers did.*owner said/u);
+  assert.doesNotMatch(verdict().message, /Not confirmed|gtm_approve/u);
   assert.deepEqual(confirmedResults(load(root), trust), [reading(), result()]);
   assert.equal(forecasts(load(root), trust).length, 1);
-  assert.equal(worthOf(root, reading(), { ...trust, signersFile: join(home, "none") }).realBuyers, false);
 });
 
-test("a page that the program fetched needs the owner's signature too, because anyone can publish a page", () => {
+test("a page that the program fetched needs the owner's word too, because anyone can publish a page", () => {
   const root = writeDraft(goodDraft());
   const page = "<p>Joined: 12 studios. Saved a recipe: 8.</p>";
   mkdirSync(join(root, "results/sources"), { recursive: true });
@@ -305,21 +299,20 @@ test("a page that the program fetched needs the owner's signature too, because a
   }))}\n`);
   recordOutcome(root, reading(), deps);
   assert.equal(worthOf(root, reading(), trust).realBuyers, false);
-  assert.match(worthOf(root, reading(), trust).note, /ssh-keygen -Y sign .* -n gtm-result-/u);
+  assert.match(worthOf(root, reading(), trust).note, /gtm_approve/u);
   assert.deepEqual(confirmedResults(load(root), trust), []);
-  owner.sign(join(root, JUNE), "gtm-result");
+  sayYes(join(root, JUNE), "Yes, that is right.", deps);
   assert.equal(worthOf(root, reading(), trust).realBuyers, true);
   assert.deepEqual(confirmedResults(load(root), trust), [reading()]);
 
   writeFileSync(join(root, JUNE), page.replace("8", "11"));
-  rmSync(join(root, `${JUNE}.sig`));
-  owner.sign(join(root, JUNE), "gtm-result");
-  assert.throws(() => worthOf(root, reading(), trust), /changed or removed/u, "a signature on another text than the one that was quoted");
+  sayYes(join(root, JUNE), "Yes, that is right.", deps);
+  assert.throws(() => worthOf(root, reading(), trust), /changed or removed/u, "a yes to another text than the one that was quoted");
 });
 
-test("a rehearsal or made-up data never counts as real buyers, signed or not", () => {
+test("a rehearsal or made-up data never counts as real buyers, whatever the owner says", () => {
   const root = writePackage(goodDraft());
-  owner.sign(join(root, JUNE), "gtm-result");
+  sayYes(join(root, JUNE), "Yes, that is right.", deps);
   for (const evidence of ["simulated", "synthetic"] as const) {
     recordOutcome(root, reading({ evidence }), deps);
     const worth = worthOf(root, reading({ evidence }), trust);
@@ -327,7 +320,7 @@ test("a rehearsal or made-up data never counts as real buyers, signed or not", (
     const { message, evidence: kind, realBuyers } = judge(activated, reading({ evidence }), DECIDED, worth);
     assert.deepEqual([kind, realBuyers], [evidence, false]);
     assert.match(message, new RegExp(`${evidence}.*says nothing about real buyers`, "u"));
-    assert.doesNotMatch(message, /Not confirmed|ssh-keygen/u);
+    assert.doesNotMatch(message, /Not confirmed|gtm_approve/u);
   }
   assert.deepEqual(confirmedResults(load(root), trust), []);
 });
@@ -338,7 +331,7 @@ test("forecasts use the likely probability, and only market results unless anoth
   draft.bets.bets.push(
     { ...forum, id: "b-partner" }, { ...forum, id: "b-open" }, { ...forum, id: "b-unknown", inputs: { ...forum.inputs, probability: "unknown" } });
   const root = writePackage(draft);
-  owner.sign(join(root, JUNE), "gtm-result");
+  sayYes(join(root, JUNE), "Yes, that is right.", deps);
   for (const outcome of [result({ happened: false }), result({ bet: "b-partner", evidence: "synthetic" }), result({ bet: "b-unknown" })]) recordOutcome(root, outcome, deps);
   assert.deepEqual(forecasts(load(root), trust), [{ id: "b-forum", probability: 0.3, outcome: false }]);
   assert.deepEqual(forecasts(load(root), trust, "synthetic"), [{ id: "b-partner", probability: 0.3, outcome: true }]);

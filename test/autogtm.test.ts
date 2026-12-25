@@ -6,11 +6,11 @@ import { projectChannels, type Run } from "../src/autogtm.ts";
 import { runCli } from "../src/cli.ts";
 import { tools } from "../src/tools.ts";
 import type { Host } from "../src/workspace.ts";
-import { signedPackage } from "./support/signed.ts";
+import { approvedPackage } from "./support/approved.ts";
 
 let host: Host;
 let root: string;
-before(async () => { ({ host, root } = await signedPackage()); });
+before(async () => { ({ host, root } = await approvedPackage()); });
 
 const ZERO = { turns: 0, sends: 0, perTask: 0, daily: 0, monthly: 0, armed: false };
 const REPORT = { simulated: true, asOf: Date.parse("2026-06-15T12:00:00Z"), totals: { delivered: 12, events: { signup: 8, sale: 0 } } };
@@ -83,9 +83,9 @@ test("a rehearsal without outcomes saves nothing", async () => {
   assert.match(text, /nothing was saved/u);
 });
 
-test("a package that changed after the signature is not handed over", async () => {
+test("a package that changed after the owner's yes is not handed over", async () => {
   const { run, sent } = fake({ create: { product: { limits: ZERO } } });
-  const { host: other, root: changed } = await signedPackage();
+  const { host: other, root: changed } = await approvedPackage();
   writeFileSync(join(changed, "assets/a-post.md"), "Another text");
   const { text, code } = await runCli(["autogtm", "create", "glaze-log", "https://glazelog.example", "--in", other.project], () => other, { autogtm: run });
   assert.equal(code, 2);

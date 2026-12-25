@@ -73,7 +73,7 @@ Totals: 22 playbooks become 19, with 2 merged and 1 omitted. The twentieth, `lau
 | technical-writing | `launch-brief` | Merge | Its rules shape the brief template. |
 | typescript-best-practices | `channel-rules` | Adapt | Same mechanism: a rule sheet that loads for a given medium. Holds dated, sourced limits and legal rules per channel. **Protected.** |
 | automate-me | `voice-capture` | Adapt | Builds a voice from real texts, with source, date and rights. |
-| setup-pstack | `setup-gtm` | Adapt | Sets the product profile and proposes the models per role. It never touches the approver key, the trusted-signer file or spend caps. You make the first two with `setup` in your own terminal, and you agree to a spend cap by signing. |
+| setup-pstack | `setup-gtm` | Adapt | Sets the product profile and proposes the models per role. It never sets a spend cap. You agree to one with your yes to a brief. |
 | poteto-help | `gtm-help` | Adapt | Explains what to type. |
 | recall | `pickup` | Merge | The package on disk replaces chat archaeology. |
 | in-your-own-words | `gtm-mode` | Merge | The router restates the goal first. |
@@ -103,7 +103,7 @@ Totals: 22 playbooks become 19, with 2 merged and 1 omitted. The twentieth, `lau
 | `retention` | Layer 8. Activation, renewal, expansion and churn signals. |
 | `score` | Runs the scoring model and explains the ranking. **Protected.** |
 
-**Protected** means the skill judges other work. It is on the signed protected list, so agents can report a fault in it but never change it.
+**Protected** means the skill judges other work. It is on the protected list, so agents can report a fault in it but do not change it during a run.
 
 Layers 3 and 4, positioning and monetization, belong to `offer-architect`. Layer 9, closed-loop learning, belongs to `learn`.
 
@@ -140,7 +140,7 @@ Every principle survives. The question is only how much of its text changes.
 
 | New principle | Rule |
 | --- | --- |
-| Humans Authorize Outward Action | Publication, outreach and spend always stop for a signed approval. This overrides Never Block on the Human. |
+| Humans Authorize Outward Action | Publication, outreach and spend always stop for the owner's yes. This overrides Never Block on the Human. |
 | Never Invent Evidence | Missing data is written as `unknown`. No made-up numbers, quotes, customers or results. |
 | The Judged Never Edits the Judge | No agent changes the checks, permissions or gates that apply to it. |
 

@@ -187,7 +187,7 @@ const guessesIn = ({ pkg }: Facts, { claims }: Sentence): string[] =>
 
 /** What a person can fill in without anybody having to check it. */
 const HANDED_OVER = /\b(?:links?|urls?|address(?:es)?|names?|e-?mails?|phone|handle|pictures?|photos?|images?|screenshots?|logos?|videos?|files?|dates?|times?|signatures?)\b/iu;
-/** Nobody could check a price or a customer's words that are filled in after the signature. */
+/** Nobody could check a price or a customer's words that are filled in after the owner's yes. */
 const PROOF = /\b(?:quot(?:e|ation)s?|testimonials?|ratings?|results?|statistics?|numbers? of|percent(?:age)?|prices?)\b/iu;
 const HANDMADE_BLANK = /\[[^[\]]*\p{L}{2}[^[\]]*\]/gu;
 
@@ -202,7 +202,7 @@ export const assetClaims: Rule = (facts) => [
       ...sentences.flatMap(({ text: said, line }) => [...said.matchAll(HANDMADE_BLANK)].map(([blank]) =>
         at(`Line ${line} has the blank "${blank}", which the owner would not be told about. Write it as {fill:the signup link}, with words that say what is needed.`))),
       ...blanks.filter((needs) => PROOF.test(needs) || !HANDED_OVER.test(needs)).map((needs) =>
-        at(`The blank "${needs}" asks for something that must be checked before the owner signs. Use a claim or a decision for it. If nobody knows it yet, leave the sentence out and let the owner find it out in the plan by day. A blank is for a link, a name, an address, a date or a picture.`)),
+        at(`The blank "${needs}" asks for something that must be checked before the owner decides. Use a claim or a decision for it. If nobody knows it yet, leave the sentence out and let the owner find it out in the plan by day. A blank is for a link, a name, an address, a date or a picture.`)),
       ...sentences.flatMap((sentence) => [...sentenceMistakes(facts, sentence, { is: "buyer", required }), ...guessesIn(facts, sentence)].map((mistake) => at(`Line ${sentence.line} ${mistake}`))),
     ];
   }),
@@ -218,7 +218,7 @@ export const ownerTerms: Rule = (facts) => [...facts.pkg.terms.values()].flatMap
   const plan = [...planFigures(facts.pkg), ...evidence(text)];
   const [blank] = parseAsset(why).blanks;
   return [
-    ...(blank === undefined ? [] : [at(`The reason has the blank "${blank}", so the owner would sign something open. Write the reason out, or ask for it in a question.`)]),
+    ...(blank === undefined ? [] : [at(`The reason has the blank "${blank}", so the owner would agree to something open. Write the reason out, or ask for it in a question.`)]),
     ...(fact ? [at(`This decision has ${fact}. A decision only says what the owner does, charges or promises. Take the rest out, or make it a claim.`)] : []),
     ...parseAsset(why).sentences.flatMap((sentence) => sentenceMistakes(facts, sentence, { is: "owner", plan })).map((mistake) => at(`The reason ${mistake}`)),
   ];

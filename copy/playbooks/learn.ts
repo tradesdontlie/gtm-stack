@@ -77,7 +77,7 @@ async function pairsFor(engine: Engine, folder: string, fits: (desk: Desk) => bo
   const write = async (packet: Packet): Promise<string> => (await ask(folder, packet, (answer) => answer.trim(), engine.start)).value;
   return inParallel(freshBriefs(engine, fits), 4, async ({ desk, angle }) => {
     const both = set(desk, angle);
-    if (both.old.prompt === both.new.prompt) throw new Error("No writer reads what this changes, so nobody can compare texts for it. A person changes it in its file and signs the protected list again.");
+    if (both.old.prompt === both.new.prompt) throw new Error("No writer reads what this changes, so nobody can compare texts for it. The owner decides whether it goes into its file.");
     const [old, changed] = await Promise.all([write(both.old), write(both.new)]);
     return { brief: `${desk.request.product}, for ${desk.request.reader}`, old, new: changed };
   });
@@ -92,7 +92,7 @@ export async function propose(engine: Engine, proposal: Proposal): Promise<{ id:
   mkdirSync(join(folder, "calls"), { recursive: true });
   const keep = (mistakes: string[], compare: boolean) => {
     saveJson(folder, "proposal.json", proposal);
-    save(folder, "report.md", `# Proposal ${id}\n\n${proposal.why}\n\n${mistakes.length ? `It fails its tests:\n${mistakes.map((line) => `- ${line}`).join("\n")}` : compare ? `A person compares ${PAIRS} pairs without knowing which is which.` : "It passes its tests. A person puts it in and signs the protected list again."}\n`);
+    save(folder, "report.md", `# Proposal ${id}\n\n${proposal.why}\n\n${mistakes.length ? `It fails its tests:\n${mistakes.map((line) => `- ${line}`).join("\n")}` : compare ? `A person compares ${PAIRS} pairs without knowing which is which.` : "It passes its tests. The owner decides whether it goes in."}\n`);
     return { id, folder, mistakes, compare };
   };
   if (proposal.kind === "pattern") return keep(mistakesInPattern(readEntry<Diagnostic>("diagnostic", JSON.stringify(proposal.entry), "The entry"), proposal.evidence ?? []), false);

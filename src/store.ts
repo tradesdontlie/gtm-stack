@@ -10,7 +10,7 @@ import type {
   Asset, Bets, Claim, Decision, LayerRecord, Metrics, Package, PackageMeta, Problem, ReviewLogEntry, Sealed, SourceLogEntry, Term,
 } from "./types.ts";
 
-/** Each approval is a file named after its own content, so a signature is always for the text that was read. */
+/** Each approval is a file named after its own content, so a yes is always for the text that was read. */
 export const APPROVALS_FOLDER = "approvals";
 export const BRIEF_FILE = "brief.md";
 /** What stands behind the brief, for looking things up. The brief names its digest. */
@@ -18,7 +18,7 @@ export const RECORD_FILE = "record.md";
 export const REVIEWS_FILE = "reviews/log.jsonl";
 /** What each pass over the whole package read, in files named after their own content. */
 export const PASSES_FOLDER = "reviews/passes";
-/** What happened after the launch, with its own sources. No approval signs this folder. */
+/** What happened after the launch, with its own sources. No approval covers this folder. */
 export const RESULTS_FOLDER = "results";
 /** What an agent wrote freely: a brief, the texts for buyers, and the sums with their sources. `check.json` holds what the check of it found. */
 export const PLAN_FOLDER = "plan";
@@ -204,7 +204,7 @@ export function copyPlan(from: string, to: string): void {
 }
 
 /**
- * What an approval signs: every file except the approvals, the brief, the decision log and the results.
+ * What an approval covers: every file except the approvals, the brief, the decision log and the results.
  * The brief is made from the approval, which holds its digest. The log and the results must stay open after the approval.
  * The log's own chain protects it, and each result carries a seal.
  */

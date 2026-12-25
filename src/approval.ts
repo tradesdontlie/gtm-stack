@@ -1,20 +1,19 @@
 import { rmSync } from "node:fs";
 import { basename, join } from "node:path";
-import { howToApprove, renderBrief } from "./brief.ts";
+import { renderBrief } from "./brief.ts";
 import { sha256, shortDigest } from "./canonical.ts";
 import { recheck, type CaptureDeps } from "./capture.ts";
 import { START } from "./ledger.ts";
-import { checkProtected } from "./protected.ts";
 import { RECHECK_DAYS } from "./rules/approval.ts";
 import { check } from "./schema.ts";
 import { rank } from "./score.ts";
-import { signCommand, verifySignature } from "./signature.ts";
-import { isPlan, planProblems, readPlan, type PlanApproval } from "./plan.ts";
+import { isPlan, planProblems, readPlan, textsOf, type PlanApproval } from "./plan.ts";
 import { renderPlan } from "./plan-brief.ts";
 import { APPROVALS_FOLDER, BRIEF_FILE, packageDigest, RECORD_FILE } from "./store.ts";
 import type { Approval, Package, Problem } from "./types.ts";
 import { checkApproval, validate, type Report } from "./validate.ts";
-import { context, describeProblems, lockFile, openPackage, ownerCommand, packageRoot, save, signersFile, type Host } from "./workspace.ts";
+import { context, describeProblems, openPackage, packageRoot, save, type Host } from "./workspace.ts";
+import { YES_END, yesTo } from "./yes.ts";
 
 export type Proposal = Pick<Approval, "kind" | "actions" | "spendCapUsd" | "expires" | "settles" | "why" | "questions" | "assumptions" | "steps">;
 
@@ -47,7 +46,7 @@ function drafted(host: Host, product: string, proposal: Proposal | PlanProposal)
   return { pkg, draft, ...judged(host, pkg, draft) };
 }
 
-/** Writes the brief and the approval for the owner to sign, or says what stands in the way. */
+/** Writes the brief and the approval that the owner is asked for, or says what stands in the way. */
 export async function propose(host: Host, product: string, proposal: Proposal | PlanProposal, deps: CaptureDeps, lastReading?: () => Promise<object | null>): Promise<object> {
   let now = drafted(host, product, proposal);
   // Fetching the pages takes time and adds to the package, so everything else must be right first.
@@ -67,19 +66,20 @@ export async function propose(host: Host, product: string, proposal: Proposal | 
 
   const { brief, record } = page();
   const text = `${JSON.stringify({ ...draft, brief: sha256(brief) }, null, 2)}\n`;
-  // The one that waited is gone, so a signing command that the owner still has on screen cannot sign anything newer.
-  for (const file of approvalFiles(pkg)) if (!pkg.files.includes(`${file}.sig`)) rmSync(join(pkg.root, file));
+  // The one that waited is gone, so a yes to the page that the owner has on screen never counts for a newer one.
+  for (const file of approvalFiles(pkg)) if (!pkg.files.includes(`${file}${YES_END}`)) rmSync(join(pkg.root, file));
   save(pkg.root, BRIEF_FILE, brief);
   save(pkg.root, RECORD_FILE, record);
   save(pkg.root, fileName(text), text);
+  const approval = basename(fileName(text), ".json");
   return {
-    prepared: join(pkg.root, fileName(text)), brief: join(pkg.root, BRIEF_FILE), record: join(pkg.root, RECORD_FILE), weakPoints: weak,
-    next: `Stop here. Give the owner this command. It prints the brief from the records and lets them sign: ${ownerCommand(host, "sign", product)}`,
+    approval, brief: join(pkg.root, BRIEF_FILE), record: join(pkg.root, RECORD_FILE), weakPoints: weak,
+    next: `Stop here. Tell the owner in plain words what they decide, link the brief and ask for their yes. When they agree, in whatever words, call gtm_approve with of "${approval}" and their words.`,
   };
 }
 
 export type ApprovalState = {
-  state: "none" | "waiting for the owner's signature" | "signed and valid" | "refused";
+  state: "none" | "waiting for the owner's yes" | "approved" | "refused";
   approval: Approval | null;
   problems: Problem[];
   /** The digest that names the approval on disk. */
@@ -88,13 +88,11 @@ export type ApprovalState = {
   brief?: string;
   /** What stands behind it, under the same condition. */
   record?: string;
-  /** How to sign this approval and no other. */
-  howTo?: string;
-  /** Fingerprint of the key that signed. The owner compares it with the one they wrote down. */
-  fingerprint?: string;
+  /** What the owner said, and when. */
+  yes?: { words: string; at: string };
 };
 
-const AGAIN = "Prepare the approval again with gtm_propose. If the owner had signed this file, only the owner may remove it.";
+const AGAIN = "Prepare the approval again with gtm_propose.";
 
 function read(pkg: Package, file: string): Approval | string {
   const bytes = pkg.read(file);
@@ -108,23 +106,25 @@ function read(pkg: Package, file: string): Approval | string {
   }
 }
 
-/** The approval that the owner signed for exactly this content, also when its time is over. */
-export function signedFor(host: Host, pkg: Package): string | undefined {
-  const files = approvalFiles(pkg).filter((file) => pkg.files.includes(`${file}.sig`));
+/** The approval that the owner gave for exactly this content, also when its time is over. */
+export function approvedFor(host: Host, pkg: Package): string | undefined {
+  const files = approvalFiles(pkg).filter((file) => pkg.files.includes(`${file}${YES_END}`));
   if (!files.length) return undefined;
   const content = packageDigest(pkg.root);
   return files.find((file) => {
-    const [approval, path] = [read(pkg, file), join(pkg.root, file)];
-    return typeof approval !== "string" && approval.packageDigest === content
-      && verifySignature({ file: path, signature: `${path}.sig`, signersFile: signersFile(host), purpose: "gtm-approval" }).ok;
+    const approval = read(pkg, file);
+    return typeof approval !== "string" && approval.packageDigest === content && yesTo(join(pkg.root, file), host.sealer).ok;
   });
 }
 
-/** Everything that decides whether this package may go out: the approval, the brief, the signature and the protected list. */
+/** The texts that this approval sends out, with their blanks. */
+export const textsIn = (pkg: Package, { actions }: Approval): ReturnType<typeof textsOf> => textsOf(pkg).filter(({ id }) => actions.some(({ asset }) => asset === id));
+
+/** Everything that decides whether this package may go out: the approval, the brief and the owner's yes. */
 export function approvalState(host: Host, pkg: Package): ApprovalState {
   const found = approvalFiles(pkg).map((file) => ({ file, given: read(pkg, file) }));
   const broken = found.flatMap(({ given }) => (typeof given === "string" ? [refusal(given)] : []));
-  const problems = [...broken, ...checkProtected(host.plugin, lockFile(host), signersFile(host), host.sealer).problems];
+  const problems = [...broken];
   const last = found.flatMap(({ file, given }) => (typeof given === "string" ? [] : [{ file, approval: given }]))
     .sort((a, b) => Date.parse(a.approval.prepared) - Date.parse(b.approval.prepared)).at(-1);
   if (!last) return { state: broken.length ? "refused" : "none", approval: null, problems };
@@ -139,18 +139,15 @@ export function approvalState(host: Host, pkg: Package): ApprovalState {
   const genuine = sha256(brief) === approval.brief && onDisk(BRIEF_FILE, brief) && onDisk(RECORD_FILE, record);
   if (!genuine) problems.push(refusal("The brief or the record behind it is not what the program writes for this package. Prepare the approval again."));
 
-  const path = join(pkg.root, file);
-  const name = basename(file, ".json");
-  const signed = pkg.files.includes(`${file}.sig`);
-  const signature = signed ? verifySignature({ file: path, signature: `${path}.sig`, signersFile: signersFile(host), purpose: "gtm-approval" }) : null;
-  if (signature && !signature.ok) problems.push(refusal(signature.reason));
-  if (!signed && host.now().getTime() - Date.parse(approval.prepared) > RECHECK_DAYS * DAY_MS) {
-    problems.push(refusal(`Nobody signed this approval in the ${RECHECK_DAYS} days after it was prepared. Prepare it again, so that the pages behind it are checked again.`));
+  const yes = pkg.files.includes(`${file}${YES_END}`) ? yesTo(join(pkg.root, file), host.sealer) : null;
+  if (yes && !yes.ok) problems.push(refusal(yes.reason));
+  if (!yes && host.now().getTime() - Date.parse(approval.prepared) > RECHECK_DAYS * DAY_MS) {
+    problems.push(refusal(`Nobody agreed to this approval in the ${RECHECK_DAYS} days after it was prepared. Prepare it again, so that the pages behind it are checked again.`));
   }
   return {
-    state: problems.length ? "refused" : signed ? "signed and valid" : "waiting for the owner's signature",
-    approval, problems, name,
-    ...(genuine && { brief, record, howTo: howToApprove(name, { record: ownerCommand(host, "record", pkg.meta.product), sign: signCommand(path, "gtm-approval", name), verify: ownerCommand(host, "verify", pkg.meta.product) }) }),
-    ...(signature?.ok && { fingerprint: signature.fingerprint }),
+    state: problems.length ? "refused" : yes ? "approved" : "waiting for the owner's yes",
+    approval, problems, name: basename(file, ".json"),
+    ...(genuine && { brief, record }),
+    ...(yes?.ok && { yes: { words: yes.words, at: yes.at } }),
   };
 }

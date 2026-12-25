@@ -7,7 +7,7 @@ import { EXTRAS_FOLDER, PLAN_FOLDER, RECORD_FILE } from "./store.ts";
 import { normalize } from "./text.ts";
 import type { Package } from "./types.ts";
 
-// What the owner reads before signing a plan that an agent wrote freely: the agent's own brief, and below it what only the program can say.
+// What the owner reads before they say yes to a plan that an agent wrote freely: the agent's own brief, and below it what only the program can say.
 
 const WIDTH = 100;
 /** Each line of the agent gets a bar, also one that a terminal would break, so that nothing the agent writes can look like the program's part. */
@@ -33,7 +33,7 @@ export function renderPlan(pkg: Package, approval: PlanApproval, plan: Plan, cha
       `- ${verdict.state === "proven" ? `proven by ${verdict.by.map(line).join(" and ") || "a sum"}` : verdict.state === "unproven" ? `NOT PROVEN. ${line(verdict.why)}` : verdict.state === "rest" ? "states nothing" : verdict.state}: "${line(sentence)}"`))),
   ].join("\n");
   const brief = [
-    `# ${line(pkg.meta.title)}: what you sign`, "",
+    `# ${line(pkg.meta.title)}: what you say yes to`, "",
     "Every line with a bar on its left was written by the agent. Everything below them was written by the program, from what it checked itself.", "",
     ...barred(own ? (/\.html?$/iu.test(own.name) ? asRead(own.text) : own.text) : ""), "",
     "# What the program says", "",
@@ -43,7 +43,7 @@ export function renderPlan(pkg: Package, approval: PlanApproval, plan: Plan, cha
     ]),
     // Buying something, such as a test in a lab, says nothing to anybody, so no channel has rules for it.
     ...section("Nobody looked up the rules here", [...new Set(approval.actions.filter(({ type, channel }) => type !== "spend" && !channels.has(channel)).map(({ channel }) => channel))].map((channel) =>
-      `- ${channel}. What the law or the place itself asks for is not on file, so check it before you sign.`)),
+      `- ${channel}. What the law or the place itself asks for is not on file, so check it before you say yes.`)),
     ...section("These numbers decide", (pkg.metrics?.metrics ?? []).map(({ name, unit, target, kill, decideOn, readFrom }) =>
       `- ${line(name)}: ${inUnit(unit, target)} is the goal, ${inUnit(unit, kill)} stops it. Read on ${decideOn} from ${line(readFrom)}.`)),
     ...section("What was checked", [
@@ -61,7 +61,7 @@ export function renderPlan(pkg: Package, approval: PlanApproval, plan: Plan, cha
     ...section("A reader raised this, and the agent answered", points.flatMap(({ file, words, problem, refused }) => (refused ? [`- ${file}${words ? `, "${line(words)}"` : ""}: ${line(problem)} The agent answers: ${line(refused)}`] : []))),
     ...section("Still open", points.filter(({ refused, problem }) => !refused && !problem.startsWith("Not proven.")).map(({ file, words, problem, change }) => `- ${file}${words ? `, "${line(words)}"` : ""}: ${line(problem)}${change ? ` Proposed: ${line(change)}` : ""}`)),
     ...section("Nobody checked these files. They are for you, and no action may send them", pkg.files.filter((file) => file.startsWith(`${EXTRAS_FOLDER}/`)).map((file) => `- ${line(file)}`)),
-    ...section("You are asked for these when you sign", blanks.map((blank) => `- ${line(blank)}`)),
+    ...section("Give these with your yes", blanks.map((blank) => `- ${line(blank)}`)),
     ...section("Files", [
       ...sources.filter(({ by }) => by === "owner").map(({ name, raw }) => `- ${name}, which the agent says you handed over. SHA-256 ${sha256(raw).slice(0, 16)}`),
       ...files.map(({ name, text }) => `- ${PLAN_FOLDER}/${name}. SHA-256 ${sha256(text).slice(0, 16)}`),

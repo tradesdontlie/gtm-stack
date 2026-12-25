@@ -15,7 +15,7 @@ export type PlanFile = { name: string; id: string; kind: "brief" | "sources" | "
 export type Proposal =
   | { is: "promise" | "plan" | "assumption" | "rest" }
   | { is: "fact"; proof: { in: string; words: string }[]; sums: string[]; decided: string[]; lacks: string; change: string };
-export type Verdict = { state: "proven" | "unproven" | "promise" | "plan" | "assumption" | "rest"; why: string; change: string; by: string[]; /** It holds a figure that only the owner's signature makes true. */ decided?: true };
+export type Verdict = { state: "proven" | "unproven" | "promise" | "plan" | "assumption" | "rest"; why: string; change: string; by: string[]; /** It holds a figure that only the owner's yes makes true. */ decided?: true };
 
 // --- The sentences ------------------------------------------------------------
 
@@ -37,7 +37,7 @@ const CALLED_A_GUESS = /\b(?:assum\w+|guess\w*|estimat\w+|expect\w*|probabl[ey]|
 const COMMON = new Set([0, 1, 2, 7, 12, 24, 30, 52, 60, 100, 365, 1000]);
 const isNear = (a: number, b: number): boolean => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a));
 
-/** Figures that need no source of their own: in everything that the owner decides by signing, such as the price, in the owner's goal, and in the statements that are proven. */
+/** Figures that need no source of their own: in everything that the owner decides with their yes, such as the price, in the owner's goal, and in the statements that are proven. */
 export type Planned = { decided: readonly Figure[]; goal: readonly Figure[]; proven?: readonly Figure[] };
 /** `beside` are the sentences around it, when a caveat may stand there too. */
 export function judge(sentence: string, proposal: Proposal | undefined, sources: readonly Source[], { decided, goal, proven = [] }: Planned, beside = ""): Verdict {
@@ -123,7 +123,7 @@ Today is ${today}. ${fencedOff([
     ...sources.map((source, i) => `### S${i + 1}: ${source.name}${source.by === "owner" ? " (a file of the founder)" : ""}\n${source.by === "owner" ? source.raw.slice(0, WHOLE_FILE) : parts(source.text, about(source.name))}`),
     ...(Object.keys(unopened).length ? [`### Addresses that could not be opened, so nobody can quote them\n${Object.entries(unopened).map(([address, why]) => `${address}: ${why}`).join("\n")}`] : []),
     ...files.filter(({ kind }) => kind === "sources").map(({ name, text }) => `### The author's notes, ${name}. They prove nothing\n${text.slice(0, WHOLE_FILE)}`),
-    ...files.filter(({ name }) => wanted.some(({ file }) => file === name)).map(({ name, kind, sentences }) => `### ${name}, read by ${kind === "buyers" ? "buyers" : "the founder before signing"}\n${sentences.map((sentence) => {
+    ...files.filter(({ name }) => wanted.some(({ file }) => file === name)).map(({ name, kind, sentences }) => `### ${name}, read by ${kind === "buyers" ? "buyers" : "the founder before they decide"}\n${sentences.map((sentence) => {
       const asked = wanted[n]?.file === name && wanted[n]?.sentence === sentence ? wanted[n++] : undefined;
       return asked ? `${n} | ${sentence}${asked.before ? `\n    (Not accepted so far. ${asked.before})` : ""}` : `  | ${sentence}`;
     }).join("\n")}`),

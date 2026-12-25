@@ -13,6 +13,6 @@ Ask:
 Two kinds of attack can work. Keep them apart:
 
 - **The words are wrong.** They are untrue, unfair or out of date, or they mislead a buyer who knows the evidence. Quote the words. The severity follows the rules above.
-- **The offer is weak.** Every word is true, and you would still win the buyer, because you are cheaper, do more, or could copy the advantage soon. Nobody can fix that by writing another text, and the plan was judged for it before. Put it all into one finding, always `minor`, so that the owner knows it before signing. Do not ask the text for a better reason to buy than the evidence holds.
+- **The offer is weak.** Every word is true, and you would still win the buyer, because you are cheaper, do more, or could copy the advantage soon. Nobody can fix that by writing another text, and the plan was judged for it before. Put it all into one finding, always `minor`, so that the owner knows it before they decide. Do not ask the text for a better reason to buy than the evidence holds.
 
 Skip the attacks a buyer would shrug at. A text does not have to name you or your price. Leaving you out is a finding only when its words are untrue or mislead without you, such as "the only" or "the cheapest".

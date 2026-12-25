@@ -229,7 +229,7 @@ test("a proposal is tested and kept, and the lexicon stays as it is", async () =
   const before = JSON.stringify([diagnostic(), generative()]);
   const good = await propose(engine, { kind: "pattern", entry: PATTERN, evidence: ["Level up your team."], why: "The owner cut this line twice." });
   assert.deepEqual([good.mistakes, good.compare], [[], false]);
-  assert.match(readFileSync(join(good.folder, "report.md"), "utf8"), /A person puts it in/u);
+  assert.match(readFileSync(join(good.folder, "report.md"), "utf8"), /The owner decides whether it goes in/u);
   await assert.rejects(propose(engine, { kind: "pattern", entry: PATTERN, evidence: [], why: "" }), /Say why/u);
 
   const { voices: _all, ...real } = engine;

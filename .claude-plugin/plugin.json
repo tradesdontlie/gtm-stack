@@ -1,7 +1,7 @@
 {
   "name": "gtm-stack",
-  "version": "0.1.0",
-  "description": "Go-to-market engine for Claude Code. Agents research, draft and validate a launch package. A person signs before anything is published, sent or bought. Adapted from pstack by Lauren Tan.",
+  "version": "0.2.0",
+  "description": "Go-to-market engine for Claude Code. Agents research, draft and validate a launch package. Nothing is published, sent or bought before you say yes. Adapted from pstack by Lauren Tan.",
   "author": { "name": "tradesdontlie" },
   "homepage": "https://github.com/tradesdontlie/gtm-stack",
   "repository": "https://github.com/tradesdontlie/gtm-stack",

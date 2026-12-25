@@ -3,10 +3,10 @@ import { join } from "node:path";
 import { LAYER_IDS } from "../../src/layers.ts";
 import type { Host } from "../../src/workspace.ts";
 import { goodDraft } from "./package.ts";
-import { ownerKey, signedLock, waiting, workshop } from "./workshop.ts";
+import { waiting, workshop } from "./workshop.ts";
 
-/** A package with one asset that went through every tool and carries the owner's signature. */
-export async function signedPackage(channel = "reddit"): Promise<{ host: Host; root: string }> {
+/** A package with one asset that went through every tool and that the owner said yes to. */
+export async function approvedPackage(channel = "reddit"): Promise<{ host: Host; root: string }> {
   const { host, call, close, factsFile, pageUrl } = await workshop();
   const draft = goodDraft();
   const post = { ...draft.assets[0]!, channel };
@@ -32,12 +32,10 @@ export async function signedPackage(channel = "reddit"): Promise<{ host: Host; r
       questions: [{ ask: "Does the forum still allow vendor posts?", by: "2026-06-18", tried: "The forum has no page of rules.", why: "The post would be removed.", otherwise: "Do not post.", changes: ["act-post"] }], assumptions: [],
       steps: [{ on: "2026-06-19", what: "Post on Friday morning.", hours: 1 }],
     });
+    const root = join(host.project, "launch/glaze-log");
+    await call("gtm_approve", { of: waiting(root), words: "Yes, go." });
+    return { host, root };
   } finally {
     close();
   }
-  const root = join(host.project, "launch/glaze-log");
-  const owner = ownerKey(host);
-  owner.sign(waiting(root), "gtm-approval");
-  await signedLock(host, owner);
-  return { host, root };
 }

@@ -6,7 +6,7 @@ import { approvalState } from "../src/approval.ts";
 import { next } from "../src/next.ts";
 import type { ReviewerConfig } from "../src/reviewers.ts";
 import { openPackage } from "../src/workspace.ts";
-import { ownerKey, signedLock, waiting, workshop, type Workshop } from "./support/workshop.ts";
+import { waiting, workshop, type Workshop } from "./support/workshop.ts";
 
 // Every way in which a statement can fail, with a model that says what the test tells it to say.
 
@@ -67,28 +67,26 @@ beforeEach(async () => {
 });
 afterEach(() => shop.close());
 
-test("a plan goes from the check to a signature, and its numbers are compared with the results afterwards", async () => {
+test("a plan goes from the check to the owner's yes, and its numbers are compared with the results afterwards", async () => {
   const checked = await shop.call("gtm_check");
   assert.deepEqual([checked.points, checked.read, checked.statements.proven, checked.statements.unproven], [[], "everything", 2, 0]);
   assert.equal((await shop.call("gtm_check")).read, "nothing new");
 
-  const key = ownerKey(shop.host);
-  await signedLock(shop.host, key);
   await shop.call("gtm_propose", PROPOSAL);
   const { brief, state } = approvalState(shop.host, openPackage(shop.host, "glaze-log"));
-  assert.equal(state, "waiting for the owner's signature");
+  assert.equal(state, "waiting for the owner's yes");
   for (const shown of ["│ Post it on June 20.", "publish on studio-forum, 2026-06-20: Post the text once.", "At most $0 in all, until 2026-07-20 12:00", "Paid studios: 3 is the goal, 1 stops it", "2 stand in a source",
     '"In 30 days you can have your money back."', '"Most studios will need it once a week, we expect."', "firings.csv, which the agent says you handed over"]) assert.ok(brief!.includes(shown), `${shown}\n\n${brief}`);
 
-  key.sign(waiting(root), "gtm-approval");
-  assert.equal(approvalState(shop.host, openPackage(shop.host, "glaze-log")).state, "signed and valid");
-  await assert.rejects(async () => shop.call("gtm_propose", PROPOSAL), /signed this package/u);
-  const signed = readFileSync(join(root, "check.json"), "utf8");
+  await shop.call("gtm_approve", { of: waiting(root), words: "ok do it" });
+  assert.equal(approvalState(shop.host, openPackage(shop.host, "glaze-log")).state, "approved");
+  await assert.rejects(async () => shop.call("gtm_propose", PROPOSAL), /approved this package/u);
+  const agreed = readFileSync(join(root, "check.json"), "utf8");
   await shop.call("gtm_check");
-  assert.equal(readFileSync(join(root, "check.json"), "utf8"), signed, "a check of a signed plan changes nothing");
+  assert.equal(readFileSync(join(root, "check.json"), "utf8"), agreed, "a check of an approved plan changes nothing");
 
   shop.host.now = () => new Date("2026-07-11T12:00:00Z");
-  assert.match(next(shop.host, [], undefined as never).text, /Paid studios was due on 2026-07-10. Read it from: the list of orders/u);
+  assert.match(next(shop.host, []).text, /Paid studios was due on 2026-07-10. Read it from: the list of orders/u);
   write("1-studio-forum.md", `${TEXT}\nNow with a gift.\n`);
   assert.equal(approvalState(shop.host, openPackage(shop.host, "glaze-log")).state, "refused");
 });
@@ -204,7 +202,7 @@ test("a point that the agent refuses reaches the owner with both sides, and no a
   write("1-studio-forum.md", TEXT.replace("Our test firings took 10 hours on average.\n\n", ""));
   says(GOOD, [], true);
   await shop.call("gtm_check");
-  assert.equal((await shop.call("gtm_propose", PROPOSAL)).prepared.endsWith(".json"), true);
+  assert.equal((await shop.call("gtm_propose", PROPOSAL)).approval, waiting(root));
   const { brief } = approvalState(shop.host, openPackage(shop.host, "glaze-log"));
   assert.match(brief!, /A reader raised this, and the agent answered\n\n.*Nobody counted the hours\. The agent answers: The hours stand in sources\.md\./u);
 });
@@ -263,7 +261,7 @@ test("small repairs are read once each, and nobody reads everything again before
     assert.equal((await shop.call("gtm_check")).read, "what changed");
   }
   says(GOOD, [{ file: "brief.md", quote: "Post it on June 20.", problem: "Only a reader of everything says this.", change: "" }]);
-  assert.match(String((await shop.call("gtm_propose", PROPOSAL)).prepared), /approvals/u);
+  assert.equal((await shop.call("gtm_propose", PROPOSAL)).approval, waiting(root));
 });
 
 test("when much of a plan changed, everything is read once more before the approval", async () => {
@@ -274,10 +272,10 @@ test("when much of a plan changed, everything is read once more before the appro
   says(GOOD, [{ file: "brief.md", quote: "Post it once on June 20.", problem: "The texts now promise 60 days, and the brief does not count that.", change: "Count it." }]);
   const held = await shop.call("gtm_propose", PROPOSAL);
   assert.deepEqual([held.prepared, held.found.length], [false, 1]);
-  assert.match(String((await shop.call("gtm_propose", PROPOSAL)).prepared), /approvals/u);
+  assert.equal((await shop.call("gtm_propose", PROPOSAL)).approval, waiting(root));
 });
 
-test("a brief that grew too long for one look cannot be signed", async () => {
+test("a brief that grew too long for one look cannot be approved", async () => {
   write("brief.md", `${BRIEF}\n${"If the lab is late, wait for it. ".repeat(80)}\n`);
   const [point] = await open();
   assert.match(point!.problem, /The brief has 65\d words/u);
@@ -310,7 +308,6 @@ test("the approval names only checked texts of the plan and figures that stand i
 
 test("an action names one message of a file, and the limits of its channel hold for that message alone", async () => {
   for (const name of ["instagram.json", "email.json"]) copyFileSync(join(import.meta.dirname, "../channels", name), join(shop.host.plugin, "channels", name));
-  await signedLock(shop.host, ownerKey(shop.host));
   write("Messages_All.md", `# Messages\n\n> Glaze Log, {fill:postal address}. Unsubscribe by answering this email.\n\n## 1. Instagram post: June 20\n\nGlaze Log keeps your recipes.\n\n## 2. Email: June 21\n\n${"Hello, this is the longer note. ".repeat(90)}\n`);
   await shop.call("gtm_check");
   const post = { id: "insta", type: "publish", channel: "instagram", what: "Post it once.", undo: "Delete the post.", asset: "messages-all", on: "2026-06-20" };
@@ -355,5 +352,5 @@ test("a place without rules on file does not stop a plan, and the owner reads th
   const call = { id: "call", type: "outreach", channel: "phone", what: "Call the pilot studios.", undo: "Call again.", asset: "2-phone", on: "2026-06-21" };
   await shop.call("gtm_propose", { ...PROPOSAL, spendCapUsd: 200, actions: [...PROPOSAL.actions, lab, call] });
   const { brief } = approvalState(shop.host, openPackage(shop.host, "glaze-log"));
-  assert.match(brief!, /## Nobody looked up the rules here\n\n- phone\. What the law or the place itself asks for is not on file, so check it before you sign\.\n\n/u);
+  assert.match(brief!, /## Nobody looked up the rules here\n\n- phone\. What the law or the place itself asks for is not on file, so check it before you say yes\.\n\n/u);
 });

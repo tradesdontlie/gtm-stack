@@ -16,7 +16,7 @@ type ClaimBase = {
   /** When the claim was true, as far as the source shows. */
   date: Day;
   expires: Day;
-  /** Marks a statement by a customer. It must be measured and needs the signer's confirmation. */
+  /** Marks a statement by a customer. It must be measured, and the brief names it for the owner. */
   testimonial?: { person: string; permission: string };
 };
 
@@ -42,7 +42,7 @@ export type ClaimClass = Claim["class"];
 
 /**
  * What no evidence can show, because it is up to the owner: a price, a start date, how to cancel. An agent proposes it, and the
- * signature settles it. Copy may state it, because nothing goes out before the owner has signed.
+ * yes settles it. Copy may state it, because nothing goes out before the owner has agreed.
  */
 export type Term = { id: string; text: string; why: string };
 
@@ -86,7 +86,7 @@ export type Review = {
   /** The digest of what a pass over the whole package read. The next pass compares with it. */
   pass?: Digest;
 };
-/** The author's reason why a finding is wrong. It stands beside the finding, and the owner decides when signing. */
+/** The author's reason why a finding is wrong. It stands beside the finding, and the owner decides with their yes. */
 export type Answer = {
   kind: "answer";
   review: string;
@@ -208,14 +208,14 @@ export type Approval = {
   log: Digest;
   /** The one guess a test approval may settle. */
   settles?: string;
-  /** The case for signing. Its claims are marked like those in an asset. */
+  /** The case for the plan. Its claims are marked like those in an asset. */
   why: { reason: string; objection: string; rejected: string };
   questions: Question[];
   /** Everything else that is open. Older approvals have no such list. */
   assumptions?: Assumption[];
   /** What people do and on which day, from the first preparation to the last decision, with the hours it takes them. */
   steps: Step[];
-  /** SHA-256 of the brief, so a signature covers what the person read. The brief names the digest of the record behind it. */
+  /** SHA-256 of the brief, so a yes covers what the person read. The brief names the digest of the record behind it. */
   brief: Digest;
 };
 

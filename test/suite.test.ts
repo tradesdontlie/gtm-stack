@@ -84,7 +84,7 @@ test("a part named with 'the X skill' or 'run X' exists", () => {
   const known = new Set([...skills, ...playbooks, ...copyPlaybooks, ...principles, ...agents]);
   for (const path of texts) {
     for (const m of read(path).matchAll(/(?:[Rr]un|[Uu]se|with|through|to) (?:the )?`([a-z]+(?:-[a-z]+)+)`/gu)) {
-      if (m[1] !== "ssh-agent" && m[1] !== "ssh-keygen") assert.ok(known.has(m[1]!), `${path} names ${m[1]}, which does not exist`);
+      assert.ok(known.has(m[1]!), `${path} names ${m[1]}, which does not exist`);
     }
   }
 });

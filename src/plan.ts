@@ -20,7 +20,7 @@ import { context, openPackage, packageRoot, readConfig, saveJson, type Host } fr
 
 // A launch package that an agent wrote freely: a brief, the texts for the first buyers, and a file with sums and sources, all in the folder `plan`.
 // The agent writes. Two readers without tools go over it side by side, one for the truth of each sentence and one for mistakes.
-// Code decides what is proven, keeps the result under a seal, and says what still stops a signature.
+// Code decides what is proven, keeps the result under a seal, and says what still stops an approval.
 
 /** A point for the author. `stops` means that nothing goes out while it is open, whatever the author answers. `keys` name it across rounds. */
 export type Point = { id: string; file: string; words: string; problem: string; change: string; stops: boolean; refused?: string; keys: string[] };
@@ -229,7 +229,7 @@ function keep(host: Host, root: string, saved: Saved, decision: string, why: str
   announce(root, sealed.seal, { at: host.now().toISOString(), decision, why, evidence: CHECK_FILE });
 }
 
-export type CheckInput = { answers?: { point: string; why: string }[] | undefined; /** Reads everything once more, before the owner signs. */ whole?: boolean };
+export type CheckInput = { answers?: { point: string; why: string }[] | undefined; /** Reads everything once more, before the owner decides. */ whole?: boolean };
 
 /** One round: opens the pages, has the readers look at what is new or open, and saves what they found under a seal. */
 export async function checkPlan(host: Host, product: string, { answers = [], whole = false }: CheckInput, deps: CaptureDeps, ask: Ask): Promise<object> {
@@ -368,7 +368,7 @@ export function summaryOf(host: Host, pkg: Package): object {
 /** What is approved without the records of the older kind, which a plan has in its own words. */
 export type PlanApproval = Omit<Approval, "settles" | "why" | "questions" | "assumptions" | "steps">;
 
-/** Everything that speaks against an approval of this plan, except its signature. The pages count as they were when it was prepared. */
+/** Everything that speaks against an approval of this plan, except the owner's yes that is missing. The pages count as they were when it was prepared. */
 export function planProblems(host: Host, pkg: Package, approval: PlanApproval, plan: Plan): Problem[] {
   const { files, points } = plan;
   const { channels, now } = context(host, pkg);

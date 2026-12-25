@@ -86,7 +86,7 @@ export const TOOLS: Record<string, Command> = {
       const { kind } = readJson<Proposal>(file, proposalSchema());
       const { id, folder, mistakes, compare } = await propose(engine, readJson<Proposal>(file, proposalSchema(PROPOSALS[kind])));
       if (mistakes.length) return `The change fails its tests:\n${mistakes.map((line) => `- ${line}`).join("\n")}`;
-      return compare ? `The pairs are ready. A person compares them in their own terminal: compare ${id}` : `The change passes its tests. A person puts it in. The report is in ${join(folder, "report.md")}`;
+      return compare ? `The pairs are ready. A person compares them in their own terminal: compare ${id}` : `The change passes its tests. The owner decides whether it goes in. The report is in ${join(folder, "report.md")}`;
     },
   },
   prune: {

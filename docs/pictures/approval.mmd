@@ -1,5 +1,5 @@
 flowchart TD
     A["<b>1. The AI asks for an approval</b><br/>gtm_propose, with the actions, the plan,<br/>a spend cap and an end date"] --> B["<b>2. The program checks everything</b><br/>and fetches the pages again"]:::code
     B -->|"refused, with the reasons"| A
-    B -->|"all is well"| C["<b>3. The program writes the brief</b><br/>and the approval file. The AI stops here."]:::code
-    C --> D["<b>4. You run <i>sign</i></b><br/>You read the brief, type your passphrase<br/>and fill in the links that only you have.<br/>The finished texts are then ready."]:::you
+    B -->|"all is well"| C["<b>3. The program writes the brief</b><br/>and the approval file. The AI shows it<br/>to you, asks, and stops."]:::code
+    C --> D["<b>4. You say yes in the chat</b><br/>You read the brief, answer in your<br/>own words, and give the links<br/>that only you have.<br/>The finished texts are then ready."]:::you

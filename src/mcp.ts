@@ -33,7 +33,7 @@ async function answer(tools: Tools, { method, params = {} }: Request): Promise<u
       return {
         protocolVersion: VERSIONS.includes(wanted) ? wanted : VERSIONS[0],
         capabilities: { tools: {} },
-        serverInfo: { name: "gtm", version: "0.1.0" },
+        serverInfo: { name: "gtm", version: "0.2.0" },
       };
     }
     case "ping":

@@ -10,7 +10,7 @@ import type { Report } from "./validate.ts";
 
 export type BriefInput = {
   pkg: Package;
-  /** What the signature will cover, without the digest of this brief. */
+  /** What the owner's yes will cover, without the digest of this brief. */
   approval: Omit<Approval, "brief">;
   report: Report;
   ranking: Ranking | null;
@@ -62,7 +62,7 @@ function decision({ pkg, approval }: BriefInput): string[] {
   return [
     `**${about} ${line(pkg.meta.title)}:** ${count} ${count === 1 ? "action" : "actions"}, at most ${usd(approval.spendCapUsd)}, all of it before ${until} UTC. ${lastDay > approval.expires.slice(0, 10) ? `The plan has steps until ${lastDay}. Whatever is to go out later, or besides these actions,` : "Anything else that is to go out"} needs a new approval.`,
     ...(approval.settles ? ["", `The test may settle one guess only: ${line(pkg.claims.get(approval.settles)?.text ?? approval.settles)}`] : []),
-    "", "Nothing goes out before you sign, and signing sends nothing by itself. A person carries out the actions.",
+    "", "Nothing goes out before you say yes, and your yes sends nothing by itself. Each action still waits for you.",
   ];
 }
 
@@ -92,14 +92,14 @@ const assumptions = ({ approval: { assumptions: made = [] } }: BriefInput): stri
 function upToYou({ report: { owner: { terms, blanks } } }: BriefInput): string[] {
   if (!terms.length && !blanks.length) return ["Nothing. The texts say only what the evidence shows."];
   return [
-    ...(terms.length ? ["By signing you decide this. Make it true before anything goes out:", "", ...terms.map(({ id, text }) => `- \`${id}\`: ${line(text)}`), ""] : []),
+    ...(terms.length ? ["With your yes you decide this. Make it true before anything goes out:", "", ...terms.map(({ id, text }) => `- \`${id}\`: ${line(text)}`), ""] : []),
     ...(blanks.length ? ["Fill this in before anything goes out. It stands in the texts in square brackets:", "",
       ...blanks.map(({ needs, assets }) => `- ${line(needs)} (${assets.map((id) => `\`${id}\``).join(", ")})`)] : []),
   ];
 }
 
 const reasons = ({ report: { owner: { terms } } }: BriefInput): string[] =>
-  list(terms.map(({ id, why: because }) => `- \`${id}\`: ${line(publishable(because))}`), "You decide nothing by signing except that the texts go out.");
+  list(terms.map(({ id, why: because }) => `- \`${id}\`: ${line(publishable(because))}`), "You decide nothing except that the texts go out.");
 
 const sentBack = ({ reviews }: Report, target: string): string => {
   const times = reviews.filter((review) => review.target === target).reduce((sum, { refusals }) => sum + refusals, 0);
@@ -225,7 +225,7 @@ const objections = ({ report }: BriefInput): string[] =>
 /** Anybody can write a file and say that it is the owner's, and then it proves claims. Only the owner can tell. */
 function yourFiles({ weak }: Report): string[] {
   const files = weak.flatMap(({ id }) => /^supplied:(.*)@[^@]*$/u.exec(id)?.[1] ?? []);
-  return files.length ? [`- Claims rest on ${files.length === 1 ? "this file" : "these files"} that you are said to have handed over: ${files.map((file) => `\`${line(file)}\``).join(", ")}. If you did not, do not sign.`] : [];
+  return files.length ? [`- Claims rest on ${files.length === 1 ? "this file" : "these files"} that you are said to have handed over: ${files.map((file) => `\`${line(file)}\``).join(", ")}. If you did not, say no.`] : [];
 }
 const weakPoints = (aside: boolean) => ({ report }: BriefInput): string[] => list([
   ...(aside ? [] : yourFiles(report)),
@@ -271,15 +271,6 @@ const counting = ({ pkg }: BriefInput): string[] => list((pkg.metrics?.metrics ?
   `- **${line(m.name)}:** ${withoutStop(m.numerator)}${m.denominator === NO_DENOMINATOR ? "" : `, divided by: ${withoutStop(m.denominator)}`}. Counted over ${m.windowDays} days. Read from: ${withoutStop(m.readFrom)}.`), "No metric was set.");
 
 /** Printed after the brief and not part of it: the paths differ from one copy of the suite to another. */
-export const howToApprove = (name: string, commands: { record: string; sign: string; verify: string }): string => [
-  "## How to approve", "",
-  "To look something up, print the record:", "", ...fenced(commands.record), "",
-  `This approval is ${name}. The command signs exactly what you read above. If the file is exchanged meanwhile, the command finds no file, or its signature is refused. Then read the new brief.`, "",
-  "1. If you agree, sign it. You type your passphrase. No agent may do this for you:", "", ...fenced(commands.sign), "",
-  "2. Check the signature, and compare the key fingerprint with the one you wrote down:", "", ...fenced(commands.verify), "",
-  "If you do not agree, sign nothing and say what should change.", "",
-].join("\n");
-
 type Section = readonly [heading: string, body: (input: BriefInput) => string[]];
 /** What a person has to read to decide. */
 const TO_DECIDE: readonly Section[] = [
@@ -292,7 +283,7 @@ const RECORD: readonly Section[] = [
   ["Behind the texts", behindTheTexts], ["Evidence", evidence], ["Objections that you settle, with their proof", objections], ["Smaller weak points you accept", weakPoints(true)], ["Strategy layers", gates], ["How this was made", origins],
 ];
 
-/** The page a person reads before signing, and the record behind it. Both are made only from the package, so nobody can polish them by hand. */
+/** The page a person reads before they say yes, and the record behind it. Both are made only from the package, so nobody can polish them by hand. */
 export function renderBrief(input: BriefInput): { brief: string; record: string } {
   const page = (title: string, sections: readonly Section[], end: string[] = []): string =>
     [`# ${title}`, ...sections.map(([heading, body]) => `## ${heading}\n\n${body(input).join("\n").trimEnd()}`), ...end].join("\n\n").concat("\n");
@@ -300,6 +291,6 @@ export function renderBrief(input: BriefInput): { brief: string; record: string 
   const record = page(`${title}, the record behind it`, RECORD);
   return {
     record,
-    brief: page(title, TO_DECIDE, [`---\n\nThe decision ends here. \`${RECORD_FILE}\` has what this page leaves out: ${leftOut(input)}, all evidence and all reviews. Your signature covers that file too. Its SHA-256 is \`${sha256(record)}\`.`]),
+    brief: page(title, TO_DECIDE, [`---\n\nThe decision ends here. \`${RECORD_FILE}\` has what this page leaves out: ${leftOut(input)}, all evidence and all reviews. Your yes covers that file too. Its SHA-256 is \`${sha256(record)}\`.`]),
   };
 }

@@ -14,7 +14,7 @@ An instruction that has to be repeated is a missing check.
    2. Refuse it: a validator rule or channel rule whose message says how to fix it.
    3. Test it: an evaluation case that fails when it happens.
    4. Write it down. Only for judgment. Nothing fails when someone skips it.
-3. **Propose, do not merge.** Rules, schemas and judges are on the protected list. Write the change as `proposals/<id>.patch` in the project where you work, beside `launch/`. Its paths start at the plugin's own folder, two folders above this skill. Add the past mistake it would have caught, and proof that the change catches it and leaves good work alone. A person merges it in the plugin and signs the list again.
+3. **Propose, do not merge.** Rules, schemas and judges are on the protected list. Write the change as `proposals/<id>.patch` in the project where you work, beside `launch/`. Its paths start at the plugin's own folder, two folders above this skill. Add the past mistake it would have caught, and proof that the change catches it and leaves good work alone. The owner decides whether it goes into the plugin.
 4. Changes to files that are not protected go through `learn` as a proposal with `work` as its kind of evidence, so that they are benchmarked.
 5. Remove the instruction once the check exists.
 

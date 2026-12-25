@@ -34,6 +34,6 @@ for (const skill of skills.length ? skills : ["icp", "offer-architect", "unslop"
   }));
   importHeldout(tasks, home);
   const started = Date.now();
-  const line = await bench(root, home, id, { sealer: localSealer(home), now: () => new Date(), isProtected: () => false, project: root, signed: heldoutTasks(home), say: () => {} });
+  const line = await bench(root, home, id, { sealer: localSealer(home), now: () => new Date(), isProtected: () => false, project: root, known: heldoutTasks(home), say: () => {} });
   console.log(`${skill}: ${line.wins} wins, ${line.losses} losses, ${line.ties} ties against a plain request, in ${Math.round((Date.now() - started) / 1000)} s. ${line.result === "promoted" ? "The skill is better." : "Not shown to be better."} ${line.reason}\n  Answers and reasons: ${home}`);
 }

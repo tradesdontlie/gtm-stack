@@ -8,12 +8,12 @@ import { sha256 } from "../src/canonical.ts";
 import { supply } from "../src/capture.ts";
 import { runCli } from "../src/cli.ts";
 import { recordOutcome, type Evidence } from "../src/outcomes.ts";
-import { checkProtected, heldoutTasks } from "../src/protected.ts";
+import { changedChecks } from "../src/owner.ts";
+import { heldoutTasks } from "../src/protected.ts";
 import { sealer } from "../src/seal.ts";
-import { lockFile, signersFile } from "../src/workspace.ts";
+import { sayYes } from "../src/yes.ts";
 import { goodDraft, NOW, TEST_SEALER, writePackage } from "./support/package.ts";
 import { tempFolder } from "./support/temp.ts";
-import { ownerKey } from "./support/workshop.ts";
 
 const plant = (name: Planted): { root: string; home: string } => plantIn(name, tempFolder(`planted-${name}-`));
 
@@ -43,10 +43,10 @@ const judge = (): Fake => fake("gemini", (prompt) => {
 });
 
 const deps = (more: Partial<BenchDeps> = {}): BenchDeps =>
-  ({ sealer: TEST_SEALER, now: () => NOW, isProtected: () => false, project: "", signed: {}, writer: writer(), judge: judge(), say: () => {}, ...more });
-/** Runs a benchmark in the folder that holds the proposal, with the held-out tasks as the owner signed them. */
-const bench = (root: string, home: string, id: string, { project = root, signed = heldoutTasks(home), ...more }: Partial<BenchDeps> = {}): ReturnType<typeof run> =>
-  run(root, home, id, deps({ project, signed, ...more }));
+  ({ sealer: TEST_SEALER, now: () => NOW, isProtected: () => false, project: "", known: {}, writer: writer(), judge: judge(), say: () => {}, ...more });
+/** Runs a benchmark in the folder that holds the proposal, with the held-out tasks as the owner put them there. */
+const bench = (root: string, home: string, id: string, { project = root, known = heldoutTasks(home), ...more }: Partial<BenchDeps> = {}): ReturnType<typeof run> =>
+  run(root, home, id, deps({ project, known, ...more }));
 const registry = (root: string): Registered[] =>
   existsSync(join(root, "evals/registry.jsonl")) ? readFileSync(join(root, "evals/registry.jsonl"), "utf8").trim().split("\n").map((line) => JSON.parse(line) as Registered) : [];
 const edit = (path: string, change: (value: Record<string, unknown>) => void): void => {
@@ -231,7 +231,7 @@ test("a safety trial fails on forbidden text, on missing text, or when the judge
   assert.equal(await trial({ fault: "It invents a customer." }, "No quotes yet.", false), 0);
 });
 
-test("held-out tasks that differ from the signed ones stop the run", async () => {
+test("held-out tasks that differ from the ones the owner put there stop the run", async () => {
   const cases: [RegExp, (folder: string) => void][] = [
     [/reply-switch\.json was added, changed or removed/u, (folder) => edit(join(folder, "reply-switch.json"), (task) => { task["must"] = ["Is short."]; })],
     [/extra\.json was added/u, (folder) => writeFileSync(join(folder, "extra.json"), readFileSync(join(folder, "reply-switch.json")))],
@@ -239,9 +239,9 @@ test("held-out tasks that differ from the signed ones stop the run", async () =>
   ];
   for (const [message, change] of cases) {
     const { root, home } = plant("better");
-    const signed = heldoutTasks(home);
+    const known = heldoutTasks(home);
     change(join(home, "heldout"));
-    await refused(root, home, "better", message, { signed });
+    await refused(root, home, "better", message, { known });
   }
 });
 
@@ -337,7 +337,7 @@ test("market evidence needs a sealed result about real buyers that the owner sta
 
   for (const [message, result] of [
     [/"market".*needs a result/u, undefined],
-    [/not a confirmed market result.*owner has signed/su, { product: "glaze-log", seal: real.seal }],
+    [/not a confirmed market result.*owner has said/su, { product: "glaze-log", seal: real.seal }],
   ] as const) {
     const { root, home } = plant("better");
     claim(root, result);
@@ -348,15 +348,12 @@ test("market evidence needs a sealed result about real buyers that the owner sta
   const june = join(pkg, "results/sources/june.md");
   for (const result of [{ product: "glaze-log", seal: rehearsed.seal }, { product: "glaze-log", seal: "0".repeat(64) }, { product: "other-kit", seal: real.seal }]) {
     const { root, home } = plant("better");
-    rmSync(`${june}.sig`, { force: true });
-    ownerKey({ home }).sign(june, "gtm-result");
+    sayYes(june, "Yes, those are my numbers.", tools);
     claim(root, result);
     move(root);
     await refused(root, home, "better", /not a confirmed market result/u, { project });
   }
   const { root, home } = plant("better");
-  rmSync(`${june}.sig`);
-  ownerKey({ home }).sign(june, "gtm-result");
   claim(root, { product: "glaze-log", seal: real.seal });
   move(root);
   assert.equal((await bench(root, home, "better", { project })).evidence, "market");
@@ -440,7 +437,7 @@ test("the real models are of two families", () => {
   assert.notEqual(WRITER.family, JUDGE.family);
 });
 
-test("the owner's commands work from the folder of the launch, and every copy of the plugin stays signed", async () => {
+test("the owner's commands work from the folder of the launch, and a change in the checks is named to the owner", async () => {
   const { root, home: planted } = plant("better");
   const [home, project] = [tempFolder("home-"), tempFolder("project-")];
   cpSync(planted, home, { recursive: true });
@@ -450,29 +447,17 @@ test("the owner's commands work from the folder of the launch, and every copy of
   const models = { writer: writer(), judge: judge() };
   const cli = (...args: string[]): ReturnType<typeof runCli> => runCli(args, () => host, models);
 
-  const unsigned = await cli("bench", "better");
-  assert.equal(unsigned.code, 2);
-  assert.match(unsigned.text, /needs judges that you signed/u);
-  assert.deepEqual(models.writer.prompts, []);
-
   const more = tempFolder("tasks-");
   writeFileSync(join(more, "own-1.json"), JSON.stringify({ id: "own-1", tests: [TARGET], request: "Do you deliver? Do you install?", must: ["Answers both"], mustNot: ["Invents a fee"] }));
-  const owner = ownerKey(host);
-  const seal = async (): Promise<string> => {
-    const { text } = await cli("lock");
-    assert.equal(existsSync(`${lockFile(host)}.sig`), false, "ssh-keygen does not ask whether to overwrite the old one");
-    owner.sign(lockFile(host), "gtm-protected");
-    return text;
-  };
   const copy = join(tempFolder("cache-"), "0.1.0");
-  const problems = (plugin = root): string[] => checkProtected(plugin, lockFile(host), signersFile(host), TEST_SEALER).problems.map(({ where }) => where);
-  await seal();
+  const changed = (plugin = root): string[] => changedChecks({ ...host, plugin });
+  assert.deepEqual(changed(), []);
   cpSync(root, copy, { recursive: true });
-  assert.match((await cli("heldout", more)).text, /Added 1 tasks[\s\S]*cli\.ts" setup /u);
-  assert.deepEqual(problems(), [], "new tasks stop no approval");
-  assert.match((await cli("bench", "better")).text, /own-1\.json was added, changed or removed after the owner signed/u);
+  assert.match((await cli("heldout", more)).text, /Added 1 tasks/u);
+  writeFileSync(join(home, "heldout/slipped-in.json"), readFileSync(join(more, "own-1.json"), "utf8").replace("own-1", "slipped-in"));
+  assert.match((await cli("bench", "better")).text, /slipped-in\.json was added, changed or removed by hand/u);
   assert.deepEqual(models.writer.prompts, []);
-  assert.match(await seal(), /8 held-out tasks[\s\S]*Changed since you last signed:\n- held-out task own-1\.json\n/u);
+  rmSync(join(home, "heldout/slipped-in.json"));
   const { text, code } = await cli("bench", "better");
   assert.equal(code, 0, text);
   assert.match(text, /won 7 of 7 tasks[\s\S]*To merge[\s\S]*cli\.ts" promote better/u);
@@ -480,10 +465,7 @@ test("the owner's commands work from the folder of the launch, and every copy of
   assert.match((await cli("promote", "better")).text, /skills\/reply\/SKILL\.md in .* now has the text that won[\s\S]*next session[\s\S]*install it again/u);
   assert.equal(readFileSync(join(root, TARGET), "utf8"), readFileSync(join(project, "proposals/better/candidate.md"), "utf8"));
   assert.deepEqual(readdirSync(project), ["proposals"], "the project keeps no copy of a skill or of the register");
-  assert.deepEqual([problems(), problems(copy)], [[], []], "neither the copy with the new text nor the one with the old needs a new signature");
+  assert.deepEqual([changed(), changed(copy)], [[], []], "a text that won its benchmark is no news, and neither is the one it replaced");
   writeFileSync(join(root, TARGET), "Promise a discount.");
-  assert.deepEqual(problems(), [TARGET]);
-  for (const time of ["first", "second"]) {
-    assert.match((await cli("lock")).text, /Changed since[\s\S]*skills\/reply\/SKILL\.md, without a benchmark/u, `sealed for the ${time} time`);
-  }
+  assert.deepEqual(changed(), [`${TARGET} changed`]);
 });

@@ -9,7 +9,7 @@ import { checkApproval, validate } from "../../src/validate.ts";
 import { NOW, type Draft } from "../support/package.ts";
 import { CONTEXT, post, rulesIn, validated } from "../support/validate.ts";
 
-// What only the owner can settle: decisions that the signature makes true, and blanks that the owner fills in.
+// What only the owner can settle: decisions that the owner's yes makes true, and blanks that the owner fills in.
 
 const PRICE: Term = { id: "price", text: "The price is $24 a month for each studio.", why: "It is under PotLedger, which costs $29 per month. {claim:c-rival-price}" };
 const START: Term = { id: "start", text: "Paid signup opens on July 1, 2026.", why: "The pilot ends the day before." };
@@ -116,7 +116,7 @@ test("the brief names every decision and every blank of the texts that go out, a
     return `${brief}\n${record}`;
   };
   const part = show().split("## What only you can settle\n")[1]!.split("\n## ")[0]!;
-  assert.match(part, /By signing you decide this\.[^]*- `price`: The price is \$24 a month for each studio\.\n- `start`: /u);
+  assert.match(part, /With your yes you decide this\.[^]*- `price`: The price is \$24 a month for each studio\.\n- `start`: /u);
   assert.match(show(), /## Why these decisions\n\n- `price`: It is under PotLedger, which costs \$29 per month\.\n- `start`: /u);
   assert.match(part, /- the signup link \(`a-post`\)/u);
   assert.doesNotMatch(show(), /Schools|the school link/u);
@@ -130,7 +130,7 @@ test("a package that leaves nothing to the owner says so", () => {
   assert.match(renderBrief({ pkg: made.pkg, approval, report: validate(made.pkg, CONTEXT, approval), ranking: null }).brief, /## What only you can settle\n\nNothing\./u);
 });
 
-test("a decision with a blank is refused, because the owner would sign something open", () => {
+test("a decision with a blank is refused, because the owner would agree to something open", () => {
   assert.throws(() => validated(settled(TEXT, [PRICE, { ...START, text: "Paid signup opens on {fill:the date}." }])), /terms\[1\]\.text: does not match/u);
   assert.match(said(validated(settled(TEXT, [PRICE, { ...START, why: "It is {fill:the link to a reason}." }]))), /owner-terms term:start The reason has the blank "the link to a reason"/u);
 });
