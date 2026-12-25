@@ -1,0 +1,41 @@
+{
+  "id": "conversion-page",
+  "name": "Conversion page",
+  "summary": "Answers the questions between interest and action, in the order in which they come up.",
+  "channels": [
+    "landing-page",
+    "whop",
+    "pricing-page"
+  ],
+  "awareness": [
+    "solution",
+    "product",
+    "most"
+  ],
+  "actions": [
+    "buy",
+    "start",
+    "sign up",
+    "trial",
+    "order",
+    "join"
+  ],
+  "voices": [
+    "factual-authority",
+    "public-service",
+    "friendly-translator",
+    "crisp-technologist"
+  ],
+  "structure": [
+    "What it is and for whom, in one line",
+    "The main result with its proof",
+    "How it works in two to four steps",
+    "Price, terms and who it does not suit",
+    "The one action"
+  ],
+  "words": {
+    "min": 50,
+    "max": 800
+  },
+  "grade": 8
+}

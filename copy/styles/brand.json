@@ -1,0 +1,41 @@
+{
+  "id": "brand",
+  "name": "Brand",
+  "summary": "Leaves one idea about who we are. It may ask for nothing.",
+  "channels": [
+    "ad",
+    "poster",
+    "film",
+    "packaging",
+    "instagram",
+    "youtube"
+  ],
+  "awareness": [
+    "unaware",
+    "problem",
+    "most"
+  ],
+  "actions": [
+    "remember",
+    "watch",
+    "see"
+  ],
+  "voices": [
+    "deadpan-honesty",
+    "moral-clarity",
+    "imperative",
+    "self-aware-oddball",
+    "absurdist",
+    "luxury"
+  ],
+  "structure": [
+    "One idea that is true of us and of nobody else",
+    "One turn or image that carries it",
+    "The name, late or not at all"
+  ],
+  "words": {
+    "min": 2,
+    "max": 150
+  },
+  "grade": 8
+}

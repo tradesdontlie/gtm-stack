@@ -1,0 +1,43 @@
+{
+  "id": "direct-response",
+  "name": "Direct response",
+  "summary": "Asks for one action now and gives the reasons for it.",
+  "channels": [
+    "landing-page",
+    "email",
+    "ad",
+    "sales-letter",
+    "whop"
+  ],
+  "awareness": [
+    "problem",
+    "solution",
+    "product"
+  ],
+  "actions": [
+    "buy",
+    "order",
+    "trial",
+    "start",
+    "claim",
+    "sign up",
+    "join"
+  ],
+  "voices": [
+    "reason-why",
+    "kitchen-table-letter",
+    "story-lead"
+  ],
+  "structure": [
+    "The reader's problem in words they would use",
+    "What it costs them now",
+    "How the product ends it, with the strongest proof",
+    "The offer with its price and terms",
+    "The one action, stated once and plainly"
+  ],
+  "words": {
+    "min": 60,
+    "max": 900
+  },
+  "grade": 8
+}

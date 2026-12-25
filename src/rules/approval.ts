@@ -62,9 +62,8 @@ function madeUp(facts: Facts, approval: Approval, action: Action): string[] {
   return unproven(said, [...evidence(text), ...evidence(`$${cap}`), ...cited.flatMap((claim) => evidence(...statedBy(claim)))]);
 }
 
-/** Whether the approval fits the package. `facts` are as they were when it was prepared, and `now` is the present. */
-export function approvalMatch(facts: Facts, approval: Approval, now: Date): Found[] {
-  const { pkg, channels } = facts;
+/** What every approval has to fit, whichever way the package was made: this product, exactly this content, its time, its channels, days and money. */
+export function approvalFits({ pkg, channels }: Pick<Facts, "pkg" | "channels">, approval: Pick<Approval, "product" | "packageDigest" | "expires" | "prepared" | "log" | "actions" | "spendCapUsd">, now: Date): Found[] {
   const found: Found[] = [];
   const bad = (message: string): void => void found.push({ where: WHERE, message });
 
@@ -80,33 +79,62 @@ export function approvalMatch(facts: Facts, approval: Approval, now: Date): Foun
   if (approval.log !== START && !pkg.decisions.some(({ chain }) => chain === approval.log)) bad("The decision log lost rows that it had when this approval was prepared. Restore the log from its last good copy.");
 
   const lastDay = approval.expires.slice(0, 10);
-  for (const claim of withBasis(pkg.claims, [...facts.assets.flatMap((asset) => asset.claims), ...reasonsOf(facts)])) {
-    if (claim.expires < lastDay) bad(`The copy or the reasons rest on "${claim.id}", which is only good until ${claim.expires}. End the approval by then, or check the claim again and give it a later date.`);
-  }
   for (const channel of new Set(approval.actions.map((action) => action.channel))) {
     const rules = channels.get(channel);
-    if (!rules) bad(`There are no rules on file for the channel "${channel}". Use a channel that has rules, or look them up and add them first.`);
-    else if (rules.expires < lastDay) bad(`The rules for the channel "${channel}" are only good until ${rules.expires}. End the approval by then, or look the rules up again at ${rules.source}.`);
+    if (rules && rules.expires < lastDay) bad(`The rules for the channel "${channel}" are only good until ${rules.expires}. End the approval by then, or look the rules up again at ${rules.source}.`);
   }
 
-  for (const day of [...approval.steps.map(({ on }) => on), ...approval.questions.map(({ by }) => by)]) if (!isRealDay(day)) bad(`The plan names ${day}, which is not a real day. Correct it.`);
-  for (const { on } of approval.steps) if (on < approval.prepared.slice(0, 10)) bad(`The plan has a step on ${on}, which was over when the approval was prepared. Give it a day to come, or take it out.`);
-
-  for (const { by, ask } of approval.questions) if (by < approval.prepared.slice(0, 10) || by > lastDay) bad(`The question "${ask}" is to be answered by ${by}. Give a day between the day of preparing and the end of the approval.`);
-
+  const firstDay = approval.prepared.slice(0, 10);
+  for (const { id, on } of approval.actions) if (on !== undefined && (on < firstDay || on > lastDay)) bad(`The action "${id}" is on ${on}. Give a day between the day of preparing and the end of the approval.`);
   const spends = approval.actions.some((action) => action.type === "spend");
   if (spends && approval.spendCapUsd <= 0) bad("The plan has a spend action, but the spend cap is zero. Set a cap or remove the action.");
   if (!spends && approval.spendCapUsd > 0) bad(`The spend cap is $${approval.spendCapUsd}, but no action spends money. Add the spend action or set the cap to zero.`);
 
   for (const action of approval.actions) {
-    const asset = pkg.assets.find(({ id }) => id === action.asset);
     const rules = channels.get(action.channel);
     for (const mistake of rules ? forbiddenIn(rules, `${action.what}\n${action.undo}`) : []) bad(`The words of action "${action.id}" break a rule. ${mistake}`);
+    if (action.asset === undefined && action.type !== "spend") bad(`Action "${action.id}" does not name an asset, so nobody checked what it would ${action.type === "publish" ? "publish" : "send"}. Name the asset.`);
+  }
+  return found;
+}
+
+/** Whether the approval fits the package. `facts` are as they were when it was prepared, and `now` is the present. */
+export function approvalMatch(facts: Facts, approval: Approval, now: Date): Found[] {
+  const { pkg } = facts;
+  const found = approvalFits(facts, approval, now);
+  const bad = (message: string): void => void found.push({ where: WHERE, message });
+  const { actions, questions, assumptions = [] } = approval;
+  for (const channel of new Set(actions.map((action) => action.channel))) {
+    if (!facts.channels.has(channel)) bad(`There are no rules on file for the channel "${channel}". Use a channel that has rules, or look them up and add them first.`);
+  }
+  const [firstDay, lastDay] = [approval.prepared.slice(0, 10), approval.expires.slice(0, 10)];
+  for (const claim of withBasis(pkg.claims, [...facts.assets.flatMap((asset) => asset.claims), ...reasonsOf(facts)])) {
+    if (claim.expires < lastDay) bad(`The copy or the reasons rest on "${claim.id}", which is only good until ${claim.expires}. End the approval by then, or check the claim again and give it a later date.`);
+  }
+
+  for (const day of [...approval.steps, ...actions, ...assumptions].flatMap(({ on }) => on ?? []).concat(questions.map(({ by }) => by))) if (!isRealDay(day)) bad(`The plan names ${day}, which is not a real day. Correct it.`);
+  for (const { on } of approval.steps) if (on < firstDay) bad(`The plan has a step on ${on}, which was over when the approval was prepared. Give it a day to come, or take it out.`);
+
+  for (const { id, on } of assumptions) if (on < firstDay) bad(`The assumption "${id}" is to be checked on ${on}, which was over when the approval was prepared. Give a day to come.`);
+
+  for (const { by, ask, changes = [] } of questions) {
+    if (by < firstDay || by > lastDay) bad(`The question "${ask}" is to be answered by ${by}. Give a day between the day of preparing and the end of the approval.`);
+    // The owner answers only what decides about something that goes out. Everything else would be homework.
+    if (!changes.length) bad(`The question "${ask}" changes no action. Take it out, and write what you assume in its place as an assumption, with the day on which it is checked.`);
+    for (const id of changes) {
+      const action = actions.find((one) => one.id === id);
+      if (!action) bad(`The question "${ask}" changes "${id}", which is no action of this approval. Name an action, or make it an assumption.`);
+      else if (action.on === undefined) bad(`The action "${id}" has no day, so nobody knows whether the question "${ask}" is answered in time. Give the day in "on".`);
+      else if (by > action.on) bad(`The question "${ask}" is to be answered by ${by}, but "${id}" is on ${action.on}. Ask for the answer before that, or make it an assumption.`);
+    }
+  }
+
+  for (const action of approval.actions) {
+    const asset = pkg.assets.find(({ id }) => id === action.asset);
     const unshown = madeUp(facts, approval, action);
     if (unshown.length) bad(`Action "${action.id}" says ${unshown.join(" and ")}, but its text, the claims in your reasons and the spend cap do not. Take it out, or cite the claim that has it in the reasons.`);
-    if (action.asset === undefined) {
-      if (action.type !== "spend") bad(`Action "${action.id}" does not name an asset, so nobody checked what it would ${action.type === "publish" ? "publish" : "send"}. Name the asset.`);
-    } else if (!asset) bad(`Action "${action.id}" uses the asset "${action.asset}", which does not exist. Name an asset of this package.`);
+    if (action.asset === undefined) continue;
+    if (!asset) bad(`Action "${action.id}" uses the asset "${action.asset}", which does not exist. Name an asset of this package.`);
     else if (asset.channel !== action.channel) bad(`Action "${action.id}" is for the channel "${action.channel}", but its asset was made and checked for "${asset.channel}". Use the same channel.`);
   }
 

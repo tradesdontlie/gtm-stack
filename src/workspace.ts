@@ -20,6 +20,8 @@ export type Host = {
   sealer: Sealer;
   capture?: Partial<CaptureDeps>;
   reviewers?: Readonly<Record<string, ReviewerConfig>>;
+  /** The program that writes the first version of a launch, and its arguments. */
+  writer?: readonly string[];
 };
 
 export const signersFile = (host: Pick<Host, "home">): string => join(host.home, "allowed_signers");
@@ -34,11 +36,13 @@ export const ownerCommand = (host: Host, ...args: string[]): string =>
 export type Config = {
   authorFamily: string;
   reviewers: string[];
+  /** How many of them may work side by side when a package is checked. Each takes about as much memory as a browser tab. */
+  atOnce: number;
   /** How to start AutoGTM on this machine, and the ledger for rehearsals. */
   autogtm?: { ledger: string; command: string[] };
 };
 export const CONFIG_FILE = "config.json";
-const DEFAULT_CONFIG: Config = { authorFamily: "claude", reviewers: ["gemini", "claude"] };
+const DEFAULT_CONFIG: Config = { authorFamily: "claude", reviewers: ["gemini", "claude"], atOnce: 3 };
 
 export function readConfig(host: Host): Config {
   const file = join(host.home, CONFIG_FILE);
@@ -93,11 +97,12 @@ export function context(host: Host, pkg: Package): Context {
   return { now: host.now(), sealer: host.sealer, channels: channelRules(host, niches, pkg.meta.niche.id), niches };
 }
 
-/** Replaces the file in one step, so a crash never leaves half of it. */
+/** Replaces the file in one step, so a crash never leaves half of it. Two programs that save the same file do not share the half. */
 export function save(root: string, path: string, text: string): void {
   const file = join(root, path);
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(`${file}.new`, text, { flush: true });
-  renameSync(`${file}.new`, file);
+  const half = `${file}.${process.pid}.new`;
+  writeFileSync(half, text, { flush: true });
+  renameSync(half, file);
 }
 export const saveJson = (root: string, path: string, value: unknown): void => save(root, path, `${JSON.stringify(value, null, 2)}\n`);

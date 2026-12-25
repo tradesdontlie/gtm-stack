@@ -16,4 +16,4 @@ Start from the questions buyers ask, in their words, sorted by how close they ar
 - **Paid.** Only to answer a question or to scale what already works. Give it a cap, a kill threshold and an end date.
 - **Earned.** Communities, partners and press. What do they get out of it? Follow the community's rules and say who you are. No hidden promotion, no invented users.
 
-Every factual sentence that a buyer will see needs a claim. Hand drafts to `gtm-drafter`, one asset at a time.
+Every factual sentence that a buyer will see needs a claim. The texts themselves are written with the `copy-mode` skill, one job for each.

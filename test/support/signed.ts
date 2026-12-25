@@ -1,10 +1,9 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { runCli } from "../../src/cli.ts";
 import { LAYER_IDS } from "../../src/layers.ts";
-import { lockFile, type Host } from "../../src/workspace.ts";
+import type { Host } from "../../src/workspace.ts";
 import { goodDraft } from "./package.ts";
-import { ownerKey, waiting, workshop } from "./workshop.ts";
+import { ownerKey, signedLock, waiting, workshop } from "./workshop.ts";
 
 /** A package with one asset that went through every tool and carries the owner's signature. */
 export async function signedPackage(channel = "reddit"): Promise<{ host: Host; root: string }> {
@@ -28,18 +27,17 @@ export async function signedPackage(channel = "reddit"): Promise<{ host: Host; r
     await call("gtm_review", { targets: [`asset:${post.id}`] });
     await call("gtm_propose", {
       kind: "launch", spendCapUsd: 0, expires: "2026-07-01T00:00:00Z",
-      actions: [{ id: "act-post", type: "publish", channel: post.channel, what: "Post on Friday morning", undo: "Delete the post", asset: post.id }],
+      actions: [{ id: "act-post", type: "publish", channel: post.channel, what: "Post on Friday morning", undo: "Delete the post", asset: post.id, on: "2026-06-19" }],
       why: { reason: "Studios already lose paper cards. {claim:c-paper}", objection: "A rival has a head start. {claim:c-rival-price}", rejected: "Paid ads, because we have no baseline." },
-      questions: [{ ask: "Does the forum still allow vendor posts?", by: "2026-06-18", why: "The post would be removed.", otherwise: "Do not post." }],
+      questions: [{ ask: "Does the forum still allow vendor posts?", by: "2026-06-18", tried: "The forum has no page of rules.", why: "The post would be removed.", otherwise: "Do not post.", changes: ["act-post"] }], assumptions: [],
       steps: [{ on: "2026-06-19", what: "Post on Friday morning.", hours: 1 }],
     });
   } finally {
     close();
   }
   const root = join(host.project, "launch/glaze-log");
-  const { sign } = ownerKey(host);
-  sign(waiting(root), "gtm-approval");
-  await runCli(["lock", "--in", host.project], () => host);
-  sign(lockFile(host), "gtm-protected");
+  const owner = ownerKey(host);
+  owner.sign(waiting(root), "gtm-approval");
+  await signedLock(host, owner);
   return { host, root };
 }

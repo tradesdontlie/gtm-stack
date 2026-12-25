@@ -1,0 +1,21 @@
+{
+  "id": "g-model-scene",
+  "half": "generative",
+  "kind": "annotated exemplar",
+  "name": "Scene before product",
+  "definition": "A person, an hour and an object, and no product yet.",
+  "example": "Maria closed at 11. At 2 she was still at table six with a calculator and cold fries.",
+  "counterexample": "Restaurant owners like Maria struggle with payroll every day.",
+  "permitted": [
+    {
+      "voice": "story-lead",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    }
+  ],
+  "severity": "minor",
+  "use": "Note the cold fries. In real copy the person must be real and have agreed, or the scene must be the reader's own.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "calibration line of the brief, fictional"
+}

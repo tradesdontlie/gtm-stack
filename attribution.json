@@ -15,6 +15,45 @@
     "agents/gtm-researcher.md": [
       "agents/poteto-agent.md"
     ],
+    "copy/lexicon/diagnostic/d-borrowed-authority.json": [
+      "skills/unslop/SKILL.md"
+    ],
+    "copy/lexicon/diagnostic/d-canned-opener.json": [
+      "skills/unslop/SKILL.md"
+    ],
+    "copy/lexicon/diagnostic/d-comparative-triple.json": [
+      "skills/unslop/SKILL.md"
+    ],
+    "copy/lexicon/diagnostic/d-decorative-emoji.json": [
+      "skills/unslop/SKILL.md"
+    ],
+    "copy/lexicon/diagnostic/d-false-range.json": [
+      "skills/unslop/SKILL.md"
+    ],
+    "copy/lexicon/diagnostic/d-hollow-intensifier.json": [
+      "skills/unslop/SKILL.md"
+    ],
+    "copy/lexicon/diagnostic/d-living-object.json": [
+      "skills/unslop/SKILL.md"
+    ],
+    "copy/lexicon/diagnostic/d-long-dash.json": [
+      "skills/unslop/SKILL.md"
+    ],
+    "copy/lexicon/diagnostic/d-machine-vocabulary.json": [
+      "skills/unslop/SKILL.md"
+    ],
+    "copy/lexicon/diagnostic/d-negation-pivot.json": [
+      "skills/unslop/SKILL.md"
+    ],
+    "copy/lexicon/diagnostic/d-participle-tail.json": [
+      "skills/unslop/SKILL.md"
+    ],
+    "copy/lexicon/diagnostic/d-staccato-triad.json": [
+      "skills/unslop/SKILL.md"
+    ],
+    "skills/acceptance-first/SKILL.md": [
+      "skills/tdd/SKILL.md"
+    ],
     "skills/blast-radius/SKILL.md": [
       "skills/blast-radius/SKILL.md"
     ],
@@ -25,12 +64,63 @@
       "skills/no-comments/SKILL.md",
       "agents/comment-sicko.md"
     ],
+    "skills/copy-interrogate/SKILL.md": [
+      "skills/interrogate/SKILL.md"
+    ],
+    "skills/copy-mode/SKILL.md": [
+      "skills/poteto-mode/SKILL.md"
+    ],
+    "skills/copy-mode/playbooks/author-entry.md": [
+      "skills/poteto-mode/playbooks/authoring-a-skill.md"
+    ],
+    "skills/copy-mode/playbooks/blind-compare.md": [
+      "skills/poteto-mode/playbooks/eval.md"
+    ],
+    "skills/copy-mode/playbooks/campaign-set.md": [
+      "skills/poteto-mode/playbooks/autopilot-stack.md",
+      "skills/poteto-mode/playbooks/multi-phase-plan.md"
+    ],
+    "skills/copy-mode/playbooks/diagnose-copy.md": [
+      "skills/poteto-mode/playbooks/bug-fix.md"
+    ],
+    "skills/copy-mode/playbooks/explore-angles.md": [
+      "skills/poteto-mode/playbooks/prototype.md"
+    ],
+    "skills/copy-mode/playbooks/fill-desk.md": [
+      "skills/poteto-mode/playbooks/autonomous-run.md"
+    ],
+    "skills/copy-mode/playbooks/message-match.md": [
+      "skills/poteto-mode/playbooks/visual-parity.md"
+    ],
+    "skills/copy-mode/playbooks/mine-voice-of-customer.md": [
+      "skills/poteto-mode/playbooks/investigation.md"
+    ],
+    "skills/copy-mode/playbooks/produce-asset.md": [
+      "skills/poteto-mode/playbooks/feature.md",
+      "skills/poteto-mode/playbooks/babysit.md"
+    ],
+    "skills/copy-mode/playbooks/rewrite.md": [
+      "skills/poteto-mode/playbooks/refactoring.md",
+      "skills/poteto-mode/playbooks/perf-issue.md"
+    ],
+    "skills/copy-mode/playbooks/submit-copy.md": [
+      "skills/poteto-mode/playbooks/opening-a-pr.md"
+    ],
+    "skills/copy-mode/playbooks/tune-element.md": [
+      "skills/poteto-mode/playbooks/hillclimb.md"
+    ],
+    "skills/copy-mode/principles.md": [
+      "skills/poteto-mode/SKILL.md"
+    ],
     "skills/correct/SKILL.md": [
       "skills/correct/SKILL.md",
       "skills/no-prose/SKILL.md"
     ],
     "skills/decision-ledger/SKILL.md": [
       "skills/show-me-your-work/SKILL.md"
+    ],
+    "skills/draft-arena/SKILL.md": [
+      "skills/arena/SKILL.md"
     ],
     "skills/figure-it-out/SKILL.md": [
       "skills/figure-it-out/SKILL.md"
@@ -65,7 +155,7 @@
     "skills/gtm-mode/playbooks/launch-queue.md": [
       "skills/poteto-mode/playbooks/autopilot-stack.md"
     ],
-    "skills/gtm-mode/playbooks/launch.md": [
+    "skills/gtm-mode/playbooks/launch-records.md": [
       "skills/poteto-mode/playbooks/feature.md"
     ],
     "skills/gtm-mode/playbooks/live-forensics.md": [
@@ -181,6 +271,9 @@
     "skills/gtm-mode/worker.md": [
       "skills/poteto-mode/worker.md"
     ],
+    "skills/hook-swarm/SKILL.md": [
+      "skills/swarm/SKILL.md"
+    ],
     "skills/interrogate/SKILL.md": [
       "skills/interrogate/SKILL.md"
     ],
@@ -188,8 +281,15 @@
       "skills/create-verification-skill/SKILL.md",
       "skills/maintain-verification-skill/SKILL.md"
     ],
+    "skills/learn-from-edits/SKILL.md": [
+      "skills/reflect/SKILL.md",
+      "skills/no-prose/SKILL.md"
+    ],
     "skills/learn/SKILL.md": [
       "skills/reflect/SKILL.md"
+    ],
+    "skills/message-architecture/SKILL.md": [
+      "skills/architect/SKILL.md"
     ],
     "skills/number-check/SKILL.md": [
       "skills/benchmark-checklist/SKILL.md"
@@ -203,8 +303,14 @@
     "skills/setup-gtm/SKILL.md": [
       "skills/setup-pstack/SKILL.md"
     ],
+    "skills/slop-edit/SKILL.md": [
+      "skills/unslop/SKILL.md"
+    ],
     "skills/strategy-arena/SKILL.md": [
       "skills/arena/SKILL.md"
+    ],
+    "skills/style-rules/SKILL.md": [
+      "skills/typescript-best-practices/SKILL.md"
     ],
     "skills/success-first/SKILL.md": [
       "skills/tdd/SKILL.md"
@@ -212,7 +318,7 @@
     "skills/unslop/SKILL.md": [
       "skills/unslop/SKILL.md"
     ],
-    "skills/voice-profile/SKILL.md": [
+    "skills/voice-capture/SKILL.md": [
       "skills/automate-me/SKILL.md"
     ],
     "skills/win-loss/SKILL.md": [

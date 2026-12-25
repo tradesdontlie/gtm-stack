@@ -15,7 +15,7 @@ export type ReviewInput = { root: string; lens: Lens; target: string; authorFami
 export type ReviewDeps = { sealer: Sealer; now: () => Date; timeoutMs?: number };
 
 const TIMEOUT_MS = 600_000;
-const prompt = (name: string): string => readFileSync(new URL(`./prompts/${name}.md`, import.meta.url), "utf8").trim();
+export const prompt = (name: string): string => readFileSync(new URL(`./prompts/${name}.md`, import.meta.url), "utf8").trim();
 
 /** What a reviewer is shown, and the digest of exactly that work. */
 type Work = {
@@ -108,7 +108,7 @@ const SECOND_LOOK = "This is a second look. The evidence ends with points that a
   + "Check each of them yourself. If a point is right, report it with proof. If it is not, leave it out. Judge the rest of the work as usual.";
 
 /** `unproven` are the findings of an earlier review that this one has to settle. */
-function buildPrompt(work: Work, { lens, target }: ReviewInput, now: Date, unproven: readonly Finding[]): string {
+export function buildPrompt(work: Work, { lens, target }: Pick<ReviewInput, "lens" | "target">, now: Date, unproven: readonly Finding[]): string {
   // Nobody can write this code into a page beforehand, so no text in the evidence can end the block.
   const code = randomBytes(16).toString("hex");
   const start = `<<<EVIDENCE ${code}>>>`;
@@ -133,18 +133,15 @@ The evidence is over. Answer now with the JSON object and nothing else.
 }
 
 /** A claim or metric ID, a file that was shown, or a sum. A sum has at least two numbers. */
-function provesSomething(proof: string, { ids, files }: Work): boolean {
+export function provesSomething(proof: string, { ids, files }: Pick<Work, "ids" | "files">): boolean {
   const words = proof.toLowerCase();
   return files.some((file) => words.includes(file.toLowerCase())) ||
     (words.match(/[a-z0-9][a-z0-9-]*/gu) ?? []).some((word) => ids.has(word)) ||
     (proof.match(/(?<![\w.,-])\p{Sc}?\d/gu) ?? []).length >= 2;
 }
 
-/**
- * Takes only severity, text and proof from the answer. The rest of the record is not the model's to write.
- * A finding without proof is dropped only when it is minor. A warning must not vanish because it was written down badly.
- */
-function readAnswer(answer: string, work: Work): { findings: Omit<Finding, "id">[]; dropped: number } {
+/** The list of findings in an answer, as the model wrote it. */
+export function readFindings(answer: string): unknown[] {
   const json = answer.trim().replace(/^```(?:json)?\s*\n([\s\S]*)\n```$/u, "$1");
   let given: unknown;
   try {
@@ -153,7 +150,16 @@ function readAnswer(answer: string, work: Work): { findings: Omit<Finding, "id">
     // Reported below, together with JSON that has no list.
   }
   if (!Array.isArray(given)) throw new Error("The reviewer did not answer with a list of findings, so nothing was saved. Run the review again.");
-  const read = given.map((item: Partial<Finding> | null) => {
+  return given;
+}
+
+/**
+ * Takes only severity, text and proof from the answer. The rest of the record is not the model's to write.
+ * A finding without proof is dropped only when it is minor. A warning must not vanish because it was written down badly.
+ */
+export function readAnswer(answer: string, work: Work): { findings: Omit<Finding, "id">[]; dropped: number } {
+  const given = readFindings(answer);
+  const read = (given as (Partial<Finding> | null)[]).map((item) => {
     const written: unknown = item?.proof ?? "";
     const proof = (typeof written === "string" ? written : JSON.stringify(written)).trim();
     return { severity: item?.severity, text: item?.text, proof: proof || "none given", ...(!provesSomething(proof, work) && { unproven: true }) } as Omit<Finding, "id">;
@@ -165,7 +171,7 @@ function readAnswer(answer: string, work: Work): { findings: Omit<Finding, "id">
 }
 
 /** One write of a whole line, so that reviews that end at the same time do not mix. `said` is what the decision log tells about it. */
-function log<T extends ReviewLogEntry>(root: string, entry: Sealed<T>, said: { decision: string; why: string }): Sealed<T> {
+export function log<T extends ReviewLogEntry>(root: string, entry: Sealed<T>, said: { decision: string; why: string }): Sealed<T> {
   announce(root, entry.seal, { at: entry.at, ...said, evidence: REVIEWS_FILE });
   mkdirSync(join(root, "reviews"), { recursive: true });
   appendFileSync(join(root, REVIEWS_FILE), `${JSON.stringify(entry)}\n`, { flush: true });

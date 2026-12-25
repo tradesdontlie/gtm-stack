@@ -176,7 +176,8 @@ test("the second reviewer is asked only when the better one gives no answer", as
   await shop.write(version(1));
   await shop.review();
   await shop.write(`${version(1)} `);
-  const shopping = { targets: ["asset:a-post"], lenses: ["claims"], reviewer: "claude" };
+  const shopping = { targets: ["asset:a-post"], lenses: ["claims"] };
+  await assert.rejects(shop.call("gtm_review", { ...shopping, reviewer: "claude" }), /would refuse this call/u, "the lead cannot name a reviewer");
   assert.equal((await shop.call("gtm_review", shopping))[0].verdict, "blocked", "one more space");
   await shop.write(version(2));
   assert.deepEqual((await shop.call("gtm_review", shopping)).map((r: any) => [r.verdict, r.by]), [["blocked", "gemini-test"]], "the better reviewer can answer");

@@ -1,0 +1,31 @@
+{
+  "id": "d-negation-pivot",
+  "half": "diagnostic",
+  "kind": "formulaic structure",
+  "name": "Negation pivot",
+  "definition": "Denies something nobody claimed, in order to set up the real point.",
+  "example": "It's not just payroll. It's peace of mind.",
+  "counterexample": "This plan does not cover contractors.",
+  "permitted": [
+    {
+      "voice": "opinionated-builder",
+      "max": 1,
+      "why": "Its signature move argues against a named default."
+    },
+    {
+      "voice": "natural-speech",
+      "max": 2,
+      "why": "People repair a sentence this way when they talk."
+    }
+  ],
+  "severity": "major",
+  "detect": {
+    "type": "regex",
+    "pattern": "(?:\\b(?:is|are|was|were)(?:n't| not)|(?:'s|'re) not|(?:n't|\\bnot) (?:just|only|merely|simply))\\b[^.!?]{1,60}(?:[.,;:]|\\s-{1,2}|\\s?[\\u2013\\u2014])\\s*(?:it|that|this|they|we)(?:'s| is| are| needs?)\\b(?! not\\b)|\\b(?:do|does)(?:n't| not) (\\p{L}+)\\b[^.!?]{1,60}[.,;]\\s*(?:it|that|they|we|you) \\1s?\\b"
+  },
+  "blocks": false,
+  "fix": "State the second half on its own.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "pstack unslop rule 9, MIT, Copyright (c) 2026 Lauren Tan"
+}

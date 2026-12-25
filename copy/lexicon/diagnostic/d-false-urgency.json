@@ -1,0 +1,20 @@
+{
+  "id": "d-false-urgency",
+  "half": "diagnostic",
+  "kind": "unsupported claim type",
+  "name": "False urgency",
+  "definition": "Rushes the reader with a limit that the facts do not hold.",
+  "example": "Act now before it's too late.",
+  "counterexample": "The price changes on March 1.",
+  "permitted": [],
+  "severity": "blocker",
+  "detect": {
+    "type": "regex",
+    "pattern": "\\bact (?:now|fast)\\b|\\bbefore it's too late\\b|\\bdon't (?:miss (?:out|this|your chance)|wait(?! (?:until|for|to)\\b))\\b|\\b(?:spots?|seats?|places?) (?:are |is )?(?:filling|going|selling) (?:up )?(?:fast|quickly)\\b|\\blimited[- ]time (?:only|deal|price|discount)\\b|\\bfor a limited time\\b|\\bwhile (?:supplies|stocks?|it) lasts?\\b|\\bhurry(?: up)?[,!]|\\bhurry,? (?:before|while)\\b|\\blast chance\\b"
+  },
+  "blocks": true,
+  "fix": "Give the real date and the reason for it, or cut the line.",
+  "status": "active",
+  "version": "1.0.1",
+  "source": "gtm-stack unslop rule 35"
+}

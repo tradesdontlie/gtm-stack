@@ -1,6 +1,6 @@
 import { parseAsset, publishable } from "./asset-text.ts";
 import { sha256 } from "./canonical.ts";
-import { LAYER_IDS, LAYERS } from "./layers.ts";
+import { LAYER_IDS, LAYERS, type LayerId } from "./layers.ts";
 import { toTheOwner } from "./rules/facts.ts";
 import { REVIEW } from "./rules/reviews.ts";
 import type { Ranking } from "./score.ts";
@@ -17,11 +17,11 @@ export type BriefInput = {
 };
 
 /** Characters that a terminal obeys or that nobody can see are written out, so that they cannot hide or change a line. */
-const visible = (text: string): string =>
+export const visible = (text: string): string =>
   text.replaceAll("\r\n", "\n").replace(/[[\p{Cc}\p{Cf}]--[\n\t\u{200d}]]/gv, (sign) => `[U+${sign.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0")}]`);
 /** One line. Text from a source cannot start a heading, a list or a new line in the brief. */
-const line = (text: string): string => visible(text).replace(/\s+/gu, " ").trim();
-const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", trailingZeroDisplay: "stripIfInteger" }).format;
+export const line = (text: string): string => visible(text).replace(/\s+/gu, " ").trim();
+export const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", trailingZeroDisplay: "stripIfInteger" }).format;
 /** A level of a metric in its own unit. */
 const level = ({ unit }: Metric, value: number | typeof UNKNOWN): string =>
   (value === UNKNOWN ? value : unit === "share" ? `${Number((value * 100).toFixed(2))}%` : unit === "money" ? usd(value) : String(value));
@@ -66,12 +66,28 @@ function decision({ pkg, approval }: BriefInput): string[] {
   ];
 }
 
+const BUYERS: readonly (readonly [label: string, layer: LayerId, key: string])[] = [
+  ["Who buys", "icp", "buyer"], ["Where people are who do not know this yet", "channels", "newBuyers"], ["Channels, in order", "channels", "order"],
+];
+const buyerAnswers = (pkg: Package) => BUYERS.map(([label, layer, key]) => ({ label, answer: pkg.layers[layer]?.fields[key] ?? UNKNOWN }));
+const newBuyers = ({ pkg }: BriefInput): string[] =>
+  buyerAnswers(pkg).flatMap(({ label, answer }) => [`**${label}:** ${answer === UNKNOWN ? "Nobody has looked." : line(publishable(answer.value))}`, ""]);
+
+/** The places of these actions in the section "What goes out". */
+const placesOf = ({ actions }: BriefInput["approval"], ids: readonly string[]): string => actions.flatMap(({ id }, i) => (ids.includes(id) ? [i + 1] : [])).join(" and ");
+
 const questions = ({ approval }: BriefInput): string[] => (approval.questions.length ? [
-  "Only you can find these out. An answer can change what you sign.", "",
-  ...approval.questions.flatMap(({ ask, by, why: because, otherwise }, i) => [
-    `${i + 1}. **${line(publishable(ask))}** Find out by ${by}.`, `   Why it matters: ${line(publishable(because))}`, `   If the answer is no or does not come: ${line(publishable(otherwise))}`,
+  "Only you can find these out, and each answer changes something that goes out.", "",
+  ...approval.questions.flatMap(({ ask, by, tried, why: because, otherwise, changes = [] }, i) => [
+    `${i + 1}. **${line(publishable(ask))}** Find out by ${by}. It changes number ${placesOf(approval, changes)} under What goes out.`, `   What we tried: ${line(publishable(tried))}`, `   Why it matters: ${line(publishable(because))}`, `   If the answer is no or does not come: ${line(publishable(otherwise))}`,
   ]),
 ] : ["Nothing. No answer of yours is missing."]);
+
+const assumptions = ({ approval: { assumptions: made = [] } }: BriefInput): string[] => (made.length ? [
+  "Nobody has confirmed this. The plan goes on without an answer from you, and each point is checked on its day.", "",
+  ...made.map(({ assume, because, on, how, otherwise }) =>
+    `- **${line(publishable(assume))}** Because: ${line(publishable(because))} Checked on ${on}: ${line(publishable(how))} If it is wrong: ${line(publishable(otherwise))}`),
+] : ["Nothing besides the weak points below."]);
 
 function upToYou({ report: { owner: { terms, blanks } } }: BriefInput): string[] {
   if (!terms.length && !blanks.length) return ["Nothing. The texts say only what the evidence shows."];
@@ -133,7 +149,7 @@ function whatGoesOut(input: BriefInput): string[] {
     const text = textOf(input, action.asset);
     const count = action.asset === undefined ? 0 : remarks(input.report, action.asset).length;
     return [
-      `${i + 1}. **${action.type}** on \`${action.channel}\`: ${line(action.what)}`, `   To undo it: ${line(action.undo)}`, "",
+      `${i + 1}. **${action.type}** on \`${action.channel}\`${action.on === undefined ? "" : `, ${action.on}`}: ${line(action.what)}`, `   To undo it: ${line(action.undo)}`, "",
       ...(text === null ? [] : [`Exact text of \`${action.asset}\`:`, "", ...fenced(publishable(text)), ""]),
       ...(action.asset === undefined ? [] : [standsWith(input.report, action.asset, count), ""]),
     ];
@@ -147,17 +163,19 @@ function whereLinksLead({ report: { links } }: BriefInput): string[] {
 
 /** What each text rests on, and what its reviewers said. */
 function behindTheTexts(input: BriefInput): string[] {
-  const { approval, report } = input;
+  const { pkg, approval, report } = input;
   const ids = [...new Set(approval.actions.flatMap(({ asset }) => asset ?? []))];
   return list(ids.flatMap((id) => {
     const { claims, terms } = parseAsset(textOf(input, id) ?? "");
     const target = `asset:${id}`;
     const notes = remarks(report, id);
+    const others = pkg.assets.find((asset) => asset.id === id)?.others ?? [];
     return [
       `**\`${id}\`** ${claims.length ? `rests on ${claims.map((claim) => `\`${claim}\``).join(", ")}.` : "states nothing that needs evidence."}`,
       ...(terms.length ? [`It states your decisions ${terms.map((term) => `\`${term}\``).join(", ")}.`] : []),
       `Sent back by a reviewer: ${sentBack(report, target)}.${report.weak.some((point) => point.id.startsWith(`earlier:${target}/`)) ? ' What stopped an earlier version stands under "Smaller weak points you accept".' : ""}`, "",
       ...(notes.length ? ["What the reviewers would still say about it. None of it stops the text:", "", ...notes, ""] : []),
+      ...(others.length ? ["Texts that were not taken:", "", ...others.map(({ opens, why }) => `- "${line(opens)}" ${line(why)}`), ""] : []),
     ];
   }), "No action names a text.");
 }
@@ -222,7 +240,8 @@ function evidence({ pkg, approval, report }: BriefInput): string[] {
     return bytes ? [new TextDecoder().decode(bytes)] : [];
   });
   const said = [...toTheOwner(approval, pkg.metrics).map(({ text }) => text), ...report.owner.terms.map((term) => term.why), ...texts];
-  return list(withBasis(pkg.claims, [...said.flatMap((text) => parseAsset(text).claims), ...pkg.answers.map((answer) => answer.evidence)]).map((claim) => describe(pkg, claim)), "None was cited.");
+  const buyers = buyerAnswers(pkg).flatMap(({ answer }) => (answer === UNKNOWN ? [] : answer.claims));
+  return list(withBasis(pkg.claims, [...said.flatMap((text) => parseAsset(text).claims), ...buyers, ...pkg.answers.map((answer) => answer.evidence)]).map((claim) => describe(pkg, claim)), "None was cited.");
 }
 
 const origins = ({ pkg, approval }: BriefInput): string[] => [
@@ -264,8 +283,8 @@ export const howToApprove = (name: string, commands: { record: string; sign: str
 type Section = readonly [heading: string, body: (input: BriefInput) => string[]];
 /** What a person has to read to decide. */
 const TO_DECIDE: readonly Section[] = [
-  ["Decision", decision], ["Find out first", questions], ["Why", why], ["What only you can settle", upToYou], ["The plan by day", steps], ["How we will judge it", judging],
-  ["Weak points you accept", weakPoints(false)], ["What goes out", whatGoesOut],
+  ["Decision", decision], ["New buyers", newBuyers], ["Find out first", questions], ["Why", why], ["What only you can settle", upToYou], ["The plan by day", steps], ["How we will judge it", judging],
+  ["What we assume", assumptions], ["Weak points you accept", weakPoints(false)], ["What goes out", whatGoesOut],
 ];
 /** What they look up. */
 const RECORD: readonly Section[] = [

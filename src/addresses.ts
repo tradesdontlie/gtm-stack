@@ -32,7 +32,7 @@ const LABEL = String.raw`[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?\.`;
 /** A quotation mark ends an address, unless an `@` behind it makes all before it a user name. */
 const PATH = String.raw`[^\s<>"'\x60|]*(?:["'\x60|][^\s<>]*@[^\s<>]*)?`;
 /** Endings that make a site out of two words with a dot. Any other ending needs `www.` before it or a path behind it, so that `notes.md` is a file. */
-const ENDINGS = "com|net|org|io|co|ai|app|dev|gg|edu|gov|info|biz|shop|store|xyz|tv|ly|us|uk|ca|au|de|at|ch|eu|fr|nl|es|me|example";
+const ENDINGS = "com|net|org|io|co|ai|app|dev|gg|edu|gov|info|biz|shop|store|cloud|tax|tech|online|site|software|xyz|tv|ly|us|uk|ca|au|de|at|ch|eu|fr|nl|es|me|example";
 const PLAIN = new RegExp([
   String.raw`(?<![\p{L}\p{N}])[a-z][a-z0-9+.-]*:\/\/${PATH}`,
   String.raw`[\p{L}\p{N}._%+-]+@(?:${LABEL})+\p{L}{2,}`,

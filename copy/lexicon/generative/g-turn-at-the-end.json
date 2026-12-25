@@ -1,0 +1,31 @@
+{
+  "id": "g-turn-at-the-end",
+  "half": "generative",
+  "kind": "rhetorical device",
+  "name": "Turn at the end",
+  "definition": "Puts the word that changes the meaning last.",
+  "example": "Every great restaurant has a secret recipe. Yours shouldn't be the overtime formula.",
+  "counterexample": "The overtime formula shouldn't be a secret recipe, haha.",
+  "permitted": [
+    {
+      "voice": "dry-wit",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "deadpan-honesty",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "luxury",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    }
+  ],
+  "severity": "minor",
+  "use": "One turn in a text, and no word after it that explains the joke.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

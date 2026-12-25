@@ -19,6 +19,8 @@ export type Report = {
   /** Every broken rule in the whole package. */
   problems: Problem[];
   gates: Record<LayerId, Gate>;
+  /** The gates as they would be if work that nobody has read yet were in order. Drafts may build on it. An approval may not. */
+  drafting: Record<LayerId, Gate>;
   /** What the owner should know before signing. */
   weak: WeakPoint[];
   owner: OwnerPart;
@@ -79,6 +81,7 @@ export function validate(pkg: Package, ctx: Context, approval: Approval | null =
   const facts = gatherFacts(pkg, asPrepared(ctx, approval), approval);
   const found = Object.entries(RULES).flatMap(([name, rule]) => named(name, rule(facts)));
   const computed = gates(facts, found);
+  const unread = new Set(neededReviews(facts).filter(({ reviews }) => !reviews.length).map(({ target }) => target));
   const problems = [...found, ...LAYER_IDS.flatMap((layer) => computed[layer].problems.filter((problem) => problem.rule === "layer-order"))];
   const idle = new Set(pkg.claims.keys());
   for (const { id } of claimsInUse(facts)) idle.delete(id);
@@ -86,6 +89,7 @@ export function validate(pkg: Package, ctx: Context, approval: Approval | null =
   return {
     problems,
     gates: computed,
+    drafting: gates(facts, found.filter(({ rule, where }) => rule !== "independent-review" || !unread.has(where))),
     weak: [...weakPoints(facts), ...(approval ? weakActions(facts, approval) : [])],
     owner: facts.owner,
     links: leadsTo(facts),

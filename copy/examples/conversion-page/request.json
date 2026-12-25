@@ -1,0 +1,70 @@
+{
+  "practice": true,
+  "style": "conversion-page",
+  "product": "Ferrybox",
+  "what": "a backup service for small law offices",
+  "reader": "the office manager of a law firm with 3 to 15 people, who was told to sort out backups",
+  "awareness": "solution",
+  "channel": "landing-page",
+  "action": {
+    "do": "start a free test restore",
+    "words": [
+      "test restore"
+    ]
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "text": "Copies the office's files every hour while the computers are on.",
+      "source": "practice"
+    },
+    {
+      "id": "F2",
+      "text": "Keeps each version of a file for 7 years.",
+      "source": "practice"
+    },
+    {
+      "id": "F3",
+      "text": "In the 2026 test, 38 of 40 offices got a deleted folder back in under 10 minutes without calling support.",
+      "source": "practice"
+    },
+    {
+      "id": "F4",
+      "text": "Price is $120 a month for up to 15 people.",
+      "source": "practice"
+    },
+    {
+      "id": "F5",
+      "text": "The first test restore is free and takes about 20 minutes to set up.",
+      "source": "practice"
+    },
+    {
+      "id": "F6",
+      "text": "Works on Windows and Mac. It does not back up phones.",
+      "source": "practice"
+    },
+    {
+      "id": "F7",
+      "text": "Files are encrypted before they leave the computer. Ferrybox staff cannot read them.",
+      "source": "practice"
+    }
+  ],
+  "language": [
+    {
+      "text": "I found out our backup had stopped in March when I needed a file in June.",
+      "source": "practice",
+      "permission": "public"
+    },
+    {
+      "text": "Nobody here is the IT person, so it's me.",
+      "source": "practice",
+      "permission": "public"
+    }
+  ],
+  "rivals": [
+    {
+      "text": "Enterprise-grade data protection made simple. Secure your firm's future with our all-in-one cloud platform.",
+      "source": "practice"
+    }
+  ]
+}

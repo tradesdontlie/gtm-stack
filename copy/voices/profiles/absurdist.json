@@ -1,0 +1,259 @@
+{
+  "id": "absurdist",
+  "name": "Absurdist",
+  "family": "wit",
+  "clashes": [
+    "public-service",
+    "accountable-human",
+    "moral-clarity",
+    "luxury"
+  ],
+  "version": "1.0.0",
+  "voice": "absurdist",
+  "summary": "Deadpan horror and heavy-metal hype applied at full force to ordinary drinks, stunts, and merchandise.",
+  "humor": "absurd and deadpan",
+  "moves": [
+    {
+      "name": "Treat nonsense as urgent news",
+      "how": "Introduces an outrageous gag or stunt in the straight-faced tone of a real launch or safety warning."
+    },
+    {
+      "name": "Escalate into doom",
+      "how": "Replaces ordinary benefits like refreshment or fun with dramatic talk of murder, curses, nightmares, and existential dread."
+    },
+    {
+      "name": "Pair drama with fine print",
+      "how": "Follows a grand or macabre promise with mundane consumer details like messaging rates, bidding prices, or shipping notes."
+    },
+    {
+      "name": "Commit without winking",
+      "how": "Stays inside the dark premise from opening hook to closing line without breaking character to explain the joke."
+    }
+  ],
+  "never": [
+    "Softens the premise with polite lifestyle or wellness cliches.",
+    "Steps out of character to reassure the reader that it is only a joke.",
+    "Picks gentle, understated adjectives when an extreme one fits the world.",
+    "Hedges a wild claim with cautious qualifiers.",
+    "Writes long analytical paragraphs that slow down the punchline."
+  ],
+  "measures": {
+    "words": 660,
+    "sentence": {
+      "mean": 12.5,
+      "variance": 57.8
+    },
+    "functionWords": {
+      "the": 3.8,
+      "a": 2.6,
+      "of": 2.6,
+      "and": 2.4,
+      "to": 2.7,
+      "in": 0.5,
+      "that": 1.1,
+      "it": 1.1,
+      "is": 0.8,
+      "but": 0.9,
+      "so": 0.6,
+      "not": 0.6,
+      "for": 0.8,
+      "with": 0.6,
+      "this": 0.6,
+      "if": 0.2,
+      "just": 0.8,
+      "or": 0.3,
+      "because": 0.2,
+      "when": 0
+    },
+    "contractions": 2.1,
+    "punctuation": {
+      "comma": 3.8,
+      "question": 1.1,
+      "exclamation": 0.6,
+      "semicolon": 0,
+      "colon": 0.3,
+      "dash": 0,
+      "bracket": 0
+    },
+    "person": {
+      "i": 0,
+      "we": 1.7,
+      "you": 4.2,
+      "they": 0.6
+    },
+    "openers": [
+      [
+        "but",
+        0.11
+      ],
+      [
+        "and",
+        0.06
+      ],
+      [
+        "introducing",
+        0.06
+      ],
+      [
+        "a",
+        0.04
+      ],
+      [
+        "does",
+        0.04
+      ]
+    ],
+    "concrete": 94.3,
+    "formality": 58
+  },
+  "limits": {
+    "emoji": "never"
+  },
+  "samples": [
+    {
+      "url": "https://liquiddeath.com/pages/greatesthates",
+      "title": "Liquid Death's Greatest Hates Volume 3",
+      "date": "2023",
+      "channel": "campaign page",
+      "audience": "Liquid Death fans",
+      "rights": "excerpt only",
+      "rightsNote": "Liquid Death copyright",
+      "id": "320d9ed94fcb",
+      "words": 40,
+      "excerpt": "Introducing [name] Greatest Hates Vol. 3! Bop to 10 delightful, spiteful tracks featuring lyrics written entirely by real internet haters."
+    },
+    {
+      "url": "https://liquiddeath.com/pages/reuzel",
+      "title": "Liquid Death x Reuzel Severed Head Pomade",
+      "date": "2024",
+      "channel": "product campaign page",
+      "audience": "Liquid Death fans",
+      "rights": "excerpt only",
+      "rightsNote": "Liquid Death copyright",
+      "id": "7327d69ade58",
+      "words": 42,
+      "excerpt": "New Severed Head Pomade from [name] x Reuzel is the only hair styling choice trusted by winners of the Deathminster Head Show year after"
+    },
+    {
+      "url": "https://liquiddeath.com/pages/horrorscopes",
+      "title": "HorrorScopes by Liquid Death",
+      "date": "2023",
+      "channel": "campaign page",
+      "audience": "Liquid Death fans",
+      "rights": "excerpt only",
+      "rightsNote": "Liquid Death copyright",
+      "id": "835e60873a28",
+      "words": 68,
+      "excerpt": "Most astrology products just lie to you about all the good things that will happen to you."
+    },
+    {
+      "url": "https://liquiddeath.com/pages/voodoo",
+      "title": "All-Natural Steve-O Voodoo Doll",
+      "date": "2023",
+      "channel": "product campaign page",
+      "audience": "Liquid Death merch buyers",
+      "rights": "excerpt only",
+      "rightsNote": "Liquid Death copyright",
+      "id": "a57100674330",
+      "words": 53,
+      "excerpt": "Want to be part of Steve-O's first supernatural stunt ever? Well now you can! Introducing the [name] All-Natural Steve-O Voodoo Doll."
+    },
+    {
+      "url": "https://liquiddeath.com/pages/chestblaster",
+      "title": "The Chest Blaster by Liquid Death",
+      "date": "2023",
+      "channel": "campaign page",
+      "audience": "Liquid Death fans",
+      "rights": "excerpt only",
+      "rightsNote": "Liquid Death copyright",
+      "id": "ae1d7f69ad9f",
+      "words": 30,
+      "excerpt": "Tired of stopping your workout every time you're thirsty? Then you need the new Chest Blaster by [name], the hydro-evolution in muscular sculpting."
+    },
+    {
+      "url": "https://liquiddeath.com/pages/biggest-ad-ever",
+      "title": "Biggest Ad Ever",
+      "date": "2024-02-06",
+      "channel": "campaign page",
+      "audience": "brands and Liquid Death fans",
+      "rights": "excerpt only",
+      "rightsNote": "Liquid Death copyright",
+      "id": "be1c1c494378",
+      "words": 45,
+      "excerpt": "Right now on eBay, we're auctioning off the Biggest Ad Ever: your brand on the side of a national run of over a half million"
+    },
+    {
+      "url": "https://liquiddeath.com/pages/enema",
+      "title": "Enema of the State Collectible Enema Kit",
+      "date": "2023",
+      "channel": "campaign page",
+      "audience": "Liquid Death fans",
+      "rights": "excerpt only",
+      "rightsNote": "Liquid Death copyright",
+      "id": "c4c2bc41d730",
+      "words": 44,
+      "excerpt": "Travis Barker played drums on the hit album Enema of the State. Does that make him an expert on enemas? No. And neither are we."
+    },
+    {
+      "url": "https://liquiddeath.com/pages/plasticsurgery",
+      "title": "Recycled Plastic Surgery Center",
+      "date": "2023",
+      "channel": "campaign page",
+      "audience": "Liquid Death fans",
+      "rights": "excerpt only",
+      "rightsNote": "Liquid Death copyright",
+      "id": "c71a1590b448",
+      "words": 49,
+      "excerpt": "Plastic recycling is a myth. Most recycling facilities send our plastic to landfills or oceans because it's not actually profitable to recycle."
+    },
+    {
+      "url": "https://liquiddeath.com/pages/deathtrap",
+      "title": "Liquid Death x Burton Deathtrap Snowboard",
+      "date": "2023",
+      "channel": "product campaign page",
+      "audience": "Liquid Death merch buyers",
+      "rights": "excerpt only",
+      "rightsNote": "Liquid Death copyright",
+      "id": "cbb211eb6379",
+      "words": 83,
+      "excerpt": "Whatever you do, do not ride the new Deathtrap from [name] and Burton."
+    },
+    {
+      "url": "https://liquiddeath.com/pages/murdermountain",
+      "title": "Murder Mountain in Fortnite",
+      "date": "2023",
+      "channel": "campaign page",
+      "audience": "gamers and Liquid Death fans",
+      "rights": "excerpt only",
+      "rightsNote": "Liquid Death copyright",
+      "id": "d1752b69a31b",
+      "words": 39,
+      "excerpt": "We made a real [name] Fortnite map, and it's impossible to survive."
+    },
+    {
+      "url": "https://liquiddeath.com/pages/martha",
+      "title": "Dismembered Moments Candle",
+      "date": "2022-10",
+      "channel": "campaign page",
+      "audience": "Liquid Death fans",
+      "rights": "excerpt only",
+      "rightsNote": "Liquid Death copyright",
+      "id": "e74c1a1a447d",
+      "words": 47,
+      "excerpt": "Yes, you can really buy it."
+    },
+    {
+      "url": "https://liquiddeath.com/pages/manifesto",
+      "title": "Liquid Death About Us manifesto",
+      "date": "2026",
+      "channel": "web page",
+      "audience": "beverage buyers and brand visitors",
+      "rights": "excerpt only",
+      "rightsNote": "Liquid Death copyright",
+      "id": "f248af952530",
+      "words": 120,
+      "excerpt": "[name] will not kill you. But make no mistake, our infinitely recyclable cans of premium low-calorie beverages will absolutely murder your thirst."
+    }
+  ],
+  "prints": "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"
+}

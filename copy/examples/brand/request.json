@@ -1,0 +1,63 @@
+{
+  "practice": true,
+  "style": "brand",
+  "product": "Dunlin",
+  "what": "a waxed cotton work jacket",
+  "reader": "people who fix, dig or carry things outdoors and are tired of replacing jackets",
+  "awareness": "unaware",
+  "channel": "poster",
+  "action": {
+    "do": "nothing, the poster only introduces the jacket",
+    "words": []
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "text": "The cloth is waxed cotton and weighs 12 ounces per square yard.",
+      "source": "practice"
+    },
+    {
+      "id": "F2",
+      "text": "The jacket weighs 4 pounds.",
+      "source": "practice"
+    },
+    {
+      "id": "F3",
+      "text": "It needs new wax once a year, which takes about 40 minutes.",
+      "source": "practice"
+    },
+    {
+      "id": "F4",
+      "text": "Repairs are free for as long as the owner has the jacket.",
+      "source": "practice"
+    },
+    {
+      "id": "F5",
+      "text": "It comes in one color, brown.",
+      "source": "practice"
+    },
+    {
+      "id": "F6",
+      "text": "It costs $240.",
+      "source": "practice"
+    }
+  ],
+  "language": [
+    {
+      "text": "It smells like a tent for the first month.",
+      "source": "practice",
+      "permission": "public"
+    },
+    {
+      "text": "Mine has outlived two trucks.",
+      "source": "practice",
+      "permission": "public"
+    }
+  ],
+  "rivals": [
+    {
+      "text": "Engineered for adventure. Built for life. Discover outerwear that moves with you.",
+      "source": "practice"
+    }
+  ]
+}

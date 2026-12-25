@@ -1,0 +1,31 @@
+{
+  "id": "g-plain-stake",
+  "half": "generative",
+  "kind": "rhetorical device",
+  "name": "Plain stake",
+  "definition": "Says what it costs somebody when the thing goes wrong.",
+  "example": "A late paycheck is a loan your cook never agreed to give you.",
+  "counterexample": "Late payroll hurts morale.",
+  "permitted": [
+    {
+      "voice": "moral-clarity",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "accountable-human",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "story-lead",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    }
+  ],
+  "severity": "minor",
+  "use": "Name who pays and what. The facts must allow it.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

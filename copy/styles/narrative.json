@@ -1,0 +1,37 @@
+{
+  "id": "narrative",
+  "name": "Narrative",
+  "summary": "Lets one real moment make the point.",
+  "channels": [
+    "email",
+    "story",
+    "landing-page",
+    "youtube",
+    "linkedin",
+    "sales-letter"
+  ],
+  "awareness": [
+    "unaware",
+    "problem"
+  ],
+  "actions": [
+    "read",
+    "listen",
+    "subscribe"
+  ],
+  "voices": [
+    "story-lead",
+    "natural-speech"
+  ],
+  "structure": [
+    "A person, an hour and a thing that went wrong",
+    "What they tried",
+    "What changed, and the product only where it did something",
+    "What the reader can take from it, then the action"
+  ],
+  "words": {
+    "min": 80,
+    "max": 700
+  },
+  "grade": 7
+}

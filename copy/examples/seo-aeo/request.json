@@ -1,0 +1,76 @@
+{
+  "practice": true,
+  "style": "seo-aeo",
+  "product": "Clearwell",
+  "what": "a shop for water filters and descaling supplies",
+  "reader": "someone with white flakes in an electric kettle who searched for how to remove them",
+  "awareness": "problem",
+  "channel": "article",
+  "action": {
+    "do": "check the hardness of the local water",
+    "words": [
+      "hardness"
+    ]
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "text": "The white flakes are limescale, which is mostly calcium carbonate.",
+      "source": "practice"
+    },
+    {
+      "id": "F2",
+      "text": "Citric acid and white vinegar both dissolve limescale.",
+      "source": "practice"
+    },
+    {
+      "id": "F3",
+      "text": "One tablespoon of citric acid in half a liter of water clears a light coat in about 20 minutes.",
+      "source": "practice"
+    },
+    {
+      "id": "F4",
+      "text": "Equal parts white vinegar and water clear a light coat in about an hour.",
+      "source": "practice"
+    },
+    {
+      "id": "F5",
+      "text": "Limescale in a kettle is not harmful to drink.",
+      "source": "practice"
+    },
+    {
+      "id": "F6",
+      "text": "Water above 120 milligrams of calcium carbonate per liter counts as hard.",
+      "source": "practice"
+    },
+    {
+      "id": "F7",
+      "text": "Most water suppliers publish the hardness of the local water by postcode.",
+      "source": "practice"
+    },
+    {
+      "id": "F8",
+      "text": "In hard water a kettle needs descaling about once a month.",
+      "source": "practice"
+    }
+  ],
+  "language": [
+    {
+      "text": "Is the white stuff in my kettle safe?",
+      "source": "practice",
+      "permission": "public"
+    },
+    {
+      "text": "It tastes like chips after I used vinegar.",
+      "source": "practice",
+      "permission": "public"
+    }
+  ],
+  "rivals": [
+    {
+      "text": "In this comprehensive guide, we'll explore everything you need to know about descaling your kettle.",
+      "source": "practice"
+    }
+  ],
+  "note": "The search is: how to remove limescale from a kettle."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "d-vague-benefit",
+  "half": "diagnostic",
+  "kind": "hollow intensifier",
+  "name": "Benefit of anything",
+  "definition": "A benefit that every product in every trade claims.",
+  "example": "Save time and money and grow your business.",
+  "counterexample": "The median run takes 7 minutes 40 seconds.",
+  "permitted": [],
+  "severity": "major",
+  "detect": {
+    "type": "regex",
+    "pattern": "\\bsav(?:e|es|ing) (?:you )?(?:both )?time(?:,| and| &) (?:money|effort|energy|stress|reduce)\\b|\\b(?:boost|drive|increase|maximi[sz]e) (?:your )?(?:productivity|efficiency|growth|results|success)\\b|\\bgrow your business\\b"
+  },
+  "blocks": true,
+  "fix": "Give the amount for this reader, or the fact behind it.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "gtm-stack unslop rule 34"
+}

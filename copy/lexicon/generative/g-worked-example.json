@@ -1,0 +1,31 @@
+{
+  "id": "g-worked-example",
+  "half": "generative",
+  "kind": "rhetorical device",
+  "name": "Worked example",
+  "definition": "Follows one plain case from start to end with round numbers.",
+  "example": "Four servers splitting $400 evenly get $100 each.",
+  "counterexample": "Tips are split fairly.",
+  "permitted": [
+    {
+      "voice": "expert-explainer",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "public-service",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "friendly-translator",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    }
+  ],
+  "severity": "minor",
+  "use": "Build it from the price or rule in the facts, and say that it is an example.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

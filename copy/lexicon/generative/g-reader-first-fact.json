@@ -1,0 +1,31 @@
+{
+  "id": "g-reader-first-fact",
+  "half": "generative",
+  "kind": "rhetorical device",
+  "name": "Reader's own fact",
+  "definition": "Opens with something true about this reader before anything about the product.",
+  "example": "You opened a second location in March.",
+  "counterexample": "We are excited to announce our launch.",
+  "permitted": [
+    {
+      "voice": "peer-note",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "story-lead",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "accountable-human",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    }
+  ],
+  "severity": "minor",
+  "use": "Use only what the brief says about the reader.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

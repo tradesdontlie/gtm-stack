@@ -1,0 +1,57 @@
+{
+  "reader": "Someone who fixes, digs or carries things outdoors, wearing a work jacket that is already giving out, who passes the poster on the way to or from a job and gives it a few seconds without having heard of Dunlin.",
+  "promise": "This is a jacket you keep and repair instead of replacing, because repairs are free for as long as you have it.",
+  "proof": [
+    "F4",
+    "F3",
+    "F1"
+  ],
+  "criteria": [
+    "Does the poster name or show a situation that a person who works outdoors would recognize from their own worn-out jackets?",
+    "Can a stranger who has never heard of Dunlin say after one read that the jacket is meant to be kept and not replaced?",
+    "Does the poster give at least one checkable fact, such as free repairs or the yearly 40-minute waxing, that supports the promise?",
+    "Would the main line become false or empty if a jacket maker without free lifetime repairs put its own name on it?",
+    "Is the poster free of any request to buy, visit, call or scan?"
+  ],
+  "angles": [
+    {
+      "idea": "The writer's own way in",
+      "chance": 1
+    },
+    {
+      "idea": "Use the customer's line that the jacket has outlived two trucks, and let the truck be the thing that gets replaced.",
+      "chance": 0.3
+    },
+    {
+      "idea": "Say that repairs are free for as long as you have the jacket, so this one can be your last.",
+      "chance": 0.22
+    },
+    {
+      "idea": "List the drawbacks flatly: four pounds, one color, yearly waxing. Then end on the free repairs.",
+      "chance": 0.16
+    },
+    {
+      "idea": "Treat 40 minutes of waxing a year as the whole price of not shopping for another jacket.",
+      "chance": 0.09
+    },
+    {
+      "idea": "Admit that it smells like a tent for the first month, then set that month against all the years after it.",
+      "chance": 0.07
+    },
+    {
+      "idea": "Speak to the pile of dead jackets in the reader's truck or shed, and announce that the pile stops growing.",
+      "chance": 0.06
+    },
+    {
+      "idea": "Show one brown jacket with visible mends, each labeled with the job that tore it and the same repair price: nothing.",
+      "chance": 0.05
+    },
+    {
+      "idea": "Point out that the reader repairs everything else they own, and ask why the jacket was ever the exception.",
+      "chance": 0.04
+    }
+  ],
+  "style": "brand",
+  "voice": "deadpan-honesty",
+  "why": "People who have been let down by jackets before are more likely to believe a seller who admits the weight, the yearly waxing and the smell, and those plain admissions are short enough for a poster."
+}

@@ -1,0 +1,23 @@
+/** The twenty sample lines of the owner's brief. They are fictional and stand for the voices that the engine must not flatten. */
+export const CALIBRATION: readonly { number: number; voice: string; text: string }[] = ([
+  ["factual-authority", "The longest payroll in our tests took nine minutes. Most of it was the manager finding her glasses."],
+  ["reason-why", "We check every tip twice, then check the total against your register."],
+  ["expert-explainer", "Tip pooling means staff share tips by a set rule. Four servers splitting $400 evenly get $100 each."],
+  ["public-service", "Enter tips by Thursday at 5pm. Staff get paid on Friday."],
+  ["friendly-translator", "Overtime math is weird. We've done it for you, including the weird part."],
+  ["accountable-human", "We got your payroll wrong. We've fixed it, and your team will be paid by noon."],
+  ["kitchen-table-letter", "Look, I ran a diner for nine years. Here's what I wish somebody had told me about overtime."],
+  ["peer-note", "Saw you opened a second location in March. Who's doing payroll for both?"],
+  ["story-lead", "Maria closed at 11. At 2 she was still at table six with a calculator and cold fries."],
+  ["natural-speech", "It's not hard, it's just, it's every week, you know? It never stops being Thursday."],
+  ["deadpan-honesty", "It's payroll. Nobody will thank you. They'll just stop texting you on Friday."],
+  ["opinionated-builder", "Payroll software doesn't need a dashboard. It needs a button. So we built the button."],
+  ["moral-clarity", "A late paycheck is a loan your cook never agreed to give you."],
+  ["imperative", "Close the kitchen. Kill the lights. Be home by midnight."],
+  ["dry-wit", "Every great restaurant has a secret recipe. Yours shouldn't be the overtime formula."],
+  ["self-aware-oddball", "This is where we'd usually say synergy. We sell payroll. Here is a drawing of a shrimp."],
+  ["absurdist", "Somewhere in your back office, a spreadsheet has tasted blood."],
+  ["cheeky-mascot", "it's thursday. you know what you haven't done."],
+  ["crisp-technologist", "Add your team. Approve hours. Pay everyone."],
+  ["luxury", "Friday, settled."],
+] as const).map(([voice, text], i) => ({ number: i + 1, voice, text }));

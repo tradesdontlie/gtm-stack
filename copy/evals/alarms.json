@@ -1,0 +1,134 @@
+{
+  "samples": 168,
+  "words": 32875,
+  "entries": {
+    "d-asked-and-answered": {
+      "pattern": "7a676207c795",
+      "alarms": 0
+    },
+    "d-bare-superlative": {
+      "pattern": "318f6db41afd",
+      "alarms": 2
+    },
+    "d-borrowed-authority": {
+      "pattern": "65f42a4f201d",
+      "alarms": 0
+    },
+    "d-canned-opener": {
+      "pattern": "23850e8138c3",
+      "alarms": 1
+    },
+    "d-comes-in": {
+      "pattern": "f7afda2ab337",
+      "alarms": 0
+    },
+    "d-comparative-triple": {
+      "pattern": "4ff4814e6566",
+      "alarms": 0
+    },
+    "d-decorative-emoji": {
+      "pattern": "e84f1b0a2769",
+      "alarms": 1
+    },
+    "d-false-range": {
+      "pattern": "462cf9c0fdb5",
+      "alarms": 0
+    },
+    "d-false-urgency": {
+      "pattern": "4ced0690324b",
+      "alarms": 0
+    },
+    "d-fast-paced-world": {
+      "pattern": "421ea501a1f9",
+      "alarms": 0
+    },
+    "d-faux-candid-opener": {
+      "pattern": "7c0b70b7c344",
+      "alarms": 1
+    },
+    "d-focus-on-what-matters": {
+      "pattern": "b1c75503c4c3",
+      "alarms": 0
+    },
+    "d-grand-adjective": {
+      "pattern": "aa411a9f6c68",
+      "alarms": 7
+    },
+    "d-hollow-intensifier": {
+      "pattern": "64449080a4c5",
+      "alarms": 16
+    },
+    "d-imagine-opener": {
+      "pattern": "dfa1c7d84870",
+      "alarms": 0
+    },
+    "d-journey": {
+      "pattern": "a5fbcb3e154c",
+      "alarms": 0
+    },
+    "d-living-object": {
+      "pattern": "6966ddeb609d",
+      "alarms": 2
+    },
+    "d-long-dash": {
+      "pattern": "8d72a791cf93",
+      "alarms": 4
+    },
+    "d-machine-vocabulary": {
+      "pattern": "0fc8337e63f4",
+      "alarms": 9
+    },
+    "d-negation-pivot": {
+      "pattern": "991e0a02ed4a",
+      "alarms": 1
+    },
+    "d-next-level": {
+      "pattern": "4f4e567c481b",
+      "alarms": 0
+    },
+    "d-no-no-just": {
+      "pattern": "940a99d82abe",
+      "alarms": 0
+    },
+    "d-one-stop-shop": {
+      "pattern": "fb28ba4d98a9",
+      "alarms": 0
+    },
+    "d-participle-tail": {
+      "pattern": "5c52499e66e3",
+      "alarms": 2
+    },
+    "d-peace-of-mind": {
+      "pattern": "c787ba9e5299",
+      "alarms": 1
+    },
+    "d-simple-yet-powerful": {
+      "pattern": "c71867fe7471",
+      "alarms": 0
+    },
+    "d-staccato-triad": {
+      "pattern": "d734aaf28e89",
+      "alarms": 5
+    },
+    "d-stacked-exclamation": {
+      "pattern": "be53bde60235",
+      "alarms": 3
+    },
+    "d-sweeping-universal": {
+      "pattern": "d66b34339ed7",
+      "alarms": 0
+    },
+    "d-teaser": {
+      "pattern": "ae753d08f2f4",
+      "alarms": 0
+    },
+    "d-vague-benefit": {
+      "pattern": "070cf97419f5",
+      "alarms": 0
+    },
+    "d-whether-you": {
+      "pattern": "3d3b16591105",
+      "alarms": 1
+    }
+  }
+}

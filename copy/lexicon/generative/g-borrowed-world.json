@@ -1,0 +1,31 @@
+{
+  "id": "g-borrowed-world",
+  "half": "generative",
+  "kind": "rhetorical device",
+  "name": "Borrowed world",
+  "definition": "Treats the subject by the rules of another world and never leaves it.",
+  "example": "Somewhere in your back office, a spreadsheet has tasted blood.",
+  "counterexample": "Payroll can be a beast, a jungle and a storm.",
+  "permitted": [
+    {
+      "voice": "absurdist",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "self-aware-oddball",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "dry-wit",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    }
+  ],
+  "severity": "minor",
+  "use": "One world for the whole text. The offer and the price stay literal.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

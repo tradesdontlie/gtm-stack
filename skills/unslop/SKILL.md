@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: "Cut AI tells from any writing. Use on every customer-facing draft and on your own replies."
+description: "Cut AI tells from your own replies, briefs and internal notes. Copy for customers goes through copy-mode."
 disable-model-invocation: true
 ---
 
@@ -39,11 +39,4 @@ Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 32. No metaphor, aphorism, personified code, or figurative verb where a literal phrase exists.
 33. Write whole sentences with their articles and verbs. Spell out arrows and abbreviations.
 
-## In customer-facing copy
-
-34. No claim that would fit any product. "Save time and money" says nothing.
-35. No false urgency, no invented scarcity, no fake question from a fake customer.
-36. Use the buyer's own words from the captured sources before ours.
-37. Keep the claim markers, `{claim:c-id}`, next to the sentence they support. The export removes them.
-
-<!-- Rules 3 to 33 are pstack `unslop`, unchanged, MIT, Copyright (c) 2026 Lauren Tan. Rules 34 to 37 are added. -->
+<!-- Rules 3 to 33 are pstack `unslop`, unchanged, MIT, Copyright (c) 2026 Lauren Tan. -->

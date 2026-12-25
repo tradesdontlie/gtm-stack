@@ -1,0 +1,32 @@
+{
+  "id": "answer",
+  "name": "Answer",
+  "summary": "Helps one person who asked, in front of everybody who reads along.",
+  "channels": [
+    "comment"
+  ],
+  "awareness": [
+    "problem",
+    "solution",
+    "product"
+  ],
+  "actions": [
+    "answer"
+  ],
+  "voices": [
+    "friendly-translator",
+    "natural-speech",
+    "expert-explainer"
+  ],
+  "structure": [
+    "The answer itself, in the first sentence",
+    "How to do it, so that it helps also without the product",
+    "Who is writing, at the point where the product comes up",
+    "The end, as soon as the question is answered. No closing line for effect"
+  ],
+  "words": {
+    "min": 15,
+    "max": 150
+  },
+  "grade": 7
+}

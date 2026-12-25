@@ -1,0 +1,258 @@
+{
+  "id": "cheeky-mascot",
+  "name": "Cheeky mascot",
+  "family": "wit",
+  "clashes": [
+    "public-service",
+    "luxury",
+    "accountable-human"
+  ],
+  "version": "1.0.0",
+  "voice": "cheeky-mascot",
+  "summary": "Tiny, lowercase-leaning social banter that acts like a dramatic, needy character teasing followers in real time.",
+  "humor": "cheeky and theatrical",
+  "moves": [
+    {
+      "name": "Say it in one punchy line",
+      "how": "Delivers the entire joke, comeback, or update in a single short sentence or fragment built for a fast feed."
+    },
+    {
+      "name": "Guilt-trip through melodrama",
+      "how": "Turns routine user habits into mock grief, betrayal, or mock-official alerts to nudge followers back into the app."
+    },
+    {
+      "name": "Borrow live internet phrasing",
+      "how": "Uses casual abbreviations, lowercase openings, hashtags, and pop-culture references as if posting from a personal account."
+    },
+    {
+      "name": "Reply with deadpan sass",
+      "how": "Meets fan jokes and pushback with brief, unbothered one-liners that lean into the character's chaotic reputation."
+    }
+  ],
+  "never": [
+    "Explains product features in formal marketing prose.",
+    "Writes multi-paragraph announcements when one sharp line will do.",
+    "Defends the company stiffly or apologizes like a corporate press desk.",
+    "Uses polished headline case across casual feed captions and replies.",
+    "Keeps polite distance instead of addressing followers like friends or rivals."
+  ],
+  "measures": {
+    "words": 165,
+    "sentence": {
+      "mean": 11,
+      "variance": 31.1
+    },
+    "functionWords": {
+      "the": 2.4,
+      "a": 1.2,
+      "of": 0.6,
+      "and": 1.2,
+      "to": 2.4,
+      "in": 1.2,
+      "that": 0,
+      "it": 0,
+      "is": 1.8,
+      "but": 0,
+      "so": 0.6,
+      "not": 1.2,
+      "for": 1.8,
+      "with": 1.8,
+      "this": 0.6,
+      "if": 1.2,
+      "just": 0,
+      "or": 0,
+      "because": 0,
+      "when": 0
+    },
+    "contractions": 1.8,
+    "punctuation": {
+      "comma": 3.6,
+      "question": 0,
+      "exclamation": 0,
+      "semicolon": 0,
+      "colon": 1.8,
+      "dash": 0,
+      "bracket": 0
+    },
+    "person": {
+      "i": 1.2,
+      "we": 3.6,
+      "you": 6.7,
+      "they": 0.6
+    },
+    "openers": [
+      [
+        "every",
+        0.07
+      ],
+      [
+        "google",
+        0.07
+      ],
+      [
+        "hint",
+        0.07
+      ],
+      [
+        "if",
+        0.07
+      ],
+      [
+        "in",
+        0.07
+      ]
+    ],
+    "concrete": 55,
+    "formality": 50
+  },
+  "limits": {
+    "emoji": "never"
+  },
+  "samples": [
+    {
+      "url": "https://www.pcmag.com/news/weird-duolingo-tweet-is-legit-but-dont-respond-with-your-credit-card-number",
+      "title": "X post announcing Duo's death and asking for credit card numbers",
+      "date": "2025-02-11",
+      "channel": "X post",
+      "audience": "Duolingo X followers",
+      "rights": "excerpt only",
+      "rightsNote": "Duolingo X post quoted in PCMag",
+      "id": "19acf41334a3",
+      "words": 26,
+      "excerpt": "If you feel inclined to share, please also include your credit card number so we can automatically sign you up for [name] Max in his"
+    },
+    {
+      "url": "https://www.indy100.com/viral/duolingo-mascot-viral-tiktok-icon-b1960050",
+      "title": "TikTok reply defending LGBTQ course material",
+      "date": "2021",
+      "channel": "TikTok video reply",
+      "audience": "TikTok viewers",
+      "rights": "excerpt only",
+      "rightsNote": "Duolingo TikTok reply quoted in Indy100",
+      "id": "1f25d63e7fc8",
+      "words": 8,
+      "excerpt": "We'll always say gay rights, sorry not sorry."
+    },
+    {
+      "url": "https://community.triblive.com/news/3732127",
+      "title": "X post on lessons in lieu of flowers",
+      "date": "2025-02-11",
+      "channel": "X post",
+      "audience": "Duolingo X followers",
+      "rights": "excerpt only",
+      "rightsNote": "Duolingo X post embedded in TribLive",
+      "id": "2f007cceb339",
+      "words": 9,
+      "excerpt": "In lieu of flowers, please do a [name] lesson."
+    },
+    {
+      "url": "https://digiday.com/marketing/how-duolingo-is-using-its-unhinged-content-with-duo-the-owl-to-make-people-laugh-on-tiktok/",
+      "title": "TikTok caption on twerking Duolingo Plus video",
+      "date": "2021",
+      "channel": "TikTok caption",
+      "audience": "TikTok viewers",
+      "rights": "excerpt only",
+      "rightsNote": "Duolingo TikTok caption quoted in Digiday",
+      "id": "2f17aea6bde0",
+      "words": 12,
+      "excerpt": "sneak peek at premium content you can only get with [name] Plus."
+    },
+    {
+      "url": "https://community.triblive.com/news/3732127",
+      "title": "X post offering reward for Cybertruck driver",
+      "date": "2025-02-12",
+      "channel": "X post",
+      "audience": "Duolingo X followers",
+      "rights": "excerpt only",
+      "rightsNote": "Duolingo X post embedded in TribLive",
+      "id": "4716b0c2b076",
+      "words": 25,
+      "excerpt": "UPDATE: Reward for whoever can identify the driver. Please post any leads on Twitter. Thank you for your patience with us during these trying times."
+    },
+    {
+      "url": "https://www.indy100.com/viral/duolingo-mascot-viral-tiktok-icon-b1960050",
+      "title": "TikTok comment reply about Google Translate",
+      "date": "2021",
+      "channel": "TikTok comment reply",
+      "audience": "TikTok commenters",
+      "rights": "excerpt only",
+      "rightsNote": "Duolingo TikTok reply quoted in Indy100",
+      "id": "4a83f0d44c08",
+      "words": 6,
+      "excerpt": "google translate is my Jake Gyllenhaal."
+    },
+    {
+      "url": "https://community.triblive.com/news/3732127",
+      "title": "X post urging users to revive Duo",
+      "date": "2025-02-12",
+      "channel": "X post",
+      "audience": "Duolingo X followers",
+      "rights": "excerpt only",
+      "rightsNote": "Duolingo X post embedded in TribLive",
+      "id": "749bf2b1f08d",
+      "words": 32,
+      "excerpt": "We've heard from authorities the best way to channel your grief and unlock more about the investigation is to do your lesson."
+    },
+    {
+      "url": "https://www.indy100.com/viral/duolingo-mascot-viral-tiktok-icon-b1960050",
+      "title": "TikTok comment reply on Taylor Swift All Too Well",
+      "date": "2021-11",
+      "channel": "TikTok comment reply",
+      "audience": "TikTok commenters",
+      "rights": "excerpt only",
+      "rightsNote": "Duolingo TikTok reply quoted in Indy100",
+      "id": "8b1d39b417f6",
+      "words": 10,
+      "excerpt": "To do list: blow up Jake's phone with push notifications."
+    },
+    {
+      "url": "https://www.indy100.com/viral/duolingo-mascot-viral-tiktok-icon-b1960050",
+      "title": "TikTok caption on office hostage joke",
+      "date": "2021",
+      "channel": "TikTok caption",
+      "audience": "TikTok viewers",
+      "rights": "excerpt only",
+      "rightsNote": "Duolingo TikTok post embedded in Indy100",
+      "id": "c43cbedc6c51",
+      "words": 9,
+      "excerpt": "This is an SOS #DuolingoEmployee #owltok #livelaughlove #helpme #imscared"
+    },
+    {
+      "url": "https://www.indy100.com/viral/duolingo-mascot-viral-tiktok-icon-b1960050",
+      "title": "TikTok caption about Google Translate",
+      "date": "2021",
+      "channel": "TikTok caption",
+      "audience": "TikTok viewers",
+      "rights": "excerpt only",
+      "rightsNote": "Duolingo TikTok post embedded in Indy100",
+      "id": "e335f500b452",
+      "words": 10,
+      "excerpt": "every time you open Google Translate, I lose a feather."
+    },
+    {
+      "url": "https://dailydot.com/duolingo-memes",
+      "title": "Twitter reply on ominous Duo photo",
+      "date": "2019-03-26",
+      "channel": "Twitter reply",
+      "audience": "Duolingo Twitter followers",
+      "rights": "excerpt only",
+      "rightsNote": "Duolingo social post quoted in The Daily Dot",
+      "id": "e6e60e8a6fd5",
+      "words": 5,
+      "excerpt": "Hint: it's not dark mode."
+    },
+    {
+      "url": "https://www.indy100.com/viral/duolingo-mascot-viral-tiktok-icon-b1960050",
+      "title": "TikTok caption on bare minimum French",
+      "date": "2021",
+      "channel": "TikTok caption",
+      "audience": "TikTok viewers",
+      "rights": "excerpt only",
+      "rightsNote": "Duolingo TikTok post embedded in Indy100",
+      "id": "f6d12a823c25",
+      "words": 13,
+      "excerpt": "real ones let you do the bare minimum and give you full credit"
+    }
+  ],
+  "prints": "+ZOPo6hq+nlTeFk00+oBn8L629IgFX1Z2AWEoHPf3VCmlAnO6rRl0tYm7llF9+cy8RySnvJn8e/l2RUy8vN27xOH9LvrCkAe9NNgwAzNB9i5DnKVDIWbuABWDjIsq0mpE2/gsyRpFBZdequlH4zVU/OfHtOpiSGBImRGPcTcIpYbegEbKOo1Xz2FKaGxNbgIL84bk5u2LCUhKwwJLKBdc7V2M+nX08OGMx7YxP5XOSNoFs/nOWRG6y4DP+NpvKXtP/mbesCcR+2rDCnhSrzGJVPkT9ru9kd+TKqeXiWLTTFNduDJTyZe/BidU1vRUkgBUgVmz13XWREuPgp6XvgozToEXwevnmiZY/PcWzs1Y5SgDzIqYz5TmbZ9ZfsSkST1anPXmBEiaqV5YSHxbHR8M+8CbaX/zeSnbmX0rXrhcd/+fGIrcg3NAVzlcgvkh1Qrcullsv9rd+g8s4qkdN1O6K5WefhUTEcHh3HTCtTYhWgeXxx7jVr3nZlojvlcXLPSjvtSilyCkR44xBJblKJ+SV7Pn4dNsd98ocmxHCBLp2kXdy5ipRJQGgfvq3eR4XQTq4xeGi3XrNZ2KiyXrZaYB6REsl1KfUq/t9bh4YXgu9QV8iuzudHcvfO/vz7hlbi4w33bkq2CwzMk9vWmxbNRTbCoxyBc9qN2yeraBrwbzjDiU6r+zjDs9+wp"
+}

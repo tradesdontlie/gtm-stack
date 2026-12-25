@@ -1,0 +1,20 @@
+{
+  "id": "d-one-stop-shop",
+  "half": "diagnostic",
+  "kind": "cliche",
+  "name": "Everything in one place",
+  "definition": "Claims to do everything.",
+  "example": "The all-in-one solution for busy owners.",
+  "counterexample": "Hours, tips and tax run in the same screen.",
+  "permitted": [],
+  "severity": "major",
+  "detect": {
+    "type": "regex",
+    "pattern": "\\b(?:all-in-one|one-stop[- ]shop|end-to-end solution|everything you need(?: to [^.!?]{1,40})?,? (?:all )?in one place|got you covered|look no further)\\b"
+  },
+  "blocks": true,
+  "fix": "Name the two or three things it does.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

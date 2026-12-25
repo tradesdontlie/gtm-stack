@@ -1,0 +1,217 @@
+{
+  "id": "public-service",
+  "name": "Public service",
+  "family": "authority",
+  "clashes": [
+    "dry-wit",
+    "self-aware-oddball",
+    "absurdist",
+    "cheeky-mascot"
+  ],
+  "version": "1.0.0",
+  "voice": "public-service",
+  "summary": "Calm official instructions that say what you must do, by when, and what happens next.",
+  "humor": "none",
+  "moves": [
+    {
+      "name": "Action or rule first",
+      "how": "Opens with what to do, what it costs or who is covered, and puts background later or leaves it out."
+    },
+    {
+      "name": "If, then",
+      "how": "Splits cases with a short condition, so readers find their own case and skip the rest."
+    },
+    {
+      "name": "Must, can, cannot",
+      "how": "Uses a fixed word for a duty, a choice and a ban, so the force of each line is clear."
+    },
+    {
+      "name": "Limits in numbers",
+      "how": "Gives the deadline, fee or amount as a figure, with the exception right beside it."
+    },
+    {
+      "name": "What happens next",
+      "how": "Says who will act, how long it takes and whom to contact if it goes wrong."
+    }
+  ],
+  "never": [
+    "Uses an adjective of praise.",
+    "Says we or I.",
+    "Asks a question or uses an exclamation mark.",
+    "Jokes, consoles or cheers the reader on.",
+    "Explains the reason for a rule at length."
+  ],
+  "measures": {
+    "words": 1726,
+    "sentence": {
+      "mean": 21.3,
+      "variance": 240.2
+    },
+    "functionWords": {
+      "the": 5.9,
+      "a": 2.2,
+      "of": 1.2,
+      "and": 1.7,
+      "to": 2.8,
+      "in": 1.2,
+      "that": 0.3,
+      "it": 0.7,
+      "is": 0.9,
+      "but": 0.1,
+      "so": 0,
+      "not": 1.1,
+      "for": 1.6,
+      "with": 0.3,
+      "this": 0.5,
+      "if": 1.9,
+      "just": 0.1,
+      "or": 1.4,
+      "because": 0.2,
+      "when": 0.2
+    },
+    "contractions": 1.1,
+    "punctuation": {
+      "comma": 1.9,
+      "question": 0,
+      "exclamation": 0,
+      "semicolon": 0,
+      "colon": 0.7,
+      "dash": 0.3,
+      "bracket": 0.5
+    },
+    "person": {
+      "i": 0,
+      "we": 0,
+      "you": 10,
+      "they": 0.8
+    },
+    "openers": [
+      [
+        "you",
+        0.17
+      ],
+      [
+        "if",
+        0.16
+      ],
+      [
+        "the",
+        0.1
+      ],
+      [
+        "check",
+        0.06
+      ],
+      [
+        "there",
+        0.04
+      ]
+    ],
+    "concrete": 30.3,
+    "formality": 58
+  },
+  "limits": {
+    "exclamation": "never",
+    "question": "never",
+    "emoji": "never"
+  },
+  "samples": [
+    {
+      "url": "https://www.gov.uk/renew-adult-passport",
+      "title": "Renew or replace your adult passport: overview",
+      "date": "2026",
+      "channel": "guidance page",
+      "audience": "adults with a UK passport",
+      "rights": "open licence",
+      "rightsNote": "Open Government Licence v3.0, Crown copyright",
+      "id": "06f08bdd7fad",
+      "words": 198,
+      "excerpt": "It costs £102 to renew or replace your passport if you apply online or £115.50 if you fill in a paper form. You must be aged 16 or over (or turning 16 in the next 3 weeks) to get an adult passport. There's a different process to get a passport for a child."
+    },
+    {
+      "url": "https://www.gov.uk/after-a-death",
+      "title": "What to do after someone dies: register the death",
+      "date": "2026",
+      "channel": "guidance page",
+      "audience": "people in the UK dealing with a death",
+      "rights": "open licence",
+      "rightsNote": "Open Government Licence v3.0, Crown copyright",
+      "id": "12c10683cdea",
+      "words": 191,
+      "excerpt": "After someone dies, their doctor must confirm the death before contacting the medical examiner. This can take a few days. A medical examiner will then check the cause of death to make sure it's accurate. They will be a senior doctor and they will not have been involved in the care of the person who has died."
+    },
+    {
+      "url": "https://www.gov.uk/overtime-your-rights",
+      "title": "Overtime: your rights: overview",
+      "date": "2026",
+      "channel": "guidance page",
+      "audience": "workers in the UK",
+      "rights": "open licence",
+      "rightsNote": "Open Government Licence v3.0, Crown copyright",
+      "id": "2b24fcfcc612",
+      "words": 86,
+      "excerpt": "If you have normal working hours, overtime usually means any time you work beyond these hours. Normal working hours are the hours fixed by your employment contract. Overtime pay Employers do not have to pay workers for overtime. However, your average pay for the total hours you work must not fall below the National Minimum Wage."
+    },
+    {
+      "url": "https://www.gov.uk/vehicle-tax-refund",
+      "title": "Cancel your vehicle tax and get a refund",
+      "date": "2026",
+      "channel": "guidance page",
+      "audience": "vehicle owners in the UK",
+      "rights": "open licence",
+      "rightsNote": "Open Government Licence v3.0, Crown copyright",
+      "id": "4a05356e3547",
+      "words": 273,
+      "excerpt": "You must tell DVLA that your vehicle has been: sold or transferred to someone else taken off the road, for example you're keeping it in a garage - this is called a Statutory Off Road Notification (SORN) written off by your insurance company scrapped at a vehicle scrapyard stolen - you'll have to apply for a refund separately exported out"
+    },
+    {
+      "url": "https://www.gov.uk/register-birth",
+      "title": "Register a birth: overview",
+      "date": "2026",
+      "channel": "guidance page",
+      "audience": "new parents in the UK",
+      "rights": "open licence",
+      "rightsNote": "Open Government Licence v3.0, Crown copyright",
+      "id": "7b336e3c5085",
+      "words": 249,
+      "excerpt": "All births in England, Wales and Northern Ireland must be registered within 42 days of the child being born. You should do this at the local register office for the area where the baby was born or at the hospital before the mother leaves. The hospital will tell you if you can register the birth there."
+    },
+    {
+      "url": "https://www.gov.uk/report-driving-medical-condition",
+      "title": "Check if a health condition affects your driving: overview",
+      "date": "2026",
+      "channel": "guidance page",
+      "audience": "drivers in the UK with a medical condition",
+      "rights": "open licence",
+      "rightsNote": "Open Government Licence v3.0, Crown copyright",
+      "id": "883e9bc51bd3",
+      "words": 187,
+      "excerpt": "You need to tell DVLA about some medical conditions as they can affect your driving. You can be fined up to £1,000 if you do not tell DVLA about a medical condition that affects your driving. You can voluntarily give up your licence."
+    },
+    {
+      "url": "https://www.gov.uk/hand-luggage-restrictions",
+      "title": "Hand luggage restrictions at UK airports: overview",
+      "date": "2026",
+      "channel": "guidance page",
+      "audience": "air travellers leaving the UK",
+      "rights": "open licence",
+      "rightsNote": "Open Government Licence v3.0, Crown copyright",
+      "id": "989bde49cb37",
+      "words": 277,
+      "excerpt": "Check with your airline how many and what size bags you can take on the plane with you. Check the rules for electronic items and devices you're allowed to take on a flight before you travel - there are different rules depending on which country you are travelling to or from."
+    },
+    {
+      "url": "https://www.gov.uk/council-tax-appeals",
+      "title": "Appeal a Council Tax bill or fine: appeal a bill",
+      "date": "2026",
+      "channel": "guidance page",
+      "audience": "people in the UK who pay Council Tax",
+      "rights": "open licence",
+      "rightsNote": "Open Government Licence v3.0, Crown copyright",
+      "id": "b41ecdce4ac1",
+      "words": 265,
+      "excerpt": "Tell your council immediately if you think: your home should not be charged Council Tax the bills are being sent to the wrong person for your home the amount being charged is wrong the council has not reduced the bill even though you think you should be getting a discount or exemption You cannot appeal just because you think your"
+    }
+  ],
+  "prints": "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"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "g-admitted-flaw",
+  "half": "generative",
+  "kind": "rhetorical device",
+  "name": "Admitted flaw",
+  "definition": "Says the weak point first, so that the strong one is believed.",
+  "example": "It files state tax in 41 states. Check yours before you sign up.",
+  "counterexample": "Nobody is perfect, but we come close.",
+  "permitted": [
+    {
+      "voice": "deadpan-honesty",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "accountable-human",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "opinionated-builder",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "expert-explainer",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    }
+  ],
+  "severity": "minor",
+  "use": "Admit a real limit from the facts, and say what the reader should do about it.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

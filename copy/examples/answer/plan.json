@@ -1,0 +1,56 @@
+{
+  "reader": "The person who runs the office of a small four-school district, reading replies in a forum after a morning with three teachers out and 14 calls before anybody picked up, with no budget for a big system.",
+  "promise": "You can stop calling down the list one by one: text every qualified substitute at once, give the job to the first yes, and tell the others it is filled.",
+  "proof": [
+    "F1",
+    "F2",
+    "F5"
+  ],
+  "criteria": [
+    "Does the first sentence tell the asker what to do instead of calling substitutes one at a time?",
+    "Could an office with only a phone and its existing substitute list carry out the steps tomorrow morning without buying anything?",
+    "Does the text say how to settle who gets the job when several substitutes answer, and what to tell the rest?",
+    "Does the writer state their connection to Rollcall at the point where the product is first mentioned?"
+  ],
+  "angles": [
+    {
+      "idea": "The writer's own way in",
+      "chance": 1
+    },
+    {
+      "idea": "Swap the call chain for one group message: text everyone qualified at once, first yes gets the job, tell the rest it is filled.",
+      "chance": 0.42
+    },
+    {
+      "idea": "Lead with the pilot: 9 districts went from 51% to 83% of absences filled before 6 a.m., then explain what changed.",
+      "chance": 0.2
+    },
+    {
+      "idea": "Start from the list on the fridge: keep it, but turn it into a phone contact group sorted by what each person may teach.",
+      "chance": 0.12
+    },
+    {
+      "idea": "Hand over three ready-to-copy texts: the request, the confirmation to the first yes, and the job-is-filled note to everyone else.",
+      "chance": 0.09
+    },
+    {
+      "idea": "Focus on the forgotten second message: telling the others the job is filled, so nobody is left wondering or turns up for nothing.",
+      "chance": 0.04
+    },
+    {
+      "idea": "Treat three absences as three separate jobs: label each text by school and class so one yes cannot be mistaken for another.",
+      "chance": 0.05
+    },
+    {
+      "idea": "Look at it from the substitute's side: a text can be answered with one word, and there is nothing to install.",
+      "chance": 0.06
+    },
+    {
+      "idea": "Give a do-it-yourself test: log calls made and time filled for two weeks, then decide whether any software is worth asking about.",
+      "chance": 0.03
+    }
+  ],
+  "style": "answer",
+  "voice": "friendly-translator",
+  "why": "A tired office colleague in a forum that rejects advertising is best served by a warm peer who gives the steps in everyday words and is open about who is writing."
+}

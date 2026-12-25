@@ -1,0 +1,20 @@
+{
+  "id": "d-borrowed-authority",
+  "half": "diagnostic",
+  "kind": "unsupported claim type",
+  "name": "Borrowed authority",
+  "definition": "Leans on experts, studies, customers or an office without naming one.",
+  "example": "Experts agree that manual payroll costs more.",
+  "counterexample": "The IRS lists the penalty in Notice 746.",
+  "permitted": [],
+  "severity": "blocker",
+  "detect": {
+    "type": "regex",
+    "pattern": "\\b(?:experts|studies|research|science|doctors|industry leaders|analysts) (?:agree|say|show|shows|prove|proves|believe|recommend)\\b|\\b(?:trusted|loved|used|chosen|preferred) by (?:thousands|millions|hundreds|leading|top|the world's|(?:teams|businesses|owners|people) (?:everywhere|worldwide|like you))|\\b(?:irs|fda|sec|government|doctor|expert|bank|state)[- ](?:approved|recommended|endorsed|certified)\\b"
+  },
+  "blocks": true,
+  "fix": "Name the source and link it, or cut the line.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "pstack unslop rule 5, MIT, Copyright (c) 2026 Lauren Tan"
+}

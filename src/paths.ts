@@ -1,9 +1,23 @@
-import { lstatSync, readlinkSync, realpathSync } from "node:fs";
+import { existsSync, lstatSync, readFileSync, readlinkSync, realpathSync } from "node:fs";
 import { homedir, hostname, networkInterfaces } from "node:os";
 import { dirname, isAbsolute, join, parse, relative, resolve, sep } from "node:path";
 
-/** Marks a folder in which a launch is being worked on. The hook refuses outward actions while it exists. */
+/** Marks a folder in which a launch is being worked on. `signedUntil` stands in it from the owner's signature on. */
 export const RUN_FILE = ".gtm-run.json";
+/** In an open run the hook refuses outward actions. In a signed one it asks the owner, until the approval runs out. */
+export type RunState = "open" | "signed";
+/** The run of a folder. A file that does not say clearly that it is signed belongs to an open run. */
+export function runIn(folder: string): RunState | null {
+  const file = join(folder, RUN_FILE);
+  if (!existsSync(file)) return null;
+  try {
+    const { signedUntil } = JSON.parse(readFileSync(file, "utf8")) as { signedUntil?: unknown };
+    const until = typeof signedUntil === "string" ? Date.parse(signedUntil) : NaN;
+    return Number.isNaN(until) ? "open" : until > Date.now() ? "signed" : null;
+  } catch {
+    return "open";
+  }
+}
 export const PRIVATE_FOLDER = ".gtm-stack";
 /** Names the files of the plugin that only the owner changes. */
 export const LIST_FILE = "protected.json";

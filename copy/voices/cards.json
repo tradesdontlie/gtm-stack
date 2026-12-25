@@ -1,0 +1,22 @@
+[
+  { "id": "factual-authority", "name": "Factual authority", "family": "authority", "clashes": ["absurdist", "cheeky-mascot"], "names": ["Ogilvy", "Rolls-Royce", "Rolls Royce", "Silver Cloud", "Mercedes", "Mercedes-Benz", "Hathaway", "Schweppes", "Shell", "KLM"] },
+  { "id": "reason-why", "name": "Reason-why", "family": "authority", "clashes": ["absurdist", "luxury"], "names": ["Hopkins", "Schlitz", "Pepsodent", "Van Camp's", "Van Camp", "Palmolive", "Quaker", "Goodyear", "Liquozone", "Bissell"] },
+  { "id": "expert-explainer", "name": "Expert explainer", "family": "authority", "clashes": ["absurdist", "cheeky-mascot"], "names": ["Wirecutter", "New York Times"] },
+  { "id": "public-service", "name": "Public service", "family": "authority", "clashes": ["dry-wit", "self-aware-oddball", "absurdist", "cheeky-mascot"], "names": ["GOV.UK", "HMRC", "Acas"] },
+  { "id": "friendly-translator", "name": "Friendly translator", "family": "warmth", "clashes": ["luxury"], "names": ["Mailchimp", "Freddie", "Intuit"] },
+  { "id": "accountable-human", "name": "Accountable human", "family": "warmth", "clashes": ["absurdist", "cheeky-mascot"], "names": ["Monzo", "Mondo"] },
+  { "id": "kitchen-table-letter", "name": "Kitchen-table letter", "family": "warmth", "clashes": ["luxury"], "names": ["Halbert", "Boron", "Gary"] },
+  { "id": "peer-note", "name": "Peer note", "family": "warmth", "clashes": ["absurdist", "luxury"], "names": [], "gap": "Its samples are stand-ins. The brief names the owner's own sent emails as the source." },
+  { "id": "story-lead", "name": "Story lead", "family": "narrative", "clashes": ["cheeky-mascot"], "names": ["Caples", "U.S. School of Music", "Steinway"] },
+  { "id": "natural-speech", "name": "Natural speech", "family": "narrative", "clashes": ["luxury", "public-service"], "names": [] },
+  { "id": "deadpan-honesty", "name": "Deadpan honesty", "family": "conviction", "clashes": [], "names": ["Volkswagen", "Volkswagens", "VW", "VWs", "Beetle"] },
+  { "id": "opinionated-builder", "name": "Opinionated builder", "family": "conviction", "clashes": ["luxury"], "names": ["37signals", "Basecamp", "HEY", "Fizzy", "Once", "Campfire", "Getting Real", "Signal v. Noise"] },
+  { "id": "moral-clarity", "name": "Moral clarity", "family": "conviction", "clashes": ["absurdist", "cheeky-mascot"], "names": ["Patagonia", "Chouinard", "Worn Wear"] },
+  { "id": "imperative", "name": "Imperative", "family": "conviction", "clashes": [], "names": ["Nike", "Just do it"] },
+  { "id": "dry-wit", "name": "Dry wit", "family": "wit", "clashes": ["public-service"], "names": ["The Economist", "Economist"] },
+  { "id": "self-aware-oddball", "name": "Self-aware oddball", "family": "wit", "clashes": ["public-service", "luxury"], "names": ["Oatly"] },
+  { "id": "absurdist", "name": "Absurdist", "family": "wit", "clashes": ["public-service", "accountable-human", "moral-clarity", "luxury"], "names": ["Liquid Death"] },
+  { "id": "cheeky-mascot", "name": "Cheeky mascot", "family": "wit", "clashes": ["public-service", "luxury", "accountable-human"], "names": ["Duolingo", "Duo"] },
+  { "id": "crisp-technologist", "name": "Crisp technologist", "family": "restraint", "clashes": ["self-aware-oddball"], "names": ["Microsoft", "Windows", "Teams", "OneDrive", "Outlook", "Copilot"] },
+  { "id": "luxury", "name": "Luxury", "family": "restraint", "clashes": ["self-aware-oddball", "absurdist", "cheeky-mascot", "kitchen-table-letter", "natural-speech"], "names": ["Aesop"] }
+]

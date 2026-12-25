@@ -1,0 +1,59 @@
+{
+  "reader": "The person in a small school district who phones substitutes at 5:30 in the morning, opening an email from a company they have never heard of, probably after another morning of working down the call list (the exact time they open it is unknown).",
+  "promise": "When a teacher reports an absence, every qualified substitute gets a text at once and the first yes gets the job, so you no longer have to call down a list one by one.",
+  "proof": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5"
+  ],
+  "criteria": [
+    "Does the opening describe the early-morning task of phoning substitutes one at a time, before Rollcall is named?",
+    "Can a reader who has never heard of Rollcall say after one reading what happens between a teacher reporting an absence and a substitute getting the job?",
+    "Does the text give the 83% pilot result together with the 51% before it, the 6 a.m. cutoff and the 9 districts?",
+    "Is the only request to reply with the number of open absences last week?",
+    "Does the text say why that number is being asked for, without promising a result for this reader's district?"
+  ],
+  "angles": [
+    {
+      "idea": "The writer's own way in",
+      "chance": 1
+    },
+    {
+      "idea": "Open on the 5:30 a.m. phone calls, then show one text reaching every qualified substitute at once.",
+      "chance": 0.34
+    },
+    {
+      "idea": "Lead with the pilot: the same 9 districts went from 51% to 83% of absences filled before 6 a.m.",
+      "chance": 0.22
+    },
+    {
+      "idea": "Start from the list on the fridge: keep the same substitutes, but reach all the qualified ones at once instead of from the top down.",
+      "chance": 0.14
+    },
+    {
+      "idea": "Contrast two clocks: a yes that comes at 7:15 by phone, and most pilot absences filled before 6.",
+      "chance": 0.11
+    },
+    {
+      "idea": "Take the substitute's side: a text to answer yes to, nothing to install, and a clear message when the job is already filled.",
+      "chance": 0.07
+    },
+    {
+      "idea": "Make last week's open absences the whole subject: one number the reader can count, and a plain reason for asking.",
+      "chance": 0.06
+    },
+    {
+      "idea": "Follow a single absence step by step, from the teacher's report to the first yes to the message telling the others it is filled.",
+      "chance": 0.04
+    },
+    {
+      "idea": "Be candid about the 17% the pilot districts did not fill before 6 a.m., so a stranger has reason to believe the 83%.",
+      "chance": 0.02
+    }
+  ],
+  "style": "sales-email",
+  "voice": "peer-note",
+  "why": "A first email from a stranger to a busy person has to make one point and ask for one small thing, which is exactly what a peer note does, while a kitchen-table letter assumes trust that does not exist yet."
+}

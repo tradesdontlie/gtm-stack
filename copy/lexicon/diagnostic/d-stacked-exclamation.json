@@ -1,0 +1,32 @@
+{
+  "id": "d-stacked-exclamation",
+  "half": "diagnostic",
+  "kind": "slop pattern",
+  "name": "Stacked exclamation marks",
+  "definition": "More than one exclamation mark in a text.",
+  "example": "Start today! It's free!",
+  "counterexample": "It's free, and it stays free!",
+  "permitted": [
+    {
+      "voice": "natural-speech",
+      "max": 1,
+      "why": "People are loud."
+    },
+    {
+      "voice": "cheeky-mascot",
+      "max": 1,
+      "why": "It shouts for fun.",
+      "attitude": true
+    }
+  ],
+  "severity": "minor",
+  "detect": {
+    "type": "regex",
+    "pattern": "!{2,}|![\\s\"')]*[^.!?]{1,80}!"
+  },
+  "blocks": false,
+  "fix": "Keep one at most.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

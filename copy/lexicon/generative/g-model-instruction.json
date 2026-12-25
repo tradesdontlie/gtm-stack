@@ -1,0 +1,26 @@
+{
+  "id": "g-model-instruction",
+  "half": "generative",
+  "kind": "annotated exemplar",
+  "name": "Instruction with its reason",
+  "definition": "What to do, by when, and what follows.",
+  "example": "Enter tips by Thursday at 5pm. Staff get paid on Friday.",
+  "counterexample": "Please make sure that tips are entered in a timely manner.",
+  "permitted": [
+    {
+      "voice": "public-service",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "crisp-technologist",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    }
+  ],
+  "severity": "minor",
+  "use": "Note that there is no adjective, and that the second sentence is the reason to obey the first.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "calibration line of the brief, fictional"
+}

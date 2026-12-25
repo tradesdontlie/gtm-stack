@@ -1,0 +1,35 @@
+{
+  "id": "sales-email",
+  "name": "Sales email",
+  "summary": "One person writes to another about one thing.",
+  "channels": [
+    "email",
+    "outreach"
+  ],
+  "awareness": [
+    "problem",
+    "solution"
+  ],
+  "actions": [
+    "reply",
+    "answer",
+    "call",
+    "meet",
+    "talk"
+  ],
+  "voices": [
+    "peer-note",
+    "kitchen-table-letter"
+  ],
+  "structure": [
+    "Something true about this reader",
+    "Why it made you write",
+    "One fact that helps them",
+    "One question or one small action"
+  ],
+  "words": {
+    "min": 25,
+    "max": 160
+  },
+  "grade": 7
+}

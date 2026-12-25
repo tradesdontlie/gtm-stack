@@ -1,0 +1,20 @@
+{
+  "id": "d-peace-of-mind",
+  "half": "diagnostic",
+  "kind": "cliche",
+  "name": "Peace of mind",
+  "definition": "Names a feeling in place of the reason for it.",
+  "example": "Enjoy peace of mind on payday.",
+  "counterexample": "If a payment fails, we call you the same day.",
+  "permitted": [],
+  "severity": "major",
+  "detect": {
+    "type": "regex",
+    "pattern": "\\bpeace of mind\\b|\\brest (?:easy|assured)\\b|\\bsleep (?:easy|better|soundly) (?:at night|knowing)\\b|\\bworry-free\\b|\\bhassle-free\\b|\\bstress-free\\b"
+  },
+  "blocks": false,
+  "fix": "Give the fact that would calm the reader.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

@@ -1,0 +1,56 @@
+{
+  "practice": true,
+  "product": "Tablepay",
+  "what": "a payroll app for restaurants",
+  "facts": [
+    { "id": "F1", "text": "Imports hours from Square and Toast.", "source": "practice" },
+    { "id": "F2", "text": "Splits pooled tips by hours worked.", "source": "practice" },
+    { "id": "F3", "text": "Median payroll run 7 minutes 40 seconds, over 212 runs in October 2026.", "source": "practice" },
+    { "id": "F4", "text": "Free trial is 30 days. No card needed.", "source": "practice" },
+    { "id": "F5", "text": "Price is $49 a month plus $5 per employee.", "source": "practice" },
+    { "id": "F6", "text": "Files federal payroll tax, and state payroll tax in 41 states.", "source": "practice" },
+    { "id": "F7", "text": "Shows everyone who passed 40 hours in the week before the owner approves the run.", "source": "practice" },
+    { "id": "F8", "text": "No money moves until the owner approves the run.", "source": "practice" },
+    { "id": "F9", "text": "Direct deposit arrives two business days after the approval.", "source": "practice" },
+    { "id": "F10", "text": "Has no shift scheduling.", "source": "practice" },
+    { "id": "F11", "text": "People answer the phone from 7 a.m. to 11 p.m. Eastern time, every day.", "source": "practice" }
+  ],
+  "language": [
+    { "text": "It never stops being Thursday.", "source": "practice review", "permission": "public" },
+    { "text": "I do the tips on the back of a receipt.", "source": "practice review", "permission": "public" },
+    { "text": "My bookkeeper charges me every time I fix a mistake.", "source": "practice support call", "permission": "agreed" },
+    { "text": "I found the error at 11 at night, from a text by my line cook.", "source": "practice support call", "permission": "internal only" }
+  ],
+  "rivals": [
+    { "text": "Payroll made easy for busy teams. Save time, stay compliant, and focus on what you do best.", "source": "practice" }
+  ],
+  "places": [
+    {
+      "id": "mail", "channel": "email", "style": "sales-email", "awareness": "problem",
+      "reader": "the owner of one small restaurant who runs payroll by hand",
+      "action": { "do": "start the free trial", "words": ["free trial"] },
+      "footer": "Unsubscribe: [link]\nPostal address: [address]"
+    },
+    {
+      "id": "linkedin", "channel": "linkedin", "style": "narrative", "awareness": "problem",
+      "reader": "people who own or run a few restaurants",
+      "action": { "do": "nothing", "words": [] }
+    },
+    {
+      "id": "x", "channel": "x", "style": "social", "awareness": "unaware",
+      "reader": "restaurant people who scroll after closing",
+      "action": { "do": "nothing", "words": [] }
+    },
+    {
+      "id": "forum", "channel": "reddit", "style": "social", "awareness": "problem",
+      "reader": "restaurant owners in a forum who ask one another for help",
+      "action": { "do": "nothing", "words": [] },
+      "note": "The forum does not want advertising. An answer that helps is welcome."
+    },
+    {
+      "id": "help", "channel": "article", "style": "seo-aeo", "awareness": "problem",
+      "reader": "a restaurant owner who types a payroll question into a search engine",
+      "action": { "do": "start the free trial", "words": ["free trial"] }
+    }
+  ]
+}

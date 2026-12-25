@@ -1,0 +1,31 @@
+{
+  "id": "d-hollow-intensifier",
+  "half": "diagnostic",
+  "kind": "hollow intensifier",
+  "name": "Hollow intensifier",
+  "definition": "An adverb that asks for belief and gives no reason.",
+  "example": "It is truly, incredibly simple.",
+  "counterexample": "It takes three clicks.",
+  "permitted": [
+    {
+      "voice": "natural-speech",
+      "max": 2,
+      "why": "People talk this way."
+    },
+    {
+      "voice": "kitchen-table-letter",
+      "max": 1,
+      "why": "One is part of the confiding tone."
+    }
+  ],
+  "severity": "minor",
+  "detect": {
+    "type": "regex",
+    "pattern": "\\b(?:truly|incredibly|extremely|absolutely|totally|completely (?:free|new|different)|insanely|remarkably|exceptionally|genuinely|literally|simply (?:the|put)|very (?:best|own))\\b"
+  },
+  "blocks": false,
+  "fix": "Cut it, or give the number.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "pstack unslop rule 30, MIT, Copyright (c) 2026 Lauren Tan"
+}

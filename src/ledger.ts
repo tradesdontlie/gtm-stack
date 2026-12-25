@@ -41,6 +41,10 @@ const sealedAs = (seal: string): string => `sealed as ${seal}`;
 export const announce = (root: string, seal: string, row: Pick<Decision, "at" | "decision" | "why" | "evidence">): Decision =>
   appendDecision(root, { ...row, actor: RECORDER, result: sealedAs(seal) });
 
+/** Whether the record with this seal is the last one that was announced for `file`, so that an older one cannot take its place. */
+export const isNewest = (rows: readonly Decision[], file: string, seal: string): boolean =>
+  rows.findLast(({ actor, evidence }) => actor === RECORDER && evidence === file)?.result === sealedAs(seal);
+
 const NOT_COPIED = "not copied";
 /** Says that `file` stayed with the package that this one is a copy of. */
 export const leaveBehind = (root: string, file: string, row: Pick<Decision, "at" | "decision" | "why">): Decision =>

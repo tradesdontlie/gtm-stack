@@ -1,0 +1,27 @@
+{
+  "id": "d-machine-vocabulary",
+  "half": "diagnostic",
+  "kind": "slop pattern",
+  "name": "Machine vocabulary",
+  "definition": "Words that models reach for and people seldom say.",
+  "example": "Seamlessly unlock robust payroll.",
+  "counterexample": "It reads your hours and splits the tips.",
+  "permitted": [
+    {
+      "voice": "self-aware-oddball",
+      "max": 1,
+      "why": "It may name one such word to mock it.",
+      "attitude": true
+    }
+  ],
+  "severity": "major",
+  "detect": {
+    "type": "regex",
+    "pattern": "\\b(?:seamless(?:ly)?|elevat(?:e|es|ing)|unlock(?:s|ing)? (?!the (?:door|phone|car|safe|gate))|unleash\\w*|delv(?:e|es|ing)|leverag(?:e|es|ing)|robust|streamlin\\w+|empower\\w*|effortless(?:ly)?|supercharg\\w+|foster(?:s|ing)?|synerg\\w+|holistic|tapestry|testament to|realm of|navigat(?:e|es|ing) the (?:complex|world|landscape)\\w*|underscor\\w+|pivotal|vibrant|crucial)\\b"
+  },
+  "blocks": false,
+  "fix": "Use the word a person would say.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "pstack unslop rules 7 and 31, MIT, Copyright (c) 2026 Lauren Tan"
+}

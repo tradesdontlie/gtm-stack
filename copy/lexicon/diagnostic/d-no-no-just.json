@@ -1,0 +1,32 @@
+{
+  "id": "d-no-no-just",
+  "half": "diagnostic",
+  "kind": "formulaic structure",
+  "name": "No this, no that, just",
+  "definition": "Denies two or more things and then names a plain one.",
+  "example": "No contracts. No hidden fees. Just payroll.",
+  "counterexample": "There is no contract, so you can leave at any time.",
+  "permitted": [
+    {
+      "voice": "imperative",
+      "max": 1,
+      "why": "Its lines run in parallel."
+    },
+    {
+      "voice": "absurdist",
+      "max": 1,
+      "why": "Lists are part of the joke.",
+      "attitude": true
+    }
+  ],
+  "severity": "major",
+  "detect": {
+    "type": "regex",
+    "pattern": "\\bno(?: more)?\\b[^.,!?]{1,40}[.,]\\s*no(?: more)?\\b[^.,!?]{1,40}[.,]\\s*(?:just|only|simply)\\b"
+  },
+  "blocks": true,
+  "fix": "Keep the one denial that answers a real worry.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "d-asked-and-answered",
+  "half": "diagnostic",
+  "kind": "formulaic structure",
+  "name": "Question to itself",
+  "definition": "Asks a tiny question only to answer it.",
+  "example": "The result? Happier staff.",
+  "counterexample": "Who runs payroll when you are away?",
+  "permitted": [
+    {
+      "voice": "friendly-translator",
+      "max": 1,
+      "why": "It may ask what the reader is thinking."
+    }
+  ],
+  "severity": "major",
+  "detect": {
+    "type": "regex",
+    "pattern": "(?:^|[.!?]\\s+|\\n)(?:and )?(?:the|our|your)?\\s?(?:result|best part|catch|secret|kicker|bottom line|upshot|solution|answer|problem|good news|bad news)\\?"
+  },
+  "blocks": true,
+  "fix": "Give the answer as a sentence.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

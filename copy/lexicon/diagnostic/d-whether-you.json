@@ -1,0 +1,20 @@
+{
+  "id": "d-whether-you",
+  "half": "diagnostic",
+  "kind": "formulaic structure",
+  "name": "Whether you're this or that",
+  "definition": "Names two readers so as to exclude nobody.",
+  "example": "Whether you're a small cafe or a global chain, we can help.",
+  "counterexample": "Tell us whether you pay weekly or monthly.",
+  "permitted": [],
+  "severity": "major",
+  "detect": {
+    "type": "regex",
+    "pattern": "\\bwhether you(?:'re| are| run| own| have| manage)\\b[^.!?]{1,90}\\bor\\b[^.!?]{1,60},"
+  },
+  "blocks": false,
+  "fix": "Name the one reader of the brief.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

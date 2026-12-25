@@ -1,0 +1,248 @@
+{
+  "id": "luxury",
+  "name": "Luxury",
+  "family": "restraint",
+  "clashes": [
+    "self-aware-oddball",
+    "absurdist",
+    "cheeky-mascot",
+    "kitchen-table-letter",
+    "natural-speech"
+  ],
+  "version": "1.0.0",
+  "voice": "luxury",
+  "summary": "Composed, literary prose that names materials, aromas, and sensations with quiet restraint and never asks the reader to buy.",
+  "humor": "none",
+  "moves": [
+    {
+      "name": "Open with a noun phrase",
+      "how": "Defines the item in a calm, lightly framed phrase that states its texture, key elements, and purpose."
+    },
+    {
+      "name": "Elevate sensory detail",
+      "how": "Pairs botanical or architectural nouns with uncommon, precise adjectives and formal verbs to conjure mood and touch."
+    },
+    {
+      "name": "Honor place and craft",
+      "how": "Connects objects and spaces to local materials, history, ritual, and careful design rather than speed or convenience."
+    },
+    {
+      "name": "End without a pitch",
+      "how": "Stops once the sensory picture or purpose is complete, leaving out urgency, pricing talk, or direct calls to purchase."
+    }
+  ],
+  "never": [
+    "Uses exclamation marks, slang, or casual contractions.",
+    "Pressures the reader with discounts, urgency, or buy-now commands.",
+    "Makes loud comparative boasts against rivals.",
+    "Over-explains with step-by-step sales persuasion.",
+    "Breaks composure with jokes or chatty asides."
+  ],
+  "measures": {
+    "words": 492,
+    "sentence": {
+      "mean": 17,
+      "variance": 127.2
+    },
+    "functionWords": {
+      "the": 4.3,
+      "a": 4.1,
+      "of": 4.7,
+      "and": 4.9,
+      "to": 2.8,
+      "in": 1.2,
+      "that": 1.4,
+      "it": 0.2,
+      "is": 1.2,
+      "but": 0.4,
+      "so": 0,
+      "not": 0.2,
+      "for": 1.4,
+      "with": 1,
+      "this": 1,
+      "if": 0,
+      "just": 0,
+      "or": 0.2,
+      "because": 0,
+      "when": 0.2
+    },
+    "contractions": 0,
+    "punctuation": {
+      "comma": 6.3,
+      "question": 0,
+      "exclamation": 0,
+      "semicolon": 0.4,
+      "colon": 0,
+      "dash": 0.6,
+      "bracket": 0
+    },
+    "person": {
+      "i": 0,
+      "we": 1.6,
+      "you": 0.6,
+      "they": 0.6
+    },
+    "openers": [
+      [
+        "a",
+        0.21
+      ],
+      [
+        "this",
+        0.14
+      ],
+      [
+        "the",
+        0.1
+      ],
+      [
+        "our",
+        0.07
+      ],
+      [
+        "an",
+        0.03
+      ]
+    ],
+    "concrete": 28.9,
+    "formality": 80
+  },
+  "limits": {
+    "emoji": "never"
+  },
+  "samples": [
+    {
+      "url": "https://www.luckyscent.com/products/istros-aromatique-room-spray-by-aesop",
+      "title": "Istros Aromatique Room Spray product description",
+      "date": "2017-07",
+      "channel": "product page",
+      "audience": "home fragrance buyers",
+      "rights": "excerpt only",
+      "rightsNote": "Aesop product copy republished by authorized retailer",
+      "id": "0e9bd84dcf82",
+      "words": 16,
+      "excerpt": "A union of enlivening florals and Tobacco, Istros stimulates the atmosphere with aromas of the bazaar."
+    },
+    {
+      "url": "https://www.iainclaridge.co.uk/blog/44837",
+      "title": "Taxonomy of Design store archive introduction",
+      "date": "2015-11",
+      "channel": "store archive page",
+      "audience": "design-minded Aesop visitors",
+      "rights": "excerpt only",
+      "rightsNote": "Aesop text quoted verbatim in design blog",
+      "id": "125ad6210098",
+      "words": 68,
+      "excerpt": "Taxonomy of Design is a digital compendium of our signature stores which pays tribute to the creative processes, materials and features that distinguish [name] spaces,"
+    },
+    {
+      "url": "https://www.luckyscent.com/products/reverence-aromatique-hand-wash-by-aesop",
+      "title": "Reverence Aromatique Hand Wash product description",
+      "date": "c. 2020",
+      "channel": "product page",
+      "audience": "skincare buyers",
+      "rights": "excerpt only",
+      "rightsNote": "Aesop product copy republished by authorized retailer",
+      "id": "18cdce955002",
+      "words": 33,
+      "excerpt": "An exfoliating hand wash to gently scrub hands."
+    },
+    {
+      "url": "https://www.luckyscent.com/products/resurrection-aromatique-hand-wash-by-aesop",
+      "title": "Resurrection Aromatique Hand Wash product description",
+      "date": "c. 2020",
+      "channel": "product page",
+      "audience": "skincare buyers",
+      "rights": "excerpt only",
+      "rightsNote": "Aesop product copy republished by authorized retailer",
+      "id": "2bf11e8e9f91",
+      "words": 26,
+      "excerpt": "A superior cleansing gel for hard-working hands. This globally adored product gently cleanses without dehydrating skin."
+    },
+    {
+      "url": "https://www.luckyscent.com/products/coriander-seed-body-cleanser-by-aesop",
+      "title": "Coriander Seed Body Cleanser product description",
+      "date": "c. 2020",
+      "channel": "product page",
+      "audience": "body care buyers",
+      "rights": "excerpt only",
+      "rightsNote": "Aesop product copy republished by authorized retailer",
+      "id": "8500427cf03b",
+      "words": 39,
+      "excerpt": "A stimulating body cleanser for all skin types."
+    },
+    {
+      "url": "https://www.habitusliving.com/articles/aesop-taxonomy-of-design",
+      "title": "Aesop store design statement",
+      "date": "2015-11-18",
+      "channel": "store design statement",
+      "audience": "architecture and design readers",
+      "rights": "excerpt only",
+      "rightsNote": "Aesop statement quoted verbatim in Habitus Living",
+      "id": "86aff77389b6",
+      "words": 76,
+      "excerpt": "Throughout our 28 years, we have been constantly delighted by the unexpected affinities that have come from the negotiation of differences involved in establishing new"
+    },
+    {
+      "url": "https://www.luckyscent.com/products/resurrection-aromatique-hand-balm-by-aesop",
+      "title": "Resurrection Aromatique Hand Balm product description",
+      "date": "c. 2020",
+      "channel": "product page",
+      "audience": "skincare buyers",
+      "rights": "excerpt only",
+      "rightsNote": "Aesop product copy republished by authorized retailer",
+      "id": "8c48e694fead",
+      "words": 43,
+      "excerpt": "A rich, readily absorbed moisturising balm for labour-wearied hands and cuticles."
+    },
+    {
+      "url": "https://www.luckyscent.com/products/citrus-melange-body-cleanser-by-aesop",
+      "title": "Citrus Melange Body Cleanser product description",
+      "date": "2020-07",
+      "channel": "product page",
+      "audience": "body care buyers",
+      "rights": "excerpt only",
+      "rightsNote": "Aesop product copy republished by authorized retailer",
+      "id": "8ffdace84c9d",
+      "words": 23,
+      "excerpt": "A gentle low-foaming gel cleanser enhanced with a purifying blend of botanical extracts, to cleanse skin and impart a vivifying citrus aroma."
+    },
+    {
+      "url": "https://www.luckyscent.com/products/ouranon-by-aesop",
+      "title": "Ouranon Eau de Parfum fragrance story",
+      "date": "2023-09",
+      "channel": "product page",
+      "audience": "luxury fragrance buyers",
+      "rights": "excerpt only",
+      "rightsNote": "Aesop fragrance copy republished by authorized retailer",
+      "id": "bd63632787d9",
+      "words": 109,
+      "excerpt": "Night stretches over a vast landscape. Beneath the dimly glittering canopy, there is a barely perceptible presence of large forms."
+    },
+    {
+      "url": "https://www.luckyscent.com/products/arrival-by-aesop",
+      "title": "Arrival Travel Kit product description",
+      "date": "c. 2020",
+      "channel": "product page",
+      "audience": "frequent travelers and skincare buyers",
+      "rights": "excerpt only",
+      "rightsNote": "Aesop product copy republished by authorized retailer",
+      "id": "c48cc21518ca",
+      "words": 42,
+      "excerpt": "Four in-flight essentials for hair and body."
+    },
+    {
+      "url": "https://www.luckyscent.com/products/olous-aromatique-room-spray-by-aesop",
+      "title": "Olous Aromatique Room Spray product description",
+      "date": "2017-07",
+      "channel": "product page",
+      "audience": "home fragrance buyers",
+      "rights": "excerpt only",
+      "rightsNote": "Aesop product copy republished by authorized retailer",
+      "id": "c9d9eca9ef5e",
+      "words": 17,
+      "excerpt": "A blend of citrus botanicals, balanced by breaking waves of Cedar and the refreshing spice of Cardamom."
+    }
+  ],
+  "prints": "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"
+}

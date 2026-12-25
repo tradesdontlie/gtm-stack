@@ -93,13 +93,15 @@ export const claimsOfBet = ({ inputs }: Bet): string[] => Object.values(inputs).
 export type ToTheOwner = { part: string; text: string; chooses: "any" | "counts" | "none" };
 
 /** What an agent wrote for the owner to read before signing: the case for it, what to find out, the plan and how it is judged. */
-export function toTheOwner(approval: Pick<Approval, "why" | "questions" | "steps"> | null, metrics: Metrics | null): ToTheOwner[] {
+export function toTheOwner(approval: Pick<Approval, "why" | "questions" | "assumptions" | "steps"> | null, metrics: Metrics | null): ToTheOwner[] {
   if (!approval) return [];
   const told = (part: string, text: string, chooses: ToTheOwner["chooses"] = "none"): ToTheOwner => ({ part, text, chooses });
   return [
     ...Object.entries(approval.why).map(([part, text]) => told(part, text)),
-    ...approval.questions.flatMap(({ ask, why, otherwise }, i) =>
-      [told(`question ${i + 1}`, ask, "counts"), told(`reason for question ${i + 1}`, why), told(`way out of question ${i + 1}`, otherwise, "counts")]),
+    ...approval.questions.flatMap(({ ask, tried, why, otherwise }, i) =>
+      [told(`question ${i + 1}`, ask, "counts"), told(`what was tried for question ${i + 1}`, tried), told(`reason for question ${i + 1}`, why), told(`way out of question ${i + 1}`, otherwise, "counts")]),
+    ...(approval.assumptions ?? []).flatMap(({ id, assume, because, how, otherwise }) => [
+      told(`assumption "${id}"`, assume, "counts"), told(`reason for assumption "${id}"`, because), told(`check of assumption "${id}"`, how, "counts"), told(`way out of assumption "${id}"`, otherwise, "counts")]),
     ...approval.steps.flatMap(({ on, what, stopIf }) => [told(`step of ${on}`, what), ...(stopIf === undefined ? [] : [told(`stop of ${on}`, stopIf, "any")])]),
     ...(metrics?.metrics ?? []).map(({ id, why }) => told(`reason for the levels of "${id}"`, why)),
   ];

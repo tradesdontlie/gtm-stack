@@ -4,7 +4,7 @@ import { renderBrief } from "../src/brief.ts";
 import { sha256 } from "../src/canonical.ts";
 import { rank } from "../src/score.ts";
 import { packageDigest } from "../src/store.ts";
-import type { Answer, Approval, HypothesizedClaim, Metric, Package, Review } from "../src/types.ts";
+import type { Answer, Approval, HypothesizedClaim, LayerRecord, Metric, Package, Review } from "../src/types.ts";
 import { validate } from "../src/validate.ts";
 import { NOW, TEST_SEALER } from "./support/package.ts";
 import { CONTEXT, validated } from "./support/validate.ts";
@@ -13,7 +13,7 @@ type Change = Parameters<typeof validated>[0];
 
 const approvalOf = (pkg: Package, given: Partial<Approval> = {}): Approval => ({
   kind: "launch", product: "glaze-log", packageDigest: packageDigest(pkg.root), spendCapUsd: 0, expires: "2026-07-01T00:00:00Z",
-  actions: [{ id: "x-post", type: "publish", channel: "studio-forum", what: "Post on Friday", undo: "Delete it", asset: "a-post" }],
+  actions: [{ id: "x-post", type: "publish", channel: "studio-forum", what: "Post on Friday", undo: "Delete it", asset: "a-post", on: "2026-06-19" }],
   prepared: NOW.toISOString(), log: pkg.decisions.at(-1)!.chain, brief: "0".repeat(64),
   why: { reason: "Studios lose cards. {claim:c-paper}", objection: "A rival is known already.", rejected: "Paid ads." },
   questions: [], steps: [{ on: "2026-06-20", what: "Ask the pilot studios first.", hours: 2 }], ...given,
@@ -46,6 +46,15 @@ test("each text shows what it rests on, with the page or the owner's file", () =
   assert.match(evidence, /`c-price` \(measured, [\d-]+, from a file you supplied, `sources\/facts\.csv`\)/u);
   assert.match(evidence, /`c-paper`/u, "the evidence for the reasons is there too");
   assert.equal(evidence.match(/^- `c-price`/gmu)?.length, 1);
+});
+
+test("the record names the texts that were not taken, with the reason, and the brief stays short", () => {
+  const others = [{ opens: "Your glaze book\ngot wet again.", why: "Two sentences in it have no source." }];
+  const { pkg } = validated((draft) => void (draft.assets[0]!.others = others));
+  const { brief: page, record } = renderBrief({ pkg, approval: approvalOf(pkg), report: validate(pkg, CONTEXT, approvalOf(pkg)), ranking: null });
+  assert.match(section(record, "Behind the texts"), /Texts that were not taken:\n\n- "Your glaze book got wet again\." Two sentences in it have no source\.\n/u);
+  assert.doesNotMatch(page, /got wet again/u);
+  assert.doesNotMatch(section(brief(), "Behind the texts"), /not taken/u);
 });
 
 test("the levels of a metric are shown in its own unit", () => {
@@ -175,19 +184,48 @@ test("the owner reads how each tested guess ended", () => {
 
 test("what only the owner can find out stands first, with what happens without an answer", () => {
   const questions = [
-    { ask: "Will the shop keep the old price for current studios?", by: "2026-06-18", why: "The post promises it.", otherwise: "Do not post.\n## Decision" },
-    { ask: "Is the forum still open?", by: "2026-06-19", why: "Nobody could read it. {claim:c-paper}", otherwise: "Wait a week." },
+    { ask: "Will the shop keep the old price for current studios?", by: "2026-06-18", tried: "The shop's help pages say nothing about it.", why: "The post promises it.", otherwise: "Do not post.\n## Decision", changes: ["x-post"] },
+    { ask: "Is the forum still open?", by: "2026-06-19", tried: "It opens for members only. {claim:c-forum}", why: "Nobody could read it. {claim:c-paper}", otherwise: "Wait a week.", changes: ["x-post"] },
   ];
   const text = brief(undefined, { questions });
   assert.equal(section(text, "Find out first").trim(), [
-    "Only you can find these out. An answer can change what you sign.", "",
-    "1. **Will the shop keep the old price for current studios?** Find out by 2026-06-18.", "   Why it matters: The post promises it.",
+    "Only you can find these out, and each answer changes something that goes out.", "",
+    "1. **Will the shop keep the old price for current studios?** Find out by 2026-06-18. It changes number 1 under What goes out.", "   What we tried: The shop's help pages say nothing about it.", "   Why it matters: The post promises it.",
     "   If the answer is no or does not come: Do not post. ## Decision",
-    "2. **Is the forum still open?** Find out by 2026-06-19.", "   Why it matters: Nobody could read it.", "   If the answer is no or does not come: Wait a week.",
+    "2. **Is the forum still open?** Find out by 2026-06-19. It changes number 1 under What goes out.", "   What we tried: It opens for members only.", "   Why it matters: Nobody could read it.", "   If the answer is no or does not come: Wait a week.",
   ].join("\n"));
   assert.ok(text.indexOf("## Find out first") < text.indexOf("## Why\n"));
   assert.match(section(text, "Evidence"), /`c-paper`/u);
   assert.match(section(brief(), "Find out first"), /^\nNothing\./u);
+});
+
+test("what nobody has confirmed is called an assumption, with the day on which it is checked", () => {
+  const assumptions = [{ id: "u-repeat", assume: "Few studios buy in the first week.", because: "Nobody has sold it yet. {claim:c-paper}", on: "2026-07-20", how: "Read the billing page.\n## Decision", otherwise: "Decide a week earlier." }];
+  const text = brief(undefined, { assumptions });
+  assert.equal(section(text, "What we assume").trim(), [
+    "Nobody has confirmed this. The plan goes on without an answer from you, and each point is checked on its day.", "",
+    "- **Few studios buy in the first week.** Because: Nobody has sold it yet. Checked on 2026-07-20: Read the billing page. ## Decision If it is wrong: Decide a week earlier.",
+  ].join("\n"));
+  assert.match(section(text, "Evidence"), /`c-paper`/u);
+  assert.match(section(brief(), "What we assume"), /^\nNothing/u);
+  assert.match(section(text, "What goes out"), /1\. \*\*publish\*\* on `studio-forum`, 2026-06-19: Post on Friday/u);
+});
+
+test("the owner reads right after the decision who the new buyers are and where to reach them", () => {
+  const answers = (where: LayerRecord["fields"][string]) => brief((draft) => {
+    draft.fields.icp.buyer = { value: "Studio owners who teach classes.", claims: ["c-paper"] };
+    draft.fields.channels.newBuyers = where;
+    draft.fields.channels.order = { value: "The studio forum first.", claims: ["c-forum"] };
+  });
+  const text = answers({ value: "The guild lists the studios.\n## Decision", claims: ["c-ana"] });
+  assert.equal(section(text, "New buyers").trim(), [
+    "**Who buys:** Studio owners who teach classes.", "",
+    "**Where people are who do not know this yet:** The guild lists the studios. ## Decision", "",
+    "**Channels, in order:** The studio forum first.",
+  ].join("\n"));
+  assert.ok(text.indexOf("## Decision") < text.indexOf("## New buyers") && text.indexOf("## New buyers") < text.indexOf("## Find out first"));
+  assert.match(section(text, "Evidence"), /`c-ana`/u, "the evidence for the answer is in the record");
+  assert.match(section(answers("unknown"), "New buyers"), /do not know this yet:\*\* Nobody has looked\./u);
 });
 
 test("the brief names the digest of the record, so one signature covers both", () => {

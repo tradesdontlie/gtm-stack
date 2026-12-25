@@ -1,0 +1,20 @@
+{
+  "id": "d-comparative-triple",
+  "half": "diagnostic",
+  "kind": "formulaic structure",
+  "name": "Triple of comparatives",
+  "definition": "Three matched adjectives that add up to nothing.",
+  "example": "Payroll that is faster, smarter and simpler.",
+  "counterexample": "The new run is four minutes shorter.",
+  "permitted": [],
+  "severity": "major",
+  "detect": {
+    "type": "regex",
+    "pattern": "\\b(?:\\p{L}+er|more \\p{L}+), (?:\\p{L}+er|more \\p{L}+),? (?:and|&) (?:\\p{L}+er|more \\p{L}+)\\b"
+  },
+  "blocks": true,
+  "fix": "Keep the one that you can show, and show it.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "pstack unslop rule 10, MIT, Copyright (c) 2026 Lauren Tan"
+}

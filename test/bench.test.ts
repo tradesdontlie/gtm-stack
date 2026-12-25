@@ -468,7 +468,7 @@ test("the owner's commands work from the folder of the launch, and every copy of
   const problems = (plugin = root): string[] => checkProtected(plugin, lockFile(host), signersFile(host), TEST_SEALER).problems.map(({ where }) => where);
   await seal();
   cpSync(root, copy, { recursive: true });
-  assert.match((await cli("heldout", more)).text, /Added 1 tasks[\s\S]*lock/u);
+  assert.match((await cli("heldout", more)).text, /Added 1 tasks[\s\S]*cli\.ts" setup /u);
   assert.deepEqual(problems(), [], "new tasks stop no approval");
   assert.match((await cli("bench", "better")).text, /own-1\.json was added, changed or removed after the owner signed/u);
   assert.deepEqual(models.writer.prompts, []);

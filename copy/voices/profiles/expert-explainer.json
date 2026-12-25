@@ -1,0 +1,202 @@
+{
+  "id": "expert-explainer",
+  "name": "Expert explainer",
+  "family": "authority",
+  "clashes": [
+    "absurdist",
+    "cheeky-mascot"
+  ],
+  "version": "1.0.0",
+  "voice": "expert-explainer",
+  "summary": "A patient tester who says what a thing is, what good looks like, how it was checked and who does not need it.",
+  "humor": "light, a short aside now and then",
+  "moves": [
+    {
+      "name": "Define by the job",
+      "how": "Says what the thing is or must do in one sentence, then names what it does not do."
+    },
+    {
+      "name": "Criteria with reasons",
+      "how": "Lists what matters and ties each point to a measurement or to what goes wrong without it."
+    },
+    {
+      "name": "Show the test",
+      "how": "Tells what was tested, how many, where and with what tool, in the first person plural."
+    },
+    {
+      "name": "State the limit",
+      "how": "Follows a recommendation with a but: who should skip it, or where it falls short."
+    },
+    {
+      "name": "Homely example",
+      "how": "Explains a technical point through a sleepy person, a crowded counter or another everyday scene."
+    }
+  ],
+  "never": [
+    "Uses an exclamation mark.",
+    "Leaves a technical term without a hint of what it means for use.",
+    "Claims that a product suits everyone.",
+    "Pushes the reader to buy now.",
+    "Speaks as a single I."
+  ],
+  "measures": {
+    "words": 1887,
+    "sentence": {
+      "mean": 23.3,
+      "variance": 123.7
+    },
+    "functionWords": {
+      "the": 3.9,
+      "a": 3.9,
+      "of": 2,
+      "and": 2.9,
+      "to": 3.1,
+      "in": 1.4,
+      "that": 1.4,
+      "it": 1.4,
+      "is": 0.8,
+      "but": 0.3,
+      "so": 0.4,
+      "not": 0.2,
+      "for": 1,
+      "with": 0.4,
+      "this": 0.2,
+      "if": 0.7,
+      "just": 0.1,
+      "or": 1,
+      "because": 0.1,
+      "when": 0.3
+    },
+    "contractions": 0.7,
+    "punctuation": {
+      "comma": 5.4,
+      "question": 0.2,
+      "exclamation": 0,
+      "semicolon": 0.1,
+      "colon": 0.6,
+      "dash": 0,
+      "bracket": 0.3
+    },
+    "person": {
+      "i": 0,
+      "we": 1.4,
+      "you": 2.6,
+      "they": 0.8
+    },
+    "openers": [
+      [
+        "a",
+        0.11
+      ],
+      [
+        "we",
+        0.07
+      ],
+      [
+        "it",
+        0.05
+      ],
+      [
+        "most",
+        0.05
+      ],
+      [
+        "you",
+        0.05
+      ]
+    ],
+    "concrete": 44.9,
+    "formality": 66
+  },
+  "limits": {
+    "exclamation": "never",
+    "emoji": "never"
+  },
+  "samples": [
+    {
+      "url": "https://www.engadget.com/best-wireless-mouse-160000324.html",
+      "title": "The best wireless mouse (Wirecutter, run by Engadget as a partner post)",
+      "date": "2018-07-20",
+      "channel": "buying guide",
+      "audience": "people who use a computer at a desk",
+      "rights": "excerpt only",
+      "rightsNote": "normal copyright, Wirecutter / The New York Times",
+      "id": "2feaf558751c",
+      "words": 329,
+      "excerpt": "Comfort can vary based on hand size, so we sought out average hand measurements for adults."
+    },
+    {
+      "url": "https://www.engadget.com/best-smart-smoke-alarm-133000881.html",
+      "title": "The best smart smoke alarm (Wirecutter, run by Engadget as a partner post)",
+      "date": "2018-04-01",
+      "channel": "buying guide",
+      "audience": "home owners",
+      "rights": "excerpt only",
+      "rightsNote": "normal copyright, Wirecutter / The New York Times",
+      "id": "57112cc1e368",
+      "words": 209,
+      "excerpt": "A smart smoke alarm should alert you on your smartphone when it senses smoke, as well as tell you which room is in danger; it"
+    },
+    {
+      "url": "https://www.engadget.com/best-home-security-system-163000563.html",
+      "title": "The best home security system (Wirecutter, run by Engadget as a partner post)",
+      "date": "2018-05-20",
+      "channel": "buying guide",
+      "audience": "home owners and renters",
+      "rights": "excerpt only",
+      "rightsNote": "normal copyright, Wirecutter / The New York Times",
+      "id": "5eda18f31e4e",
+      "words": 339,
+      "excerpt": "Most homes and apartments will never be burglarized."
+    },
+    {
+      "url": "https://www.engadget.com/best-stand-mixer-160000424.html",
+      "title": "The best stand mixer (Wirecutter, run by Engadget as a partner post)",
+      "date": "2018-05-18",
+      "channel": "buying guide",
+      "audience": "home bakers",
+      "rights": "excerpt only",
+      "rightsNote": "normal copyright, Wirecutter / The New York Times",
+      "id": "8acb5f966809",
+      "words": 225,
+      "excerpt": "You can find a glut of stand mixers available these days, but they mainly fall into one of two categories: planetary and the type you"
+    },
+    {
+      "url": "https://www.engadget.com/best-universal-remote-control-150000727.html",
+      "title": "The best universal remote control (Wirecutter, run by Engadget as a partner post)",
+      "date": "2018-03-31",
+      "channel": "buying guide",
+      "audience": "people with a home theater",
+      "rights": "excerpt only",
+      "rightsNote": "normal copyright, Wirecutter / The New York Times",
+      "id": "8d534b32ca3f",
+      "words": 270,
+      "excerpt": "You already have a remote for your TV and your DVR, so why do you need another?"
+    },
+    {
+      "url": "https://www.engadget.com/best-drip-coffee-maker-163000677.html",
+      "title": "The best drip coffee maker (Wirecutter, run by Engadget as a partner post)",
+      "date": "2018-06-17",
+      "channel": "buying guide",
+      "audience": "people who brew coffee at home",
+      "rights": "excerpt only",
+      "rightsNote": "normal copyright, Wirecutter / The New York Times",
+      "id": "96afffbeb23f",
+      "words": 401,
+      "excerpt": "Most coffee makers on the market fail to heat water to a high enough temperature-the SCA specifies between 197.6 oF and 204.8 oF-to extract coffee"
+    },
+    {
+      "url": "https://www.engadget.com/best-smart-garage-door-controller-160000318.html",
+      "title": "The best smart garage-door controller (Wirecutter, run by Engadget as a partner post)",
+      "date": "2018-06-29",
+      "channel": "buying guide",
+      "audience": "home owners with a garage",
+      "rights": "excerpt only",
+      "rightsNote": "normal copyright, Wirecutter / The New York Times",
+      "id": "a3c7850f05ac",
+      "words": 114,
+      "excerpt": "A smart garage-door controller is an add-on that works with your existing garage-door opener, letting you control the door from anywhere through an app on"
+    }
+  ],
+  "prints": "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"
+}

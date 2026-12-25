@@ -1,0 +1,56 @@
+{
+  "reader": "The office manager of a 3 to 15 person law firm, not an IT person but handed the backup job, who already knows backup services exist and lands on this page while comparing them to decide which one to trust.",
+  "promise": "You can get a deleted folder back yourself, in minutes and without calling support, and you can check that with a free test restore before you pay.",
+  "proof": [
+    "F3",
+    "F5"
+  ],
+  "criteria": [
+    "Does the text say, before any explanation of how the service works, that 38 of 40 offices in the 2026 test got a deleted folder back in under 10 minutes without calling support?",
+    "Can the reader tell what the free test restore costs, how long it takes to set up (about 20 minutes), and that it is the one action asked for?",
+    "Does the text state the full price of $120 a month together with the limit of up to 15 people?",
+    "Does the text name the limits that could rule the product out: no phone backup, and copies made only while the computers are on?",
+    "Does the text answer whether outsiders can read client files, by saying that files are encrypted before they leave the computer and Ferrybox staff cannot read them?"
+  ],
+  "angles": [
+    {
+      "idea": "The writer's own way in",
+      "chance": 1
+    },
+    {
+      "idea": "Lead with the result: 38 of 40 offices restored a deleted folder in under 10 minutes without calling support.",
+      "chance": 0.24
+    },
+    {
+      "idea": "Open with the customer who found in June that the backup had stopped in March, then offer a test restore as the check.",
+      "chance": 0.22
+    },
+    {
+      "idea": "Speak to the person who got the job by default: nobody here is the IT person, so it's you, and you can do this.",
+      "chance": 0.2
+    },
+    {
+      "idea": "Judge a backup only by what comes back: delete a folder on purpose, restore it, then decide about paying.",
+      "chance": 0.09
+    },
+    {
+      "idea": "Give the manager what the partners will ask: price, who can read client files, how long versions are kept, what is not covered.",
+      "chance": 0.07
+    },
+    {
+      "idea": "Start with who should not buy: offices that need phones backed up or have more than 15 people. Everyone else reads on.",
+      "chance": 0.04
+    },
+    {
+      "idea": "Be open about the two offices of 40 that missed the mark, and invite the reader to find out which group theirs is in.",
+      "chance": 0.03
+    },
+    {
+      "idea": "Follow one contract through time: changed this morning, copied within the hour while the computer is on, each version still there in seven years.",
+      "chance": 0.05
+    }
+  ],
+  "style": "conversion-page",
+  "voice": "crisp-technologist",
+  "why": "An office manager comparing services on a landing page needs to scan, rule options in or out and start the test without IT knowledge, and short verb-first blocks serve that best."
+}

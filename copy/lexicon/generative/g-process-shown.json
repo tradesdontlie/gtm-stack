@@ -1,0 +1,31 @@
+{
+  "id": "g-process-shown",
+  "half": "generative",
+  "kind": "rhetorical device",
+  "name": "Process shown",
+  "definition": "Explains how the thing is done, so that the claim needs no praise.",
+  "example": "We check every tip twice, then check the total against your register.",
+  "counterexample": "We take accuracy seriously.",
+  "permitted": [
+    {
+      "voice": "reason-why",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "factual-authority",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "crisp-technologist",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    }
+  ],
+  "severity": "minor",
+  "use": "Name the steps in the order in which they happen.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

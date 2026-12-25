@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { delimiter, join } from "node:path";
+import { delimiter, isAbsolute, join } from "node:path";
 import { checkProtected } from "./protected.ts";
 import { findSshKeygen } from "./signature.ts";
 import { lockFile, ownerCommand, readConfig, reviewers, signersFile, type Host } from "./workspace.ts";
@@ -11,7 +11,8 @@ export type Health = {
   checks: { name: string; ok: boolean; found: string; fix?: string }[];
 };
 
-const onPath = (program: string): boolean => {
+export const onPath = (program: string): boolean => {
+  if (isAbsolute(program)) return existsSync(program);
   const names = process.platform === "win32" ? [`${program}.exe`, `${program}.cmd`, program] : [program];
   return (process.env["PATH"] ?? "").split(delimiter).some((folder) => folder && names.some((name) => existsSync(join(folder, name))));
 };
@@ -33,9 +34,9 @@ export function doctor(host: Host): Health {
     "Install the command-line program of another model vendor. Without it, every review is marked as weaker in the brief.");
 
   add("Owner's key", existsSync(signersFile(host)), existsSync(signersFile(host)) ? signersFile(host) : "no trusted-signer file",
-    `The owner creates it by hand. These steps explain how: ${ownerCommand(host, "key-help")}`);
+    `The owner makes the key and signs with it in their own terminal: ${ownerCommand(host, "setup")}`);
   const { problems, fingerprint } = checkProtected(host.plugin, lockFile(host), signersFile(host), host.sealer);
   add("Protected list", problems.length === 0, problems.length ? problems.map((p) => p.message).join(" ") : `signed by ${fingerprint}`,
-    `If the owner signed newer files in another copy of the plugin, install the plugin again from there. Otherwise the owner reviews the protected files and signs the list: ${ownerCommand(host, "lock")}`);
+    `If the owner signed newer files in another copy of the plugin, install the plugin again from there. Otherwise the owner sees what changed and signs the list: ${ownerCommand(host, "setup")}`);
   return { ready: checks.every((check) => check.ok), ownerCommands: ownerCommand(host, "<command>"), checks };
 }

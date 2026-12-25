@@ -1,0 +1,224 @@
+{
+  "id": "peer-note",
+  "name": "Peer note",
+  "family": "warmth",
+  "clashes": [
+    "absurdist",
+    "luxury"
+  ],
+  "version": "1.0.0",
+  "missing": "Its samples are stand-ins. The brief names the owner's own sent emails as the source.",
+  "voice": "peer-note",
+  "summary": "A short note from one person to another that makes one point and asks for one small thing.",
+  "humor": "rare, light and friendly",
+  "moves": [
+    {
+      "name": "Straight in",
+      "how": "Starts with the reason for writing or a plain hello, with no build-up."
+    },
+    {
+      "name": "One thing noticed",
+      "how": "Gives one concrete detail the writer saw, used or heard, and lets it carry the point."
+    },
+    {
+      "name": "One small ask",
+      "how": "Asks one question or suggests one easy step, such as a meeting, a chat or a view on some pages."
+    },
+    {
+      "name": "Own doubt",
+      "how": "Says what the writer was unsure about, or that the request may be a long shot."
+    },
+    {
+      "name": "Why you",
+      "how": "Shows in a line why this note is for this reader, through their work or an earlier exchange."
+    }
+  ],
+  "never": [
+    "Writes to a crowd.",
+    "Sets a deadline or offers a discount.",
+    "Runs longer than about 250 words.",
+    "Uses a headline.",
+    "Asks for several different things at once."
+  ],
+  "measures": {
+    "words": 966,
+    "sentence": {
+      "mean": 15.3,
+      "variance": 80.8
+    },
+    "functionWords": {
+      "the": 3.3,
+      "a": 2,
+      "of": 1.7,
+      "and": 2.7,
+      "to": 3.7,
+      "in": 1.1,
+      "that": 0.9,
+      "it": 1.6,
+      "is": 1.8,
+      "but": 0.4,
+      "so": 0.2,
+      "not": 0,
+      "for": 1.2,
+      "with": 0.9,
+      "this": 0.8,
+      "if": 0.7,
+      "just": 0.5,
+      "or": 0.1,
+      "because": 0.1,
+      "when": 0.1
+    },
+    "contractions": 2.6,
+    "punctuation": {
+      "comma": 3,
+      "question": 0.5,
+      "exclamation": 0.6,
+      "semicolon": 0,
+      "colon": 0.2,
+      "dash": 0.1,
+      "bracket": 0.5
+    },
+    "person": {
+      "i": 5.3,
+      "we": 0.3,
+      "you": 3.1,
+      "they": 2.3
+    },
+    "openers": [
+      [
+        "i",
+        0.21
+      ],
+      [
+        "it",
+        0.06
+      ],
+      [
+        "i'd",
+        0.05
+      ],
+      [
+        "and",
+        0.03
+      ],
+      [
+        "they",
+        0.03
+      ]
+    ],
+    "concrete": 46,
+    "formality": 52
+  },
+  "limits": {},
+  "samples": [
+    {
+      "url": "http://www.paulgraham.com/airbnb.html",
+      "title": "Paul Graham to Fred Wilson: have the debate after meeting them",
+      "date": "2009-01-25",
+      "channel": "one-to-one business email",
+      "audience": "an investor the sender knows",
+      "rights": "excerpt only",
+      "rightsNote": "Stand-in for the owner's own sent emails. Normal copyright of the sender. Published in full by its sender.",
+      "id": "110ba8e98d12",
+      "words": 25,
+      "excerpt": "I'd recommend having the debate after meeting them instead of before. We had big doubts about this idea, but they vanished on meeting the guys."
+    },
+    {
+      "url": "http://www.paulgraham.com/airbnb.html",
+      "title": "Paul Graham to Fred Wilson: airbnb already spreading to pros",
+      "date": "2009-02-20",
+      "channel": "one-to-one business email",
+      "audience": "an investor the sender knows",
+      "rights": "excerpt only",
+      "rightsNote": "Stand-in for the owner's own sent emails. Normal copyright of the sender. Published in full by its sender. One link was taken out by the sender.",
+      "id": "2b08ad9e55d3",
+      "words": 96,
+      "excerpt": "I know you're skeptical they'll ever get hotels, but there's a continuum between private sofas and hotel rooms, and they just moved one step further"
+    },
+    {
+      "url": "http://www.paulgraham.com/airbnb.html",
+      "title": "Paul Graham to Fred Wilson: the long-term goal",
+      "date": "2009-02-14",
+      "channel": "one-to-one business email",
+      "audience": "an investor the sender knows",
+      "rights": "excerpt only",
+      "rightsNote": "Stand-in for the owner's own sent emails. Normal copyright of the sender. Published in full by its sender.",
+      "id": "2d480de8a402",
+      "words": 45,
+      "excerpt": "Did they explain the long-term goal of being the market in accommodation the way eBay is in stuff?"
+    },
+    {
+      "url": "https://oneaway.io/blog/cold-email-example",
+      "title": "Xavier Caffrey to the founder of Super",
+      "date": "2022-08",
+      "channel": "cold email",
+      "audience": "founder of a software company",
+      "rights": "excerpt only",
+      "rightsNote": "Stand-in for the owner's own sent emails. Normal copyright of the sender. Published in full by its sender. One link was taken out by the sender.",
+      "id": "62df8f120cac",
+      "words": 157,
+      "excerpt": "Jason, my name is Xavier Caffrey, and I'm hoping I can provide value to you today."
+    },
+    {
+      "url": "http://www.paulgraham.com/airbnb.html",
+      "title": "Paul Graham to Fred Wilson: so invest in them",
+      "date": "2009-02-18",
+      "channel": "one-to-one business email",
+      "audience": "an investor the sender knows",
+      "rights": "excerpt only",
+      "rightsNote": "Stand-in for the owner's own sent emails. Normal copyright of the sender. Published in full by its sender.",
+      "id": "64c177429c03",
+      "words": 58,
+      "excerpt": "So invest in them! They're very capital efficient. They would make an investor's money go a long way. It's also counter-cyclical."
+    },
+    {
+      "url": "http://www.paulgraham.com/airbnb.html",
+      "title": "Paul Graham to Fred Wilson: meet the airbeds",
+      "date": "2009-01-23",
+      "channel": "one-to-one business email",
+      "audience": "an investor the sender knows",
+      "rights": "excerpt only",
+      "rightsNote": "Stand-in for the owner's own sent emails. Normal copyright of the sender. Published in full by its sender.",
+      "id": "6debb14b11a2",
+      "words": 108,
+      "excerpt": "One of the startups from the batch that just started, AirbedAndBreakfast, is in NYC right now meeting their users. (NYC is their biggest market.)"
+    },
+    {
+      "url": "https://www.indiehackers.com/post/anyone-interested-in-seeing-the-cold-email-i-sent-that-generated-a-response-from-david-heinemeier-hansson-34f7d6a666",
+      "title": "Ejay to David Heinemeier Hansson, about a book on Git",
+      "date": "2020",
+      "channel": "cold email",
+      "audience": "a well-known software founder",
+      "rights": "excerpt only",
+      "rightsNote": "Stand-in for the owner's own sent emails. Normal copyright of the sender. Published in full by its sender. The date is that of the post.",
+      "id": "6e14c2f6c9d9",
+      "words": 159,
+      "excerpt": "I know these emails can be a little awkward so here is the picture of my pal Erwin's cat (who by the way believes that"
+    },
+    {
+      "url": "https://www.colinkeeley.com/blog/cold-email-your-way-into-an-internshipjob-at-any-startup",
+      "title": "Tristan Walker to the founders of Foursquare",
+      "date": "2009",
+      "channel": "cold email",
+      "audience": "founders of a startup",
+      "rights": "excerpt only",
+      "rightsNote": "Stand-in for the owner's own sent emails. Normal copyright of the sender. Quoted in full on another writer's blog, not on the sender's own page.",
+      "id": "b209ca90df3a",
+      "words": 248,
+      "excerpt": "How's it going? Hope all is well!"
+    },
+    {
+      "url": "https://www.newyorker.com/magazine/1994/01/10/e-mail-from-bill-gates",
+      "title": "John Seabrook to Bill Gates",
+      "date": "1993",
+      "channel": "first email from a reporter",
+      "audience": "chairman of a software company",
+      "rights": "excerpt only",
+      "rightsNote": "Stand-in for the owner's own sent emails. Normal copyright of the sender. Published by its sender in a magazine article. The dots inside it may mark a cut.",
+      "id": "eab5ab9428af",
+      "words": 70,
+      "excerpt": "I am the guy who is writing the article about you for The New Yorker."
+    }
+  ],
+  "prints": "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"
+}

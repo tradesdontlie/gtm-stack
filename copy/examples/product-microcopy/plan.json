@@ -1,0 +1,57 @@
+{
+  "reader": "Someone who has just pressed save on an event in Daybook while the connection was down, already knows the app and what they were doing, and wants to know at once whether the event saved.",
+  "promise": "Your event is not saved yet, but it is kept on this device, and Daybook keeps trying to save it as long as you keep the app open.",
+  "proof": [
+    "F1",
+    "F2",
+    "F4"
+  ],
+  "criteria": [
+    "Does the text answer \"Did it save or not?\" by stating that the event is not saved yet?",
+    "Does the text tell the reader to keep the app open until the event is saved?",
+    "Does the text say that the event is lost if the app is closed before it is saved?",
+    "Does the text say that Daybook tries again by itself every 30 seconds while the app is open?",
+    "Does the text say that other people cannot see the event until it is saved?"
+  ],
+  "angles": [
+    {
+      "idea": "The writer's own way in",
+      "chance": 1
+    },
+    {
+      "idea": "Lead with the status: not saved yet, kept on this device, so keep the app open while Daybook tries again.",
+      "chance": 0.38
+    },
+    {
+      "idea": "Lead with the action: keep Daybook open, then explain that closing it before the save loses the event.",
+      "chance": 0.22
+    },
+    {
+      "idea": "Lead with reassurance: Daybook is already retrying every 30 seconds, so the reader's only job is to leave the app open.",
+      "chance": 0.16
+    },
+    {
+      "idea": "Answer the customer's own question, \"Did it save or not?\", with a plain \"Not yet\", then say what makes it a yes.",
+      "chance": 0.08
+    },
+    {
+      "idea": "Start from the other people: they cannot see this event yet, so do not assume they know about it until it is saved.",
+      "chance": 0.06
+    },
+    {
+      "idea": "Contrast two choices side by side: app open means another try every 30 seconds, app closed means the event is gone.",
+      "chance": 0.05
+    },
+    {
+      "idea": "Show where the event is now: only on this device, not in the shared calendar, and the open app is its only way there.",
+      "chance": 0.03
+    },
+    {
+      "idea": "Split the work in two: Daybook's part is trying again every 30 seconds, the reader's part is not closing the app.",
+      "chance": 0.02
+    }
+  ],
+  "style": "product-microcopy",
+  "voice": "crisp-technologist",
+  "why": "The reader is mid-task, knows most of the context and needs the status and the one action at a glance, which short verb-first blocks deliver best in an error message."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "g-telling-detail",
+  "half": "generative",
+  "kind": "rhetorical device",
+  "name": "Telling detail",
+  "definition": "One small thing that only somebody who was there would name.",
+  "example": "Most of it was the manager finding her glasses.",
+  "counterexample": "Our users love it.",
+  "permitted": [
+    {
+      "voice": "factual-authority",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "story-lead",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "kitchen-table-letter",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "natural-speech",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    }
+  ],
+  "severity": "minor",
+  "use": "Take it from the customers' own words. Never make one up about a real person.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

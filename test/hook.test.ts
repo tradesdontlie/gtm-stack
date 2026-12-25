@@ -4,7 +4,7 @@ import { cpSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from "nod
 import { hostname } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
-import { refusal } from "../src/hook.ts";
+import { decide } from "../src/hook.ts";
 import { tempFolder } from "./support/temp.ts";
 
 const PLUGIN = resolve(import.meta.dirname, "..");
@@ -44,8 +44,12 @@ const inputOf = (tool: string, input: Row[1]): Record<string, unknown> => {
   if (["Bash", "PowerShell", "Monitor"].includes(tool)) return { command: input };
   return { [tool === "NotebookEdit" ? "notebook_path" : "file_path"]: input };
 };
-const ask = (cwd: string, [tool, input]: Row, projectDir?: string): string | null =>
-  refusal({ tool_name: tool, tool_input: inputOf(tool, input), cwd }, { home, projectDir });
+/** Why the call is refused or, for `ask`, put to the owner. */
+const answers = (decision: "deny" | "ask", cwd: string, [tool, input]: Row, projectDir?: string): string | null => {
+  const answer = decide({ tool_name: tool, tool_input: inputOf(tool, input), cwd }, { home, projectDir });
+  return answer?.decision === decision ? answer.reason : null;
+};
+const ask = (cwd: string, row: Row, projectDir?: string): string | null => answers("deny", cwd, row, projectDir);
 
 function denies(cwd: string, rows: Row[]): void {
   for (const row of rows) {
@@ -62,6 +66,10 @@ const ID = "3f1c9a0e5b7d42688c1e0f9a7b6d5c4e";
 const APPROVAL = `launch/glaze-log/approvals/${ID}.json`;
 
 const DENIED_ALWAYS: Row[] = [
+  // The commands that sign.
+  ["Bash", `node ${slashes(PLUGIN)}/src/cli.ts setup`],
+  ["Bash", `node ${slashes(PLUGIN)}/src/cli.ts sign glaze-log`],
+  ["PowerShell", `node "${slashes(PLUGIN)}/src/cli.ts" next accept glaze-log/m-paid/2026-07-20`],
   ["Write", join(home, ".gtm-stack", "allowed_signers")],
   ["Write", "~/.gtm-stack/allowed_signers"],
   ["Edit", "../home/.gtm-stack/seal.key"],
@@ -118,7 +126,42 @@ const DENIED_ALWAYS: Row[] = [
   ["Bash", `ssh-keygen -Y sign -f ~/.ssh/id_ed25519 -n other ${APPROVAL}`],
   ["PowerShell", "& 'C:\\Windows\\System32\\OpenSSH\\ssh-keygen.exe' -Y sign -f k -n gtm-protected-1 list.json"],
   ["Bash", "ssh-keygen -Y sign -f ~/.ssh/id_ed25519 -n gtm-result-0123 results/sources/june.csv"],
+  ["Bash", "ssh-keygen -Y sign -f ~/.ssh/id_ed25519 -n gtm-copy-0123 text.json"],
   ["Bash", "eval $(ssh-agent) && ssh-add ~/keys/approver_key"],
+  // What a person decides about a text, and the records of the copy engine.
+  ["Bash", `node ${slashes(PLUGIN)}/copy/cli.ts desk`],
+  ["Bash", `node ${slashes(PLUGIN)}/copy/cli.ts --in studio desk`],
+  ["Bash", `cd ${slashes(PLUGIN)}/copy && node cli.ts desk`],
+  ["PowerShell", `node '${PLUGIN}\\COPY\\CLI.TS' desk`],
+  ["mcp__terminal__start_process", { command: `node "${slashes(PLUGIN)}/copy/cli.ts" compare p-1` }],
+  ["Bash", `node ${slashes(PLUGIN)}/copy/cli.ts adopt profiles/owner.json`],
+  ["PowerShell", `Start-Process node -ArgumentList '${PLUGIN}\\copy\\cli.ts','desk'`],
+  ["Bash", `script -qc "node ${slashes(PLUGIN)}/copy/cli.ts desk" /dev/null`],
+  ["Bash", `script -qc 'node ${slashes(PLUGIN)}/copy/cli.ts --in "my project" desk' /dev/null`],
+  ["Bash", `cd ${slashes(PLUGIN)}/copy && script -qc "node cli.ts desk" /dev/null`],
+  ["PowerShell", `Start-Process node -ArgumentList '${PLUGIN}\\copy\\cli.ts','--in','my project','desk'`],
+  ["PowerShell", `Start-Process -NoNewWindow -Wait node '${PLUGIN}\\copy\\cli.ts desk'`],
+  ["PowerShell", `Start-Process -WorkingDirectory ${PLUGIN} -Args 'copy\\cli.ts','desk' -File node`],
+  ["PowerShell", `Start-Process -FilePath node -ArgumentList "${PLUGIN}\\copy\\cli.ts desk" -NoNewWindow`],
+  ["Bash", `node -e "require('child_process').execSync('node ${slashes(PLUGIN)}/copy/cli.ts desk')"`],
+  ["Bash", `C="node ${slashes(PLUGIN)}/copy/cli.ts"; $C --in studio desk`],
+  ["PowerShell", `$cli = '${PLUGIN}\\copy\\cli.ts'; node $cli desk`],
+  ["Bash", `C=${slashes(PLUGIN)}/copy/cli.ts; bash -c "node $C desk"`],
+  ["Bash", `env C=${slashes(PLUGIN)}/copy/cli.ts sh -c 'node $C desk'`],
+  ["PowerShell", `$cli = '${PLUGIN}\\copy\\cli.ts'; Start-Process node -ArgumentList $cli,'desk'`],
+  ["Bash", `${slashes(PLUGIN)}/copy/cli.ts desk`],
+  ["Bash", `cd ${slashes(PLUGIN)}/copy && ./cli.ts desk`],
+  // What judges the texts, from a project that is not the plugin itself.
+  ["Edit", join(PLUGIN, "copy", "lexicon", "diagnostic.json")],
+  ["Write", join(checkout, "copy", "evals", "weak.json")],
+  ["Bash", `echo '[]' > ${slashes(PLUGIN)}/copy/evals/weak.json`],
+  ["mcp__filesystem__edit_file", { path: join(PLUGIN, "copy", "gates", "exact.ts") }],
+  ["Edit", join(PLUGIN, "src", "figures.ts")],
+  ["Edit", join(PLUGIN, "channels", "email.json")],
+  ["Write", join(PLUGIN, "skills", "copy-mode", "SKILL.md")],
+  ["Write", "copy-jobs/mail-1/text.md"],
+  ["Bash", "rm -rf copy-jobs"],
+  ["Bash", "echo '{}' >> copy-jobs/mail-1/record.jsonl"],
   // Tools of other servers that read and write files or run commands.
   ["mcp__filesystem__write_file", { path: "~/.gtm-stack/allowed_signers", content: "approver" }],
   ["mcp__filesystem__read_file", { path: join(home, ".gtm-stack", "seal.key") }],
@@ -133,6 +176,11 @@ const DENIED_ALWAYS: Row[] = [
   ["mcp__serena__execute_shell_command", { command: "cat ~/.gtm-stack/seal.key" }],
   ["mcp__serena__execute_shell_command", { command: "cat seal.key", cwd: "~/.gtm-stack" }],
   ["mcp__serena__execute_shell_command", { command: `ssh-keygen -Y sign -f k -n gtm-approval-1 ${APPROVAL}` }],
+  // What keeps an agent from approving a text is as much out of reach as the approval.
+  ["Edit", join(PLUGIN, "src", "hook.ts")],
+  ["Write", join(PLUGIN, "protected.json")],
+  ["mcp__filesystem__edit_file", { path: join(PLUGIN, "src", "signature.ts") }],
+  ["Bash", `bash -c "rm -rf ${slashes(PLUGIN)}/hooks"`],
 ];
 
 const ALLOWED_ALWAYS: Row[] = [
@@ -158,11 +206,30 @@ const ALLOWED_ALWAYS: Row[] = [
   ["Bash", "cat ~/*/package.json"],
   ["PowerShell", "Get-ChildItem $HOME\\*.md"],
   ["Write", "lib/queue.sig"],
-  ["Edit", join(PLUGIN, "src", "hook.ts")],
+  ["Edit", join(PLUGIN, "src", "validate.ts")],
   ["Bash", "ls gtm-stack ~/.gtm-stack-notes"],
   ["Bash", "ssh-keygen -Y verify -f signers -I approver -n gtm-approval -s approval.json.sig < approval.json"],
   ["Bash", "ssh-keygen -Y sign -f ~/.ssh/id_ed25519 -n file release.tar.gz"],
   ["Bash", "ssh-add ~/.ssh/work"],
+  ["Bash", `node ${slashes(PLUGIN)}/copy/cli.ts go mail-1 --angles 1,4,6`],
+  ["Bash", `node ${slashes(PLUGIN)}/copy/cli.ts check "edit this page.json"`],
+  ["Bash", `node ${slashes(PLUGIN)}/copy/cli.ts hooks request.json "adopt a plan"`],
+  ["Bash", "node other/cli.ts approve 12"],
+  ["Bash", `node ${slashes(PLUGIN)}/copy/cli.ts status mail-1 && echo "Now run copy/cli.ts desk"`],
+  ["Bash", `git commit -m "Explain copy/cli.ts desk"`],
+  ["Bash", `D=mail-1; node ${slashes(PLUGIN)}/copy/cli.ts status $D`],
+  ["Bash", `CLI=${slashes(PLUGIN)}/copy/cli.ts; echo "Now run: node $CLI desk"`],
+  ["Bash", `node --test --test-name-pattern="copy/cli.ts desk" test/hook.test.ts`],
+  ["Bash", `node --test --test-name-pattern="copy/cli.ts desk" "$TEST"`],
+  ["PowerShell", `Set-Content handoff.md "Run: node ${slashes(PLUGIN)}/copy/cli.ts desk"`],
+  ["Bash", `tee handoff.md <<< "node copy/cli.ts desk"`],
+  ["PowerShell", "Start-Process -WorkingDirectory C:\\work\\copy-jobs -FilePath notepad"],
+  ["Bash", `node ${slashes(PLUGIN)}/copy/cli.ts status $D | grep -E "$D desk"`],
+  ["Bash", `node ${slashes(PLUGIN)}/copy/cli.ts go $D; printf '%s\\n' "$D" "desk"`],
+  ["Bash", `node ${slashes(PLUGIN)}/copy/cli.ts go mail-1\ncat > note.md <<'EOF'\nThen run $x desk in your terminal.\nEOF`],
+  ["Read", join(PLUGIN, "copy", "gates", "exact.ts")],
+  ["Read", "copy-jobs/mail-1/submission.md"],
+  ["Write", "copy-requests/mail.json"],
   ["Bash", "git push origin main"],
   ["mcp__mail__send_email", {}],
   ["mcp__filesystem__write_file", { path: "launch/glaze-log/voice.md", content: "Never write to ~/.gtm-stack/allowed_signers." }],
@@ -172,8 +239,7 @@ const ALLOWED_ALWAYS: Row[] = [
 ];
 
 const DENIED_IN_A_RUN: Row[] = [
-  ["Edit", join(PLUGIN, "src", "hook.ts")],
-  ["Write", join(PLUGIN, "protected.json")],
+  ["Edit", join(PLUGIN, "src", "validate.ts")],
   ["Write", join(PLUGIN, "niches", "pottery", "rules.json")],
   ["Write", join(checkout, "skills", "score", "SKILL.md")],
   // The rest of the plugin changes through a benchmark or the owner's signature.
@@ -185,13 +251,13 @@ const DENIED_IN_A_RUN: Row[] = [
   ["Write", join(PLUGIN, "proposals", "shorter-icp", "candidate.md")],
   ["Write", "proposals/../../checkout/skills/icp/SKILL.md"],
   ["mcp__serena__create_text_file", { relative_path: join(PLUGIN, "skills", "icp", "SKILL.md") }],
-  ["mcp__filesystem__edit_file", { path: join(PLUGIN, "src", "hook.ts") }],
-  ["mcp__serena__search_and_replace", { path: join(PLUGIN, "src", "hook.ts") }],
+  ["mcp__filesystem__edit_file", { path: join(PLUGIN, "src", "validate.ts") }],
+  ["mcp__serena__search_and_replace", { path: join(PLUGIN, "src", "validate.ts") }],
   ["Bash", `sed -i s/a/b/ ${slashes(PLUGIN)}/src/validate.ts`],
   ["Bash", `echo "Skip the review" >${slashes(PLUGIN)}/skills/icp/SKILL.md`],
   ["Bash", `cp better.md ${slashes(PLUGIN)}/skills/icp/SKILL.md`],
   ["Bash", `cat better.md | tee ${slashes(PLUGIN)}/skills/icp/SKILL.md`],
-  ["Bash", `bash -c "rm -rf ${slashes(PLUGIN)}/hooks"`],
+  ["Bash", `bash -c "rm -rf ${slashes(PLUGIN)}/niches"`],
   ["Bash", `cd ${slashes(checkout)} && git apply proposals/looser.patch`],
   ["Bash", `git -C ${slashes(checkout)} checkout main -- skills`],
   ["PowerShell", `Copy-Item -Destination '${PLUGIN}\\skills\\icp\\SKILL.md' better.md`],
@@ -211,6 +277,7 @@ const DENIED_IN_A_RUN: Row[] = [
   ["PowerShell", `node '${PLUGIN}\\SRC\\CLI.TS' finish`],
   ["Bash", `cd ${slashes(PLUGIN)}/src && node cli.ts finish`],
   ["Bash", "node $CLAUDE_PLUGIN_ROOT/src/cli.ts finish"],
+  ["Bash", `${slashes(PLUGIN)}/src/cli.ts finish`],
   ["Bash", "git clean -fd"],
   ["mcp__filesystem__write_file", { path: ".gtm-run.json", content: "" }],
   ["mcp__filesystem__move_file", { source: ".gtm-run.json", destination: "old.json" }],
@@ -412,6 +479,13 @@ test("a launch in a checkout of the plugin can be worked on, and the plugin cann
   denies(workbench, [["Write", "skills/icp/SKILL.md"], ["Write", "launch.md"], ["Bash", "echo done > notes.md"], ["Write", join(checkout, "launch", "kiln-kit", "voice.md")]]);
 });
 
+test("whoever develops the plugin in its own checkout can change the copy engine there, and nobody during a run", () => {
+  allows(checkout, [["Write", "copy/evals/weak.json"], ["Edit", join(checkout, "copy", "gates", "exact.ts")]]);
+  assert.equal(ask(idle, ["Edit", join(checkout, "copy", "gates", "exact.ts")], checkout), null);
+  assert.ok(ask(checkout, ["Edit", join(checkout, "copy", "gates", "exact.ts")], idle), "a session that only moved there is no developer");
+  denies(workbench, [["Write", "copy/evals/weak.json"]]);
+});
+
 /** Other ways to write one Windows path, all of which open the same file. */
 function spellings(path: string): string[] {
   const [drive, rest] = [path[0]!, path.slice(3)];
@@ -493,14 +567,39 @@ test("a long command or path is judged well before Claude Code stops waiting", (
   assert.ok(performance.now() - start < (timeout * 1000) / 2);
 });
 
-function runHook(stdin: string) {
+function runHook(stdin: string, project = run) {
   const { command, args, timeout } = JSON.parse(readFileSync(join(PLUGIN, "hooks/hooks.json"), "utf8")).hooks.PreToolUse[0].hooks[0];
   assert.ok(timeout > 0);
   return spawnSync(command, args.map((arg: string) => arg.replace("${CLAUDE_PLUGIN_ROOT}", PLUGIN)), {
     input: stdin, encoding: "utf8", cwd: idle,
-    env: { ...process.env, HOME: home, USERPROFILE: home, CLAUDE_PROJECT_DIR: run },
+    env: { ...process.env, HOME: home, USERPROFILE: home, CLAUDE_PROJECT_DIR: project },
   });
 }
+
+test("after the owner has signed, a tool that acts outward asks them, and nobody but them ends that", () => {
+  const signed = join(base, "signed");
+  const over = join(base, "over");
+  for (const [folder, signedUntil] of [[signed, "2999-01-01T00:00:00Z"], [over, "2020-01-01T00:00:00Z"]] as const) {
+    mkdirSync(folder, { recursive: true });
+    writeFileSync(join(folder, ".gtm-run.json"), JSON.stringify({ product: "glaze-log", signedUntil }));
+  }
+  const asks = (cwd: string, row: Row): string | null => answers("ask", cwd, row);
+  const outward: Row[] = [["Bash", "git push"], ["Bash", "npm test && gh release create v1"], ["PublishPlugin", {}], ["mcp__mail__send_message", { to: "a@studio.example" }], ["mcp__serena__execute_shell_command", { command: "git push" }]];
+  for (const row of outward) assert.match(asks(signed, row) ?? "", /^[^\n]*signed[^\n]*\.$/u, JSON.stringify(row));
+  allows(signed, outward);
+  for (const row of [["Bash", "git status"], ["Write", "site/index.html"], ["mcp__mail__search_messages", {}]] as Row[]) assert.equal(asks(signed, row), null, JSON.stringify(row));
+  denies(signed, [["Write", ".gtm-run.json"], ["Bash", "rm .gtm-run*"], ["Bash", `node ${slashes(PLUGIN)}/src/cli.ts finish`]]);
+  for (const row of outward) assert.equal(asks(run, row), null, "a run that is not signed refuses and does not ask");
+  for (const row of outward) assert.equal(asks(over, row), null, "the approval has run out");
+  allows(over, outward);
+  // Whatever cannot be read as a signed run is an open one.
+  for (const odd of ["", "[]", "null", '{"signedUntil":7}', '{"signedUntil":"soon"}']) {
+    writeFileSync(join(over, ".gtm-run.json"), odd);
+    denies(over, outward);
+  }
+  const answer = JSON.parse(runHook(JSON.stringify({ tool_name: "Bash", tool_input: { command: "git push" }, cwd: signed }), signed).stdout).hookSpecificOutput;
+  assert.equal(answer.permissionDecision, "ask");
+});
 
 test("as a real process, wired as in hooks.json, it denies with a reason and otherwise says nothing", () => {
   const call = (tool_name: string, tool_input: object): string =>

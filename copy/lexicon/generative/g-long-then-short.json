@@ -1,0 +1,36 @@
+{
+  "id": "g-long-then-short",
+  "half": "generative",
+  "kind": "rhetorical device",
+  "name": "Long, then short",
+  "definition": "Lets a full sentence run and stops it with a short one.",
+  "example": "It reads the hours from the register, splits the pool by who worked what, and files the tax. You press one button.",
+  "counterexample": "It reads. It splits. It files.",
+  "permitted": [
+    {
+      "voice": "factual-authority",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "kitchen-table-letter",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "opinionated-builder",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "moral-clarity",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    }
+  ],
+  "severity": "minor",
+  "use": "Once in a text. The short sentence holds the point.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

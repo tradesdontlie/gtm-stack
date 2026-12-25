@@ -1,0 +1,62 @@
+{
+  "reader": "Someone who has just seen white flakes in their electric kettle, wonders whether the water is safe, and has typed 'how to remove limescale from a kettle' into a search engine while standing near that kettle.",
+  "promise": "You can clear a light coat of limescale in about 20 minutes with one tablespoon of citric acid in half a liter of water, and your local water hardness tells you whether to expect it back.",
+  "proof": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8"
+  ],
+  "criteria": [
+    "Do the first two sentences name a descaling substance, its amount, the amount of water and the time it takes?",
+    "Can the reader tell from the text that the white flakes are limescale and that they are not harmful to drink?",
+    "Does the text give both the citric acid and the vinegar method with their times, so the reader can choose by what is in the cupboard?",
+    "Does the text say that the stated times apply to a light coat only?",
+    "Does the text tell the reader where to find their local water hardness and which number counts as hard?"
+  ],
+  "angles": [
+    {
+      "idea": "The writer's own way in",
+      "chance": 1
+    },
+    {
+      "idea": "Give the citric acid recipe at once: one tablespoon, half a liter, about 20 minutes, then explain the flakes.",
+      "chance": 0.42
+    },
+    {
+      "idea": "Compare citric acid and vinegar side by side by mix and time, so the reader picks from what is at home.",
+      "chance": 0.3
+    },
+    {
+      "idea": "Answer the safety worry first: the flakes are mostly calcium carbonate and not harmful to drink, so removal can wait until convenient.",
+      "chance": 0.16
+    },
+    {
+      "idea": "Start from the customer whose kettle tasted like chips after vinegar, and offer citric acid as the other proven route.",
+      "chance": 0.07
+    },
+    {
+      "idea": "Treat the flakes as a clue about the tap: the kettle hints at hard water, and the supplier's postcode figure can confirm it.",
+      "chance": 0.08
+    },
+    {
+      "idea": "Turn one number into a decision: above 120 milligrams per liter, plan monthly descaling; below it, the monthly rule does not apply.",
+      "chance": 0.05
+    },
+    {
+      "idea": "Use the 20-minute soak as the time to look up local water hardness by postcode, so both jobs end together.",
+      "chance": 0.03
+    },
+    {
+      "idea": "Say who can skip buying anything today: a light coat needs only cupboard vinegar, water and about an hour.",
+      "chance": 0.06
+    }
+  ],
+  "style": "seo-aeo",
+  "voice": "expert-explainer",
+  "why": "The reader has a small household problem and a safety doubt, so a patient tester who gives amounts, times and limits helps more than official instructions with duties and deadlines."
+}

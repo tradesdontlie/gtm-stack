@@ -1,12 +1,15 @@
+import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { shortDigest } from "../../src/canonical.ts";
+import { runCli } from "../../src/cli.ts";
 import type { ReviewerConfig } from "../../src/reviewers.ts";
+import { check } from "../../src/schema.ts";
 import { tools } from "../../src/tools.ts";
-import type { Host } from "../../src/workspace.ts";
+import { lockFile, type Host } from "../../src/workspace.ts";
 import { goodDraft, NOW, TEST_SEALER } from "./package.ts";
 import { tempFolder } from "./temp.ts";
 
@@ -49,7 +52,12 @@ export async function workshop(): Promise<Workshop> {
   };
   return {
     host, pageUrl: `http://${site}/pricing`, factsFile: at("owner/facts.csv"),
-    call: async (tool, input = {}) => tools(host)[tool]!.run({ ...(tool !== "gtm_doctor" && { product: "glaze-log" }), ...input }),
+    call: async (name, given = {}) => {
+      const tool = tools(host)[name]!;
+      const input = { ...(name !== "gtm_doctor" && { product: "glaze-log" }), ...given };
+      assert.deepEqual(check(tool.input, input), [], `the server would refuse this call of ${name}`);
+      return tool.run(input);
+    },
     serve: (html) => { page = html; },
     close: () => void server.close(),
   };
@@ -62,6 +70,12 @@ export function waiting(root: string): string {
   const open = files.filter((name) => name.endsWith(".json") && !files.includes(`${name}.sig`));
   if (open.length !== 1) throw new Error(`${open.length} approvals wait for a signature.`);
   return join(folder, open[0]!);
+}
+
+/** The owner seals the plugin as it is now and signs it. */
+export async function signedLock(host: Host, { sign }: Pick<ReturnType<typeof ownerKey>, "sign">): Promise<void> {
+  await runCli(["lock", "--in", host.project], () => host);
+  sign(lockFile(host), "gtm-protected");
 }
 
 /** Signs as the owner would, with a key made for this test. Returns the key's fingerprint. */

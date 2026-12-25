@@ -1,0 +1,58 @@
+{
+  "reader": "Someone who has killed enough houseplants to stop buying them, thumbing through Instagram on the sofa near an empty pot they never threw away.",
+  "promise": "You can own a plant again, because every plant Mossyard sells has already survived six weeks without water, and if it dies in the first year the shop replaces it.",
+  "proof": [
+    "F1",
+    "F2",
+    "F3",
+    "F4"
+  ],
+  "criteria": [
+    "Does the first line name a situation that someone who has killed a houseplant would recognise as their own?",
+    "Does the text put the cause of past failures somewhere other than the reader's character?",
+    "Does the text include at least one checkable fact about how the plants were tested or what happens if one dies?",
+    "Does the text ask the reader to say which plant they killed last?",
+    "Could the reader answer the question in a comment of a few words without looking anything up?"
+  ],
+  "angles": [
+    {
+      "idea": "The writer's own way in",
+      "chance": 1
+    },
+    {
+      "idea": "The cactus that failed: even a cactus did not survive our back room, so your record is less shameful than you think.",
+      "chance": 0.3
+    },
+    {
+      "idea": "We neglected them first: the shop did six weeks of forgetting to water so the reader's own forgetting is already covered.",
+      "chance": 0.25
+    },
+    {
+      "idea": "Obituary column: a short death notice for the reader's last plant, with the comments left open for other bereaved owners.",
+      "chance": 0.14
+    },
+    {
+      "idea": "Job interview: 14 plants got the position after six weeks without water, and three 2026 candidates, one a cactus, were not hired.",
+      "chance": 0.07
+    },
+    {
+      "idea": "Reverse reference check: the plant has proved itself, so now it asks the reader what happened to the last one.",
+      "chance": 0.05
+    },
+    {
+      "idea": "Amnesty: confess the last plant you killed, no questions asked, from a shop that let three die on purpose this year.",
+      "chance": 0.08
+    },
+    {
+      "idea": "The small menu: only 14 plants, because the shop lists what survived being ignored and not what looks good in a photo.",
+      "chance": 0.06
+    },
+    {
+      "idea": "Holiday maths: six weeks without water is longer than most trips away, so the reader's worst absence has already been rehearsed.",
+      "chance": 0.04
+    }
+  ],
+  "style": "social",
+  "voice": "dry-wit",
+  "why": "People who gave up out of mild shame will stop for a calm line that treats them as clever and in on the joke, and a cactus failing a drought test is funny enough without shouting."
+}

@@ -1,0 +1,58 @@
+{
+  "reader": "The owner of one small restaurant, who does payroll by hand and knows it is a problem, opens this email on a Thursday with the week's hours and pooled tips still to work out.",
+  "promise": "Payroll can take minutes instead of your Thursday night: Tablepay brings in your Square or Toast hours and splits the pooled tips by hours worked, and the median run took 7 minutes 40 seconds.",
+  "proof": [
+    "F1",
+    "F2",
+    "F3",
+    "F4"
+  ],
+  "criteria": [
+    "Does the text name the Thursday-night payroll task and working out tips by hand before it first mentions Tablepay?",
+    "Does it give the 7 minutes 40 seconds figure and say that it is a median over 212 runs in October 2026?",
+    "Does it say both where the hours come from (Square or Toast) and how the pooled tips are split (by hours worked)?",
+    "Does it state the full price ($49 a month plus $5 per employee) and the trial terms (30 days, no card needed), and ask for starting the trial as the only action?",
+    "If it mentions tax filing, does it say that state filing covers 41 states and not the other 9?"
+  ],
+  "angles": [
+    {
+      "idea": "The writer's own way in",
+      "chance": 1
+    },
+    {
+      "idea": "Get your Thursday nights back: payroll by hand takes the evening, and the median Tablepay run took 7 minutes 40 seconds.",
+      "chance": 0.45
+    },
+    {
+      "idea": "\"I do the tips on the back of a receipt.\" Start with that receipt and show the same split done by hours worked.",
+      "chance": 0.2
+    },
+    {
+      "idea": "Test it on one real Thursday: run this week's payroll in the free trial and time it against your usual night.",
+      "chance": 0.09
+    },
+    {
+      "idea": "\"It never stops being Thursday.\" Treat payroll as a day that keeps coming back, and offer a way to make it end.",
+      "chance": 0.12
+    },
+    {
+      "idea": "Follow one shift's hours from the Square or Toast clock-out to the tip split, showing each step the owner no longer does by hand.",
+      "chance": 0.07
+    },
+    {
+      "idea": "Open with the limit: we don't file state payroll tax in 9 states. Check yours first, then see what the other 41 get.",
+      "chance": 0.03
+    },
+    {
+      "idea": "Let the owner do the price sum: $49 plus $5 per employee, set against what a month of Thursday nights is worth to them.",
+      "chance": 0.08
+    },
+    {
+      "idea": "A server asks how their tip share was worked out. Give the owner an answer they can explain: pooled tips, split by hours worked.",
+      "chance": 0.04
+    }
+  ],
+  "style": "direct-response",
+  "voice": "reason-why",
+  "why": "This owner already feels the problem and needs grounds to believe it can end, so a claim backed by the process, a measured figure and a free test gives them what they need to act from one email."
+}

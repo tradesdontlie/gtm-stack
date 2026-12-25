@@ -250,6 +250,7 @@ function wilson(numerator: number, n: number): { low: number; high: number } {
 /** An average has no range here, because a saved source gives sums and not single values. Under this many, one big value can decide it. */
 const SMALLEST_SAMPLE = 30;
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format;
+export const inUnit = (unit: Metric["unit"], x: number): string => (unit === "share" ? `${Number((x * 100).toFixed(1))}%` : unit === "money" ? usd(x) : String(Number(x.toFixed(2))));
 
 /** Says what a result shows, with the exact words it was read from and what it is worth. */
 export const told = (text: string, { evidence, source: { quote } }: Outcome, { realBuyers, note }: Worth, reads = ""): string =>
@@ -275,7 +276,7 @@ export function judge(metric: Metric, reading: MetricReading, today: Day, worth:
   const met = !tooFew && reaches(worst, target);
   const killed = !tooFew && reaches(kill, value) && !reaches(best, target);
 
-  const show = (x: number): string => (unit === "share" ? `${Number((x * 100).toFixed(1))}%` : unit === "money" ? usd(x) : String(Number(x.toFixed(2))));
+  const show = (x: number): string => inUnit(unit, x);
   const sum = unit === "money" ? usd(numerator).replace(".00", "") : numerator;
   const number = `${metric.name}: ${denominator === undefined ? "" : `${sum} ${range ? "of" : "over"} ${denominator} is `}${show(value)}`;
   const spread = range ? ` The real rate is probably between ${show(low)} and ${show(high)}.`

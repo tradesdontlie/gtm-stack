@@ -1,0 +1,36 @@
+{
+  "id": "g-exact-figure",
+  "half": "generative",
+  "kind": "rhetorical device",
+  "name": "Exact figure",
+  "definition": "A number with its unit and its condition, in place of an adjective.",
+  "example": "The median run took 7 minutes 40 seconds, over 212 runs.",
+  "counterexample": "It runs in no time.",
+  "permitted": [
+    {
+      "voice": "factual-authority",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "reason-why",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "expert-explainer",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "public-service",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    }
+  ],
+  "severity": "minor",
+  "use": "Take the number from a verified fact and keep its condition beside it.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

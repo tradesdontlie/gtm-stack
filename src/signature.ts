@@ -1,11 +1,12 @@
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
+import { once } from "node:events";
 import { readFileSync, statSync } from "node:fs";
 import { delimiter, dirname, isAbsolute, join, resolve } from "node:path";
 import { shortDigest } from "./canonical.ts";
 import { below, locate, WINDOWS } from "./paths.ts";
 import { gtmHome } from "./seal.ts";
 
-export type Purpose = "gtm-approval" | "gtm-protected" | "gtm-result";
+export type Purpose = "gtm-approval" | "gtm-protected" | "gtm-result" | "gtm-copy";
 /**
  * What ssh-keygen signs besides the file. It names the exact content, so a signing command that a person has on screen
  * makes a useless signature when the file was exchanged after they read it.
@@ -44,12 +45,12 @@ export function verifySignature(input: {
     return refuse(`The trusted-signer file ${signersFile} is in a folder that agents can change, so keep it in ${gtmHome()} instead.`);
   }
   if (!isFile(signers)) {
-    return refuse(`The trusted-signer file ${signersFile} is missing, so create it by hand with the word "approver" and your public key on one line.`);
+    return refuse(`The trusted-signer file ${signersFile} is missing, so the owner runs the setup command once in their own terminal.`);
   }
   const trusted = readFileSync(signers, "utf8");
   // PowerShell's `>` adds a byte-order mark, which ssh-keygen reads as part of the name "approver".
   if (/^\uFEFF|\0/u.test(trusted)) {
-    return refuse(`The trusted-signer file ${signersFile} has a text format that ssh-keygen cannot read, so save it as UTF-8 without a byte-order mark.`);
+    return refuse(`The trusted-signer file ${signersFile} has a text format that ssh-keygen cannot read, so run the setup command, which repairs it, or save it as UTF-8 without a byte-order mark.`);
   }
   if (!/^\s*[^#\s]/mu.test(trusted)) {
     return refuse(`The trusted-signer file ${signersFile} names no key, so add the word "approver" and your public key on one line.`);
@@ -73,13 +74,26 @@ export function verifySignature(input: {
 }
 
 /** The owner's private key, protected by a passphrase that no program knows. */
-export const keyFile = (): string => join(gtmHome(), "approver_key");
+export const keyFile = (home = gtmHome()): string => join(home, "approver_key");
 
 /** Refuses a path that is not safe to print in a command. These characters act inside double quotes in at least one of cmd, PowerShell and bash. */
 export function mustBeTypable(path: string): void {
   if (/[$`"%!\p{Cc}\u201C-\u201F]/u.test(path)) {
     throw new Error(`The path ${path} contains a character that a terminal could run as a command. Rename the folder and try again.`);
   }
+}
+
+/** What `ssh-keygen` needs to sign. `content` is the short digest of what the person read. */
+export const signArgs = (file: string, purpose: Purpose, content: string, key: string): string[] =>
+  ["-Y", "sign", "-f", key, "-n", namespace(purpose, content), resolve(file)];
+
+/** Signs at the terminal that the owner started this program in. ssh-keygen asks for the passphrase itself, so no program here ever has it. */
+export async function signAtTerminal(file: string, purpose: Purpose, content: string): Promise<boolean> {
+  const program = findSshKeygen();
+  if (!program) throw new Error("The program ssh-keygen was not found, so install OpenSSH and try again.");
+  const run = spawn(program, signArgs(file, purpose, content, keyFile()), { stdio: "inherit" });
+  const [code] = await once(run, "close") as [number | null];
+  return code === 0;
 }
 
 /** The command for the person to run in their own terminal. It asks for the passphrase of their key. `content` is the short digest of what they read. */

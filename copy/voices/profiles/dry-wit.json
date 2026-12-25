@@ -1,0 +1,221 @@
+{
+  "id": "dry-wit",
+  "name": "Dry wit",
+  "family": "wit",
+  "clashes": [
+    "public-service"
+  ],
+  "version": "1.0.0",
+  "voice": "dry-wit",
+  "summary": "One calm line that treats the reader as clever and leaves the last step of the thought to them.",
+  "humor": "dry, with a sting",
+  "moves": [
+    {
+      "name": "Leave the gap",
+      "how": "States half of the idea and trusts the reader to work out what it says about them."
+    },
+    {
+      "name": "Bend a known phrase",
+      "how": "Takes a common saying or fixed expression and changes or rereads one part of it."
+    },
+    {
+      "name": "Flatter by threat",
+      "how": "Hints at the price of not being well informed, such as being passed over or found out."
+    },
+    {
+      "name": "Polite question",
+      "how": "Asks a courteous question that is uncomfortable to answer honestly."
+    }
+  ],
+  "never": [
+    "Explains the joke.",
+    "Uses an exclamation mark.",
+    "Tells the reader to buy or subscribe.",
+    "Lists a feature, a price or an offer.",
+    "Praises itself directly.",
+    "Runs past one short thought."
+  ],
+  "measures": {
+    "words": 83,
+    "sentence": {
+      "mean": 7.5,
+      "variance": 13.9
+    },
+    "functionWords": {
+      "the": 7.2,
+      "a": 2.4,
+      "of": 2.4,
+      "and": 0,
+      "to": 4.8,
+      "in": 3.6,
+      "that": 0,
+      "it": 2.4,
+      "is": 1.2,
+      "but": 1.2,
+      "so": 0,
+      "not": 0,
+      "for": 2.4,
+      "with": 0,
+      "this": 0,
+      "if": 1.2,
+      "just": 1.2,
+      "or": 1.2,
+      "because": 0,
+      "when": 0
+    },
+    "contractions": 2.4,
+    "punctuation": {
+      "comma": 2.4,
+      "question": 3.6,
+      "exclamation": 0,
+      "semicolon": 0,
+      "colon": 0,
+      "dash": 0,
+      "bracket": 0
+    },
+    "person": {
+      "i": 1.2,
+      "we": 1.2,
+      "you": 4.8,
+      "they": 0
+    },
+    "openers": [
+      [
+        "in",
+        0.18
+      ],
+      [
+        "aged",
+        0.09
+      ],
+      [
+        "great",
+        0.09
+      ],
+      [
+        "hello",
+        0.09
+      ],
+      [
+        "i",
+        0.09
+      ]
+    ],
+    "concrete": 83,
+    "formality": 51
+  },
+  "limits": {
+    "emoji": "never"
+  },
+  "samples": [
+    {
+      "url": "https://www.inpublishing.co.uk/articles/well-red-2291",
+      "title": "In real life the tortoise loses",
+      "date": "1990s",
+      "channel": "poster",
+      "audience": "ambitious business people",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (The Economist, AMV BBDO); quoted in an article by the publisher's own marketing team",
+      "id": "164d08471bf7",
+      "words": 6,
+      "excerpt": "In real life the tortoise loses"
+    },
+    {
+      "url": "https://www.inpublishing.co.uk/articles/well-red-2291",
+      "title": "It's lonely at the top, but at least there's something to read.",
+      "date": "1980s",
+      "channel": "poster",
+      "audience": "ambitious business people",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (The Economist, AMV BBDO); quoted in an article by the publisher's own marketing team",
+      "id": "6794f9ce9e42",
+      "words": 12,
+      "excerpt": "It's lonely at the top, but at least there's something to read."
+    },
+    {
+      "url": "https://collections.vam.ac.uk/item/O75423",
+      "title": "Management trainee",
+      "date": "1988",
+      "channel": "poster",
+      "audience": "ambitious business people",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (The Economist, AMV BBDO); quoted in a museum catalogue",
+      "id": "71a833407611",
+      "words": 9,
+      "excerpt": "I never read [name].\" Management trainee. Aged 42"
+    },
+    {
+      "url": "https://www.inpublishing.co.uk/articles/well-red-2291",
+      "title": "In a meeting of minds would you be sent out for the biscuits?",
+      "date": "2000s",
+      "channel": "poster",
+      "audience": "ambitious business people",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (The Economist, AMV BBDO); quoted in an article by the publisher's own marketing team",
+      "id": "7849d21604fe",
+      "words": 13,
+      "excerpt": "In a meeting of minds would you be sent out for the biscuits?"
+    },
+    {
+      "url": "https://www.inpublishing.co.uk/articles/well-red-2291",
+      "title": "Great minds like a think",
+      "date": "1990s",
+      "channel": "poster",
+      "audience": "ambitious business people",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (The Economist, AMV BBDO); quoted in an article by the publisher's own marketing team",
+      "id": "a66a655a3f79",
+      "words": 5,
+      "excerpt": "Great minds like a think"
+    },
+    {
+      "url": "https://www.inpublishing.co.uk/articles/well-red-2291",
+      "title": "Hello to all our readers in high office",
+      "date": "1990s",
+      "channel": "poster",
+      "audience": "ambitious business people",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (The Economist, AMV BBDO); quoted in an article by the publisher's own marketing team",
+      "id": "a7a0a714f1a5",
+      "words": 8,
+      "excerpt": "Hello to all our readers in high office"
+    },
+    {
+      "url": "https://www.inpublishing.co.uk/articles/well-red-2291",
+      "title": "If you buy it just for show, sooner or later it will",
+      "date": "1990s",
+      "channel": "poster",
+      "audience": "ambitious business people",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (The Economist, AMV BBDO); quoted in an article by the publisher's own marketing team",
+      "id": "b94482752c57",
+      "words": 12,
+      "excerpt": "If you buy it just for show, sooner or later it will"
+    },
+    {
+      "url": "https://www.inpublishing.co.uk/articles/well-red-2291",
+      "title": "Would you like to sit next to you at dinner?",
+      "date": "1990s",
+      "channel": "poster",
+      "audience": "ambitious business people",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (The Economist, AMV BBDO); quoted in an article by the publisher's own marketing team",
+      "id": "c2e9c520c23a",
+      "words": 10,
+      "excerpt": "Would you like to sit next to you at dinner?"
+    },
+    {
+      "url": "https://www.inpublishing.co.uk/articles/well-red-2291",
+      "title": "What exactly is the benefit of the doubt?",
+      "date": "2000s",
+      "channel": "poster",
+      "audience": "ambitious business people",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (The Economist, AMV BBDO); quoted in an article by the publisher's own marketing team",
+      "id": "ebaa19347535",
+      "words": 8,
+      "excerpt": "What exactly is the benefit of the doubt?"
+    }
+  ],
+  "prints": "+CgGs2J5/GfVm8+A3Mi6FNV479cb0KAl8HV4a19aAXA/XpTuBnSr9ARWCjzZgtIFClUpe0KXETxuaEwFGK71rW6FHYOiT2CuJyHGQaa0K4no7VUNM/9ys7zcMA9AJvT/VZgki0/YZJup1b0PamwRAuUwbAAjlrORbWMDZkmsgkQPtzdxl+bze3P0m3BCrWXKnNuuXF47vuvYG01b"
+}

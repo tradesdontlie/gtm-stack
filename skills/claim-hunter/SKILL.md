@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Claim hunter
 
-Run this on every asset after `unslop` and before review. The program finds numbers and quotes with no claim. You are here for everything it cannot see.
+Run this on every asset before review. The program finds numbers and quotes with no claim. You are here for everything it cannot see.
 
 Give the asset and its claims to the `claim-hunter` agent, or run `gtm_review` with the `claims` lens. Then act on what comes back:
 

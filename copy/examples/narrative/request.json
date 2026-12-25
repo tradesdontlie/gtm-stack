@@ -1,0 +1,70 @@
+{
+  "practice": true,
+  "style": "narrative",
+  "product": "Harbor Lane Bakery",
+  "what": "a bakery that sells one kind of bread",
+  "reader": "people in the neighborhood who walk past and have never come in",
+  "awareness": "problem",
+  "channel": "about-page",
+  "action": {
+    "do": "come in before ten for a warm loaf",
+    "words": [
+      "before ten"
+    ]
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "text": "Ines Calder opened the bakery in 2011 and agreed to be named.",
+      "source": "practice"
+    },
+    {
+      "id": "F2",
+      "text": "She sold eleven kinds of bread in the first year.",
+      "source": "practice"
+    },
+    {
+      "id": "F3",
+      "text": "In February 2012 the big oven broke, and only the small one worked for six weeks.",
+      "source": "practice"
+    },
+    {
+      "id": "F4",
+      "text": "The small oven holds one kind of loaf at a time, so she baked only the rye.",
+      "source": "practice"
+    },
+    {
+      "id": "F5",
+      "text": "She sold more rye in those six weeks than all eleven breads in the six weeks before.",
+      "source": "practice"
+    },
+    {
+      "id": "F6",
+      "text": "The bakery has sold only rye since then.",
+      "source": "practice"
+    },
+    {
+      "id": "F7",
+      "text": "The first loaves come out at 7 a.m. and are usually gone by 10 a.m.",
+      "source": "practice"
+    }
+  ],
+  "language": [
+    {
+      "text": "You're the rye place.",
+      "source": "practice",
+      "permission": "public"
+    },
+    {
+      "text": "I thought you were closed, the window is so empty.",
+      "source": "practice",
+      "permission": "public"
+    }
+  ],
+  "rivals": [
+    {
+      "text": "Our artisan breads are lovingly crafted with passion, using only the finest ingredients.",
+      "source": "practice"
+    }
+  ]
+}

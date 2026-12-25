@@ -1,0 +1,56 @@
+{
+  "practice": true,
+  "style": "answer",
+  "product": "Rollcall",
+  "what": "software that finds substitute teachers for school districts",
+  "reader": "people who run the office of a small school and ask one another for help in a forum",
+  "awareness": "problem",
+  "channel": "reddit",
+  "action": {
+    "do": "nothing",
+    "words": []
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "text": "Texts every qualified substitute at once when a teacher reports an absence.",
+      "source": "practice"
+    },
+    {
+      "id": "F2",
+      "text": "The first substitute who answers yes gets the job, and the others are told that it is filled.",
+      "source": "practice"
+    },
+    {
+      "id": "F3",
+      "text": "In the spring 2026 pilot, 9 districts filled 83% of absences before 6 a.m.",
+      "source": "practice"
+    },
+    {
+      "id": "F4",
+      "text": "Before the pilot the same districts filled 51% by 6 a.m.",
+      "source": "practice"
+    },
+    {
+      "id": "F5",
+      "text": "Works by text message. Substitutes install nothing.",
+      "source": "practice"
+    }
+  ],
+  "language": [
+    {
+      "text": "I have a list on the fridge and I just start calling.",
+      "source": "practice",
+      "permission": "public"
+    }
+  ],
+  "rivals": [],
+  "note": "The forum does not want advertising. An answer that helps is welcome.",
+  "occasion": {
+    "text": "Three teachers out this morning and I called 14 people before anybody picked up. We are a district of four schools with no budget for a big system. How do you all handle the 5 a.m. calls?",
+    "source": "https://forum.example/t/211",
+    "date": "2026-12-15",
+    "why": "The author asks for exactly the thing that the product does, and a good answer helps them today.",
+    "answer": true
+  }
+}

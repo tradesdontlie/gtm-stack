@@ -1,0 +1,39 @@
+{
+  "id": "d-living-object",
+  "half": "diagnostic",
+  "kind": "slop pattern",
+  "name": "Living object",
+  "definition": "Gives a tool a will or a feeling.",
+  "example": "Your spreadsheet wants a holiday.",
+  "counterexample": "Your spreadsheet has 400 rows.",
+  "permitted": [
+    {
+      "voice": "absurdist",
+      "max": 3,
+      "why": "Its borrowed world needs living things.",
+      "attitude": true
+    },
+    {
+      "voice": "cheeky-mascot",
+      "max": 2,
+      "why": "The speaker is a character.",
+      "attitude": true
+    },
+    {
+      "voice": "dry-wit",
+      "max": 1,
+      "why": "One such line can carry the joke.",
+      "attitude": true
+    }
+  ],
+  "severity": "minor",
+  "detect": {
+    "type": "regex",
+    "pattern": "\\b(?:spreadsheet|software|data|app|platform|dashboard|tool|payroll|inbox|calendar)s? (?:has|have|wants?|knows?|loves?|hates?|thinks?|understands?|speaks?|works? (?:hard|tirelessly)|never sleeps)\\b(?! (?:\\d|a (?:limit|bug|new)|been|no\\b|to\\b))"
+  },
+  "blocks": false,
+  "fix": "Say what it does.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "pstack unslop rule 32, MIT, Copyright (c) 2026 Lauren Tan"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "g-model-apology",
+  "half": "generative",
+  "kind": "annotated exemplar",
+  "name": "Fault, repair, effect",
+  "definition": "Says who was wrong, what was done and what the reader gets.",
+  "example": "We got your payroll wrong. We've fixed it, and your team will be paid by noon.",
+  "counterexample": "We apologize for any inconvenience this may have caused.",
+  "permitted": [
+    {
+      "voice": "accountable-human",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    }
+  ],
+  "severity": "minor",
+  "use": "Note the active verb with 'we' as its subject, and the hour.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "calibration line of the brief, fictional"
+}

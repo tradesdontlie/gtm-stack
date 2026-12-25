@@ -1,0 +1,27 @@
+{
+  "id": "d-sweeping-universal",
+  "half": "diagnostic",
+  "kind": "formulaic structure",
+  "name": "Sweeping opener",
+  "definition": "Opens with a rule about everyone in order to reach one reader.",
+  "example": "Every successful business runs on trust.",
+  "counterexample": "Every tip is checked twice.",
+  "permitted": [
+    {
+      "voice": "dry-wit",
+      "max": 1,
+      "why": "The false rule sets up the turn.",
+      "attitude": true
+    }
+  ],
+  "severity": "minor",
+  "detect": {
+    "type": "regex",
+    "pattern": "(?:^|[.!?]\\s+|\\n)(?:every|all|any|no) (?:great|successful|good|smart|modern|growing|busy|thriving)\\b"
+  },
+  "blocks": true,
+  "fix": "Start with this reader.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

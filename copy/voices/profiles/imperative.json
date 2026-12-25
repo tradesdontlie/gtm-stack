@@ -1,0 +1,247 @@
+{
+  "id": "imperative",
+  "name": "Imperative",
+  "family": "conviction",
+  "clashes": [],
+  "version": "1.0.0",
+  "voice": "imperative",
+  "summary": "A coach talking straight to one person in short beats that repeat, build and stop.",
+  "humor": "none",
+  "moves": [
+    {
+      "name": "Repeat the opening",
+      "how": "Starts line after line with the same word or phrase, then breaks the pattern once."
+    },
+    {
+      "name": "Doubt, then order",
+      "how": "Names the doubt or the rule put on the athlete, then answers it with a command."
+    },
+    {
+      "name": "Lesser goal, bigger goal",
+      "how": "Tells the reader not to settle for one aim and gives a larger one right after."
+    },
+    {
+      "name": "One-breath lines",
+      "how": "Keeps most sentences under ten words and lets fragments stand alone."
+    },
+    {
+      "name": "Late turn",
+      "how": "Saves the shortest and strongest line for the end, as an order, a dare or a promise."
+    }
+  ],
+  "never": [
+    "Describes a product, a feature or a price.",
+    "Uses an exclamation mark.",
+    "Says please or softens an order.",
+    "Explains how to do the thing.",
+    "Promises that it will be easy."
+  ],
+  "measures": {
+    "words": 917,
+    "sentence": {
+      "mean": 5.3,
+      "variance": 17.3
+    },
+    "functionWords": {
+      "the": 2.3,
+      "a": 2.2,
+      "of": 0.9,
+      "and": 1.6,
+      "to": 1.6,
+      "in": 0.7,
+      "that": 0.8,
+      "it": 1.3,
+      "is": 1,
+      "but": 0.3,
+      "so": 1.4,
+      "not": 0.5,
+      "for": 1.1,
+      "with": 0.3,
+      "this": 0.1,
+      "if": 2.2,
+      "just": 0.7,
+      "or": 0.4,
+      "because": 0.3,
+      "when": 0.5
+    },
+    "contractions": 7.4,
+    "punctuation": {
+      "comma": 4.4,
+      "question": 1.1,
+      "exclamation": 0,
+      "semicolon": 0,
+      "colon": 0.1,
+      "dash": 0.2,
+      "bracket": 0
+    },
+    "person": {
+      "i": 1.5,
+      "we": 3.9,
+      "you": 5.8,
+      "they": 0.8
+    },
+    "openers": [
+      [
+        "better",
+        0.25
+      ],
+      [
+        "you",
+        0.12
+      ],
+      [
+        "don't",
+        0.07
+      ],
+      [
+        "if",
+        0.06
+      ],
+      [
+        "so",
+        0.06
+      ]
+    ],
+    "concrete": 76.4,
+    "formality": 37
+  },
+  "limits": {
+    "exclamation": "never",
+    "emoji": "never"
+  },
+  "samples": [
+    {
+      "url": "https://www.manifestowriting.com/database/nike-so-win/",
+      "title": "So Win",
+      "date": "2025-02",
+      "channel": "film script",
+      "audience": "women in sport and their audience",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (Nike, Wieden+Kennedy); transcription on a third-party page",
+      "id": "0742e3746ccb",
+      "words": 101,
+      "excerpt": "You can't be demanding. You can't be relentless. You can't put yourself first. So put yourself first. You can't be confident. So be confident."
+    },
+    {
+      "url": "https://www.cbssports.com/nfl/news/nike-releases-colin-kaepernick-ad-to-debut-during-falcons-eagles-featuring-serena-lebron",
+      "title": "Dream Crazy",
+      "date": "2018-09-05",
+      "channel": "film script",
+      "audience": "athletes of every level",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (Nike, Wieden+Kennedy); quoted in full in a news article",
+      "id": "1473c838a3c9",
+      "words": 209,
+      "excerpt": "If people say your dreams are crazy. If they laugh at what you think you can do. Good. Stay that way."
+    },
+    {
+      "url": "https://www.manifestowriting.com/database/nike-dream-crazier/",
+      "title": "Dream Crazier",
+      "date": "2019",
+      "channel": "film script",
+      "audience": "women and girls in sport",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (Nike, Wieden+Kennedy); transcription on a third-party page",
+      "id": "16a8d21e7f74",
+      "words": 123,
+      "excerpt": "If we show emotion, we're called dramatic. If we want to play against men, we're nuts. And if we dream of equal opportunity, delusional."
+    },
+    {
+      "url": "https://www.manifestowriting.com/database/nike-why-do-it/",
+      "title": "Why Do It?",
+      "date": "2025-09",
+      "channel": "film script",
+      "audience": "young athletes",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (Nike, Wieden+Kennedy); transcription on a third-party page",
+      "id": "1acea9d25bee",
+      "words": 57,
+      "excerpt": "Why do it? Why would you make it harder on yourself? Why chance it? Why put it on the line?"
+    },
+    {
+      "url": "https://www.creativebloq.com/news/nike-ads",
+      "title": "Yesterday You Said Tomorrow",
+      "date": "2008",
+      "channel": "billboard",
+      "audience": "athletes of every level",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (Nike, Wieden+Kennedy); quoted in an article",
+      "id": "259de05cf430",
+      "words": 4,
+      "excerpt": "Yesterday You Said Tomorrow"
+    },
+    {
+      "url": "https://digitalsynopsis.com/advertising/nike-you-cant-stop-us/",
+      "title": "You Can't Stop Us",
+      "date": "2020-07-30",
+      "channel": "film script",
+      "audience": "athletes of every level",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (Nike, Wieden+Kennedy); transcription on a third-party page",
+      "id": "2a117c36d33b",
+      "words": 93,
+      "excerpt": "We're never alone. And that is our strength. Because when we're doubted, we'll play as one. When we're held back, we'll go farther. And harder."
+    },
+    {
+      "url": "https://creativebloq.com/news/nike-ad-play-for-the-world",
+      "title": "Play Inside, Play for the World",
+      "date": "2020-03",
+      "channel": "social media ad",
+      "audience": "people at home in the pandemic",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (Nike, Wieden+Kennedy); quoted in an article",
+      "id": "4f4829e44032",
+      "words": 21,
+      "excerpt": "If you ever dreamed of playing for millions around the world, now is your chance. Play inside, play for the world"
+    },
+    {
+      "url": "https://www.manifestowriting.com/database/nike-find-your-greatness/",
+      "title": "Find Your Greatness",
+      "date": "2012",
+      "channel": "film script",
+      "audience": "athletes of every level",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (Nike, Wieden+Kennedy); transcription on a third-party page",
+      "id": "7c11f9de165a",
+      "words": 69,
+      "excerpt": "Greatness. It's just something we made up. Somehow we've come to believe that greatness is a gift. Reserved for a chosen few. For prodiges."
+    },
+    {
+      "url": "https://www.manifestowriting.com/database/nike-if-you-let-me-play/",
+      "title": "If You Let Me Play",
+      "date": "1995",
+      "channel": "film script",
+      "audience": "parents and the general public",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (Nike, Wieden+Kennedy); transcription on a third-party page",
+      "id": "875b157cf7c2",
+      "words": 70,
+      "excerpt": "If you let me play I will like myself more. I will have more self-confidence. I will suffer less depression."
+    },
+    {
+      "url": "https://musebyclios.com/?p=44666",
+      "title": "For Once, Don't Do It",
+      "date": "2020-05-29",
+      "channel": "film script",
+      "audience": "the American public",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (Nike, Wieden+Kennedy); quoted in a trade article",
+      "id": "c6c0e65a6e78",
+      "words": 55,
+      "excerpt": "Don't pretend there's not a problem in America. Don't turn your back on racism. Don't accept innocent lives being taken from us."
+    },
+    {
+      "url": "https://www.manifestowriting.com/database/nike-just-be-better/",
+      "title": "Just Be Better",
+      "date": "2020",
+      "channel": "film script",
+      "audience": "athletes of every level",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (Nike, Wieden+Kennedy); transcription on a third-party page",
+      "id": "d2371365671c",
+      "words": 115,
+      "excerpt": "Kobe taught us to be better. Better dreamer. Better waker. Better stretcher. Better walker. Better talker. Better walking the walk and talking the talk."
+    }
+  ],
+  "prints": "+4dRZHhx+BibcVMH+EO2L38z+F2Eng8E+HVbNypV+KAotHbR+L/AY/kN+LuqsLdK+NocgkXb+Y+cK7C/+kEg8CBa+p8hF4+w/+FXYuDT/+zxahFM/1ACM0qD/CQZr/HL/DRoLT5S/E0D6tPT/G5pqf8W/JOdSsxf/fObyP1+/j2gYQ8C/oTv0BCT/s/9P9ml/sYBi5r//ywU1sSL03vCm9DQ0A2LLu7k0B5vuyak0EBmMF5J0FF8gBMa0RVS5dri0aq3H6/10efzR0wI0hY/Q6qf0kmBtDH/0oP+ys8E0xKAaI0X1ByW8s3P1FltJu8Q1Fr8wYWZ1LEOBJsx1g1vh63n1i29avd11o1wOogh1xKtI3MP21N1oo5m2V207/zE2X7FDVOL2hWAUppL2n2P5F5w2nC0fHZg2wSBIV822xcum/yT32kyI1eb34cciytT37h/G4f938tgYQmO3Ecxgi1t3J4Z5R5w3N0FM6q43Qfji7Hr3VucwzpH3chehjxN3l5H9Fkc3lDv3iOH3mkf42kp3oQuLhD53oaBBVsX3qU6NLo/3quNw7Ij3tiIcXhv3wd8SToC3yzVmSJH3zWIAotH4/4FNaxp48msVJbS4BX2Tz/44BbeYNDY4Bl1C7nb4FlGzysB4JxGUYjP4OaOLHwo4OpM+7Up4a03f1rB4aR6eTez4cKpa5fd4cvtfqBv4dR91cCh4ezXu4734fj4EIlO4kBKd+Ry4o2qs2aI4snTMnJl4tSLwr+N4w9/gOzn5++dq/d355UHc1gH5JK/m4Cw5KoyQK6i5Tui2ROP5VzkDBii5cAALsJP5gbMLm0x5kBSrv735ka3J1Al5oojWUSs5r5tBoAQ5sL79Oew5vACB0JQ5vaBtmrv62WsuUiG63fAMy/b65SK+/NP6DXcASTS6EguhrMY6Gfs9SMC6LDknwWR6NLBuZCd6OACKAEs6V1HtZn16gfOne4B6jVoo5A26lYlLyww6lhPrz0E6p9F3LY/6qBGkR6C6ygJboIq6yupr4Ti7+Y2Wizh71w1DdhO72Zgu4Um7AV6Grbc7FP2SMEy7JE4mq1u7Wh/lJbG7Xp26H/p7fFNgrxM7lYprHZv7muIjvL87swqntJ27xrAekEr7yw0zd/p7zjOouiA8B7XCsEt8IfFN94t8N5BYTED8Uj1zKvH8UxkYyax8ZAAhnmg8amhZqYl8hDz4lla8jkPeIqn8ncgmu688rYixLdh8vg4kneX8ySQYA488yct5D2s9/ZvOZQU9/fXNtsq91ikzMd093h7ThUn98cbR4Sw992QXyQj9DBrdR9b9M8G5QjR9QPwhzB39YQodVBY9epPdZox9ewqatyj9ey6YNsn9nmdgTbz9tB9YyJc9x+3pGsz9ywkpYHGA0TDLQUjA7VLC5BvABXkJKiIADzU+v66AFhprC4FAN+3gbmUAUmbcVY0AatqOyAJAkx1I/0qAm1aGb0LAoP0/zb7AqriU7p3B/tADHuCB1ylk+7aB5f5Q5M5B9JuVdn3B9OMNhsZBB5IWbGuBB8yEXeVBC7JWEZIBHoqzVRjBJ4r+SvbBK+g5uYFBL2eQESyBWpdifJmBXYQ53u1BcNuKicwBeGHVFHCBjbVaS40Bju8GKyhBlHSUVBeBmW49B4YBqwig+2pBuiNwxUIBwjxO+eUByHkxji9ByqpsIirC+uPQpoBC4KwUcj8C8U2Sj+sC9CCjaCpCBJhRmgpCBl7Y3haCDaugAEhCEH9yAnWCGnGWwxiCJPWqjeSCNYX5iZUCTPDihgECTsLeKkYCUpMiQNmCVc2V8EHCZetMvyrCyzavAVSD8rjnboIDAngzx/kDGi6/mm+DQc3UCW+DQfUAzXADUyYpsw2DVN21/WyDY1Q9Rm7DYpS6p/TDeZV4A04Dfevp1jhDkxl0/7QDqHmTmh2DyAdn2/WEC/HSlwDED5Uj9CaEDbKWrBREI4+JaJhEI9ncn+CEKPLy57GEXJwIZm2EXXcly+yEZLtwb1EEeWT4j6cEkjteenPErAlm5N9EuTxx5mWF/ULeAqXF0utuibXF1YEIm+GF4kC0HQdFA/Z6B4XFCQvfckNFFfkRTVRFGsmB6dfFSvuw4d4FeGkTognFekVEGXTFgXRC+VeFpvDbLD2G+UXdpmfGDrYXs6SGNMKz+NkGNjoaB2mGPz5XbEJGQj2R1TmGRm8Xph8GZjYFtsZGbdk+T8rGcybcmEoGfVuBydeGjAybArjGpiJRcs+Gtcly7V9GupY4+6fGuvhsiLOH4xt+8RiHB5WM0Q6HFCEkMy/HGwjt9u7HI7vuJJXHIppofrrHZeQAdSzHbjqBWu8HeRCwXv5Hgh5MA2SHgpMl1d6Hkf9vW5UHqhMMf6CHtjLmIDHHv+1v9PMI0CqSTZQI7M65kUZI9TdtyA1IAukoiGGIHaAMilTIN+8NqprIRZH9glhIWFtWgblIXJVQknyImNwvMV5IuvDLc5yIx4pZVmvIzEOoFCOJ750p8FHJUlHSAWyJYleKKZyJcOKKRPdJcsPR61PJdbc7E2yJf2g2gveJmwwT38wJqA88CqzJx0zG2KMJzYjtVmXK+nleM8FK18gFpPJKM5DH4RyKUSrGvRRKXDnFuXCKXEn/01PKgsG8CZkKj9b23q5KmfDT8cHL+Yf/V65L3/l4ENBL3fmiqB5L6a2absRL8IBU/50LCcA0tNNLEcYCKgVLM2BorNYLd30+wbNLlHYg5YQLxoj3evKLxsugGTlLyLXk6oNM+bObE7HM/gw7tnEMETW63k7MQh7tvRYMVq1njqgMdAUTV7sMg04W39AMg5uFyymMivVsuVkMskbuThJN1UhzF3zNEM8kBtYNIKoDx47NSJM5iURNSeeX8u6NT9RkR7nNVGVbMkPNWgiBB3FNXDyj+LRNXPnnCPZNXzFcOueNidjEljuNnzTD2w6NuEbqZd8O2SHEmauOBpQ5WkUOHr0KCQBOHsFKnQZOXQNN47OOblpIiF1Og5Ea9V4Olmw3oh0OpTgRmwWOq8VudYMOqofT3MPOtFPxpzpOucMaMy+Ow4ei6+OOwtaZNAgP/sqe0JyP09YL0mTPDIo9bAgPXsOdcBFPrACOC1OQ1BEWfzhQA5JMzb9QAB8eeRPQBbPEqu4QEF/96TgQM3qxLVCQMKeKcjrQO8CyoQNQR9mZ71nQSVYwvVvQUije78KQbLLBbgiQu5XibUGQxg+PW/aQyIeAdH9R/blBk+HR7YmhfHiRC5g5XGwRFoEqpbYRPDwiSuFRS34VCNsRSDGFfW6RWYEWoEyRZSirNvXRZcB5XDaRZdaHd7ZRe7iAMqEReeGc2fMRkeaE0LWRl0/1xtFRnNGpLZHRvDUhM1VS68g5k2aS7KcBgBuS9960s6BS9c+ngfRSDD6WvOHSHOjE0RjSNaMBbBUSQlTzcqLSSrfKXdXSUs2nvWnSX6WPvpDSYfVT0YlSapd9vz8ScD/5Xj0SgXutaLqShW+T5WYShvgZPo0SjZLQuKxSlz/o/EXSqr4Tl0RSr8hBErrSt2LBObCT+8Ot5F3T+Kw2+0VTAv9NfwhTKlzjHw7TT0qDaPtTUCUyYpSTW2/IPEUTZR92CXxThSqinmbTsH5m+AzTtCwyuHETwA3hw2uTxHKLA0iU8m83FO8UAztxPwmUPXBj5HSUPhPJCpMUQtqWgeNUS6FOPMDUSMUYBvbUXa6HDMHUaQ1Gc5HUqQwj5+sUqk2kPTrUxEwZ6uyV/7MzCcwV2Ka9OY7VAHwaUnyVHP2wX1wVIEqCdBLVNKzlqQJVQk+JSKzVTHp9n0/VbQN1fSmVfk0h6ThVlfPzIVNVmv0vZQAVuKgwRyaVxKzw0MoVxdDPFciW/u9bD+rW/xAM7SaWIXa/Q3/WQ+MrKPyWcBUfLVkWdJm3O9uWeZnhMIVWf87q/9ZWiEs7CRhWjIZdJhyWoHMhletWpFq1qAyWs+pLWoLWxgMQyZcWz9+JeUJX0SbjfqDX3/M5SQkX46wuBFjX6D1OG77XD8pJ6UVXFCS7xftXFltTrfnXFxBh9wOXH7NxdHoXJaEy79aXK9RXd+AXKrcjEnyXNElo4+PXQvDPEDTXRn0zrdDXU1wn4KyXVMQ2FN3Xb2gANTmXisIH39KXntP4AONXpFE1e4eY3bdcpnkY8fxsI8rYD3cdVx8YISt9m5QYSCN1lwwYXP5RZ15YXQz3OZGYaLHWmtDYcxGiW+3YfrsT5TzYk2ZiZCgYk74XM00Z/hdK2FuZ2enYfUjZ6lmEzz1ZCuem8ZIZFIJrg0SZG2ccVt+ZPE7r+COZeu3FODBZkekGjrWZnlk64PQZoZEGRm4aBHEO7MNaIOJirXEaJHW8WM1aLom1ctzaQ73jmNgaQ8VpgonaRBPIaLqaYMaTHg1ag5docapaku7s0/caquXrbPub1F9MpkvbGM05nImbM5IcqJwbNQTCcsgbNUyp/i5bRw54DoobSgODDRybTW2PL3CbYG1GW8kbYflSfnMbgmBFzfybijYPDhpbjG+XxnKbksc6r3YbnaaN5rKboo9gzH+btnr3T8sbwP0cySic+ttCkM6c1JrZT/Cc4YaMuDZcC1sLqjRcE8EngZFcGNh0zCRcHTGyN4PcI8wJHIJcRGYvbzRcZupvbVncheL7M44cqDmrV3WcqgYwU1ycr7vHeKXcvSMLtNbcvZEyE7bcxl+0kvXd/wnjpN3d2cZKlXhd9NiA/+7dIu5ZqLedKTklNuCdQFKUcdAdRAmW6/FdTHSKL9ldeYhqdcedndsEwwCdu5wm8yke+CsDLT6e/jj8JJae2n4T0KDe7jZM1kaeFvky6PheL48V/0teWPzUFHAeWuuSPZieX57w3XhekSaaBv3eo8v6o5Xesgr9aO1eyElYxsUeyUEJeKUf+J6MC9hf+xGvQPkf/vgdJFtf5NSexU1fAfOUUr9fEgH9w0OfEyqOf34fFdd/ZQYfGtzxHXAfKT1xgvcfMzAlxL3fTiFCCQ0fW4HhM08fWSf0y4VfYfl6O9/fcEwtIS9fnQi17HZfnRcxT3Tfr1NGv/Ofy+fUYBMfyCRZu8yg+bhBduAg6yDNiLvgCb3YjQRgCkMtgXjgE/pOtBEgLENpS/tgLoOT9FygRvRiMd0gXRWPoyfgd7nmkQhgfo/aCSsgraZXZ4PguJcprvjgwSd762GgyXnJvDxh+Wtu2i5h/1ZT785h/oB/Zglh3rr++Q9hG7ehJ07hGyuWBgJhJYulr71hSrec874hTNIOHX7hV3alP8BhZzG8gz6heoTEXxphfmRkgaUhfrBui9vhkbwzhBIhs8V3cpDhwcv3n7Yi4+syJdEiAFcq2yyiAjlmB5QiGqPv731iP6u5K7sidasDK7nie4wCQcXikD2bzdLipPWQeZfj/m62WUQj0DFJhVIjAqo4jBQjCr9WyzgjFvI2b/hjRDKXVd5jTh7PZKWjUAOU2MPjYohalIAjYuJSUwnjbSBn0U9jibX6sh9jjxrEpYajtgwQNZjk+zMFRyBk2csbhAVkJhfWx5GkPxgLrxUkXamO+zwkXyhHZLQkdDRf1TQkfLnGWCzkm2oqidol/y9t6Uvl1mW6lgFlFoCupQ7lLhgQ4CRlT5Z+d0alTcpPvfglXcyKwbHleRZqDGbllcTX9YVlnZCpGTnlpogUFValqRBWIofm49uZfINmC2h+hgImLppueGumOa3OpjpmaC/w2y5maTsaZqKmfI+zEndmn66ZtTGmnW1ijiEmpw31GrlmvYOAb13mwsVaDcKn3it5MHAnBXnhW+SnL4UwaDsnX9z9Lr7nXLcbd6CndURjs9tnfOjftGqnfQxJmOzniKtWQEtnnhOPrfLnpUwCWkInqviqVsBnrxanDVHnssKTXk8nxYtqOgCnyAyLnzAo9tuoYNBoFGCOx9soRsExZAooYnBhABLog7nenejp5VsHZT+pGMTYO6ApIHn6tF9pJNEaOGzpPJ6vxwCpQAuPWatpSbdP328pULDDJRwpXu0eCMZpYh2duA/pomEWBqLpqYu9WHfpuFBZfyiq+QKaDPyq3FLai/gq4CSaLwdq73Om0tmq8iCoe8wqEaxtLnkqFpGchW2qIRu+1bhqLGy3nO+qMad/FCIqNyFFL88qXCRNW3AqaP6/An8qaf3Z7h0qdfY+kduqePhxMFFqkxzgD6XqpQvkMNpqtFQXSQIr7xUGfcPrB9Jni/5rF8zn0XYrIeFODaVrUJQQeNdrXmtAhsTrZSgyv5sre01ZhbYrh4lXtMPriqakLtSrkYv41K1rnIDU8wbrricss74rxb8FCVQrxsK0t8Ks+YpYdgzs45M7SvHs6wHi8z3s9K5ttJHsB34MolusBSUD7dSsC9DB9VwsGdGyF3lsLgzKUMDsPirBCzYsSg3RjjusXECsM56sYzNcu7rslupRU9bsp/rwxGRsv3/xu/5swT1U8D9swhAq2f1t8K/hlP9tKFnLscstOTfzslXtPvjYXYktUvSb6MUtVWNVjLctVc3VmxFtbdQcRMHte0GUmKqtgFOj8EZtncISGtdttTPmbxctupBWsRtu4ZQiH4Gu6C+6mzUuB89x4HtuCyMxvKOuCzmqu8uuF8AQjI0uN4jUJvkuVgKXGoHuVjGlFkEuZJKBxpsubgqbs2pud+eTVhIugrqPPmruj1ppPB9unC5+K04unmTBZjyunyjO9MCupKjN3Fav5teB/fSv6YG9QBDvDiZL/vjvLxcmn03vQqBXznPvTdxqDKYvXwCSQ57vZxZLa6evaFE3WKDvaI4/rzGvbKwHba8vjRkQ85cvnRL5by8vnay4YOQvqdGxIEcwDkOSkJYwE4oeK1+wE7euaa0wEAZFe/OwHF6KYoPwHYui445wIhs/aJgwKb5qJ2+wPpthxJLwTMupTRRwTfJ8wVpwY0sxzWXwYTtSdCSwdq51FwRweukZXmSwoDXlsa2wtPS6GQTwuEkTj6/wx0xfMmEx/JinK8qx8FxoDHqxECWx74/xV7CsV+kxdGiMDnlxnLyoTZIxojxgEuZxuajrUElxzA0Imtsy/1uZ7vzy/Q4znMDy6TyBRcTy6wCWGsxy7ApyU48yAJcGLNYyB+/TqW/yFN497AdyGY5hfIJyNX7WTgOyPdapSqqyQjPn/mayUsxREfiyVyGvYUiyWIIACihyaIMLXcEydY1CmN4yh8H6AtCyo9fP/Ibyyz+7xbtz4d2f05AzEL6hvtezMblShf6zOB6uTiHzP2reee1zQeQT21czdKsKRio"
+}

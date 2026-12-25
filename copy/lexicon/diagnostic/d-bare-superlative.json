@@ -1,0 +1,27 @@
+{
+  "id": "d-bare-superlative",
+  "half": "diagnostic",
+  "kind": "unsupported claim type",
+  "name": "Bare superlative",
+  "definition": "Ranks the product first without a test that shows it.",
+  "example": "The best payroll app for restaurants.",
+  "counterexample": "The fastest run in our October test took 4 minutes.",
+  "permitted": [
+    {
+      "voice": "absurdist",
+      "max": 1,
+      "why": "Nobody can take the claim for real.",
+      "attitude": true
+    }
+  ],
+  "severity": "blocker",
+  "detect": {
+    "type": "regex",
+    "pattern": "\\b(?:the|america's|the world's|the industry's) (?:best|leading|top|most (?:trusted|advanced|powerful|popular|reliable|loved)|number one|only)(?:[\\s-]\\p{L}+){0,3} (?:app|tool|platform|solution|software|service|product|system|choice|option|company|brand|provider|agency|team|partner)s?\\b(?! (?:in|of) (?:the|our) (?:test|tests))|(?<![\\p{L}\\p{N}])#1\\b"
+  },
+  "blocks": false,
+  "fix": "Give the test and its result, or say what it does.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

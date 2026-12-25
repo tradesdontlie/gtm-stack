@@ -1,0 +1,64 @@
+{
+  "generative": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "half", "kind", "name", "definition", "example", "counterexample", "permitted", "severity", "use", "status", "version", "source"],
+    "properties": {
+      "id": { "type": "string", "pattern": "^g-[a-z0-9]+(?:-[a-z0-9]+)*$" },
+      "half": { "const": "generative" },
+      "kind": { "enum": ["customer language", "brand voice", "proof point", "product term", "rhetorical device", "annotated exemplar"] },
+      "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+      "definition": { "type": "string", "minLength": 1, "maxLength": 200 },
+      "example": { "type": "string", "minLength": 1, "maxLength": 300 },
+      "counterexample": { "type": "string", "minLength": 1, "maxLength": 300 },
+      "permitted": { "type": "array", "items": { "$ref": "permit" }, "description": "Where a writer is offered it. An empty list means everywhere." },
+      "severity": { "enum": ["minor", "major", "blocker"], "description": "What it costs when it is used in the wrong place." },
+      "use": { "type": "string", "minLength": 1, "maxLength": 240 },
+      "status": { "enum": ["active", "retired"] },
+      "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+      "source": { "type": "string", "minLength": 1 }
+    }
+  },
+  "diagnostic": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "half", "kind", "name", "definition", "example", "counterexample", "permitted", "severity", "detect", "blocks", "fix", "status", "version", "source"],
+    "properties": {
+      "id": { "type": "string", "pattern": "^d-[a-z0-9]+(?:-[a-z0-9]+)*$" },
+      "half": { "const": "diagnostic" },
+      "kind": { "enum": ["slop pattern", "cliche", "hollow intensifier", "formulaic structure", "unsupported claim type"] },
+      "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+      "definition": { "type": "string", "minLength": 1, "maxLength": 200 },
+      "example": { "type": "string", "minLength": 1, "maxLength": 300 },
+      "counterexample": { "type": "string", "minLength": 1, "maxLength": 300 },
+      "permitted": { "type": "array", "items": { "$ref": "permit" }, "description": "Where it is a signature move and not a defect." },
+      "severity": { "enum": ["minor", "major", "blocker"] },
+      "detect": {
+        "anyOf": [
+          { "type": "object", "additionalProperties": false, "required": ["type", "pattern"], "properties": { "type": { "const": "regex" }, "pattern": { "type": "string", "minLength": 3 } } },
+          { "type": "object", "additionalProperties": false, "required": ["type", "name"], "properties": { "type": { "const": "rule" }, "name": { "enum": ["triad"] } } },
+          { "type": "object", "additionalProperties": false, "required": ["type"], "properties": { "type": { "const": "reader" } } }
+        ],
+        "description": "A pattern, a rule written in code, or a reader, when neither can find it."
+      },
+      "blocks": { "type": "boolean", "description": "Counts without a judge. Only for an entry with no false alarm on the strong set." },
+      "fix": { "type": "string", "minLength": 1, "maxLength": 200, "description": "The only words of the entry that a writer ever gets, so it must not describe the pattern." },
+      "status": { "enum": ["active", "retired"] },
+      "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+      "source": { "type": "string", "minLength": 1 }
+    }
+  },
+  "permit": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["max", "why"],
+    "properties": {
+      "voice": { "type": "string" },
+      "channel": { "type": "string" },
+      "style": { "type": "string" },
+      "max": { "type": "integer", "minimum": 1, "maximum": 5, "description": "How often in one text." },
+      "attitude": { "type": "boolean", "description": "Humor or attitude, so that it also counts for a second voice." },
+      "why": { "type": "string", "minLength": 1, "maxLength": 160 }
+    }
+  }
+}

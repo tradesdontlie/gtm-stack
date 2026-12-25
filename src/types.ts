@@ -83,6 +83,8 @@ export type Review = {
   findings: Finding[];
   /** How many minor findings the program left out because they gave no proof. */
   dropped?: number;
+  /** The digest of what a pass over the whole package read. The next pass compares with it. */
+  pass?: Digest;
 };
 /** The author's reason why a finding is wrong. It stands beside the finding, and the owner decides when signing. */
 export type Answer = {
@@ -135,6 +137,8 @@ export type Asset = {
   metricsDigest: Digest;
   /** Digests of the positioning and monetization layers the asset was written from. */
   inputs: { positioning: Digest; monetization: Digest };
+  /** The drafts of the same text that were not taken. They are for the record, so a review does not depend on them. */
+  others?: { opens: string; why: string }[];
 };
 
 export type Range = {
@@ -179,9 +183,15 @@ export type Action = {
   what: string;
   undo: string;
   asset?: string;
+  /** The heading of the message that goes out, when a file of a plan holds several. */
+  part?: string;
+  /** Older approvals have no day here. */
+  on?: Day;
 };
-/** A fact that only the owner can find out and that could change what they sign, and what happens without it. */
-export type Question = { ask: string; by: Day; why: string; otherwise: string };
+/** A fact that only the owner can find out, the actions that it changes, what the agents tried first, and what happens without it. Older approvals name no actions. */
+export type Question = { ask: string; by: Day; tried: string; why: string; otherwise: string; changes?: string[] };
+/** What the plan takes as true although nobody has confirmed it, and the day on which somebody looks. */
+export type Assumption = { id: string; assume: string; because: string; on: Day; how: string; otherwise: string };
 /** One line of the plan, for the owner. Its claims are marked like those in the reasons. */
 export type Step = { on: Day; what: string; hours: number; stopIf?: string };
 
@@ -201,6 +211,8 @@ export type Approval = {
   /** The case for signing. Its claims are marked like those in an asset. */
   why: { reason: string; objection: string; rejected: string };
   questions: Question[];
+  /** Everything else that is open. Older approvals have no such list. */
+  assumptions?: Assumption[];
   /** What people do and on which day, from the first preparation to the last decision, with the hours it takes them. */
   steps: Step[];
   /** SHA-256 of the brief, so a signature covers what the person read. The brief names the digest of the record behind it. */

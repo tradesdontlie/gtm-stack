@@ -15,6 +15,8 @@ Answer the question, then give the person a sentence they can send. Do not start
 | Know if anyone wants it | `/gtm-stack:gtm-mode test demand for <idea>` |
 | Fix a drop | `/gtm-stack:gtm-mode signups fell since <date>, find out why` |
 | Change the message | `/gtm-stack:gtm-mode reposition <product>` |
+| Write one text | `/gtm-stack:copy-mode write a <page, email or post> for <product>` |
+| Find out why a text does not work | `/gtm-stack:copy-mode why does this page not convert?` |
 | Rank options | `/gtm-stack:gtm-mode which of these should we do first?` |
 | Continue | `/gtm-stack:gtm-mode pick up <product>` |
 | Set it up | `/gtm-stack:setup-gtm` |
@@ -22,7 +24,10 @@ Answer the question, then give the person a sentence they can send. Do not start
 **What people ask most**
 
 - *Will it post something by itself?* No. It has no code for that. It prepares, you sign, you carry it out.
-- *How do I approve?* Run the `brief` command in your own terminal. `gtm_propose` gives it in full. It prints the brief from the records, and the signing command below it. After signing, run `verify` and compare the fingerprint with yours.
+- *What do I have to do for a launch?* Two things. You ask for it, and you sign it. Nothing in between waits for you.
+- *Who picks the wording?* In a launch a writer of its own does, and you sign the whole plan. If you want other words, say so before you sign. For a single text you pick. Up to three versions wait on your desk, best first.
+- *How do I approve?* Run the `sign` command in your own terminal. `gtm_propose` gives it in full. It prints the brief, asks for your passphrase and writes the final texts. Compare the fingerprint it shows with yours.
+- *What happens after the launch?* Give the agent the numbers. `gtm next` compares them with the plan and proposes what to do. You accept or refuse.
 - *Why does it say `unknown`?* Because nobody could show a source. Give it the fact, or let it test it.
 - *Why is a gate closed?* Ask for `gtm_check`. It names the rule and what fixes it.
 - *The `gtm` tools are missing.* Run `/mcp` and look for `gtm`. It needs Node 22.18 or newer on the path. A session started with `--strict-mcp-config` switches it off.

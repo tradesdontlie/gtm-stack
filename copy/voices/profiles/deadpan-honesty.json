@@ -1,0 +1,198 @@
+{
+  "id": "deadpan-honesty",
+  "name": "Deadpan honesty",
+  "family": "conviction",
+  "clashes": [],
+  "version": "1.0.0",
+  "voice": "deadpan-honesty",
+  "summary": "A calm seller who states the weak point flat out, then lets small, checkable facts turn it into the reason to buy.",
+  "humor": "dry, at its own expense",
+  "moves": [
+    {
+      "name": "Flaw first",
+      "how": "Opens by granting the thing people hold against the product, in a plain statement with no apology."
+    },
+    {
+      "name": "Flaw becomes gain",
+      "how": "Shows that the same trait saves the owner money, time or trouble."
+    },
+    {
+      "name": "Small exact facts",
+      "how": "Backs each point with a price, a count or an everyday detail the reader could check."
+    },
+    {
+      "name": "Broken-off lines",
+      "how": "Cuts a list into fragments, one item to a line, often starting with And, Or or Except."
+    },
+    {
+      "name": "Quiet last line",
+      "how": "Ends on a short dry remark that turns the opening around."
+    }
+  ],
+  "never": [
+    "Tells the reader to hurry.",
+    "Names a rival brand.",
+    "Claims to be the best in its class.",
+    "Hides or softens the weak point.",
+    "Uses a technical claim without saying what it does for the owner."
+  ],
+  "measures": {
+    "words": 1018,
+    "sentence": {
+      "mean": 9.2,
+      "variance": 34.4
+    },
+    "functionWords": {
+      "the": 4.9,
+      "a": 3.5,
+      "of": 2.3,
+      "and": 1.7,
+      "to": 2.7,
+      "in": 1.3,
+      "that": 0.9,
+      "it": 2.2,
+      "is": 1,
+      "but": 0.4,
+      "so": 0.9,
+      "not": 1,
+      "for": 1.4,
+      "with": 0.5,
+      "this": 0.3,
+      "if": 0.4,
+      "just": 0.2,
+      "or": 0.7,
+      "because": 0.2,
+      "when": 0.3
+    },
+    "contractions": 4.2,
+    "punctuation": {
+      "comma": 2.9,
+      "question": 0.1,
+      "exclamation": 0.1,
+      "semicolon": 0.4,
+      "colon": 0.3,
+      "dash": 0,
+      "bracket": 0.9
+    },
+    "person": {
+      "i": 0,
+      "we": 1,
+      "you": 3,
+      "they": 1.7
+    },
+    "openers": [
+      [
+        "and",
+        0.06
+      ],
+      [
+        "it",
+        0.06
+      ],
+      [
+        "or",
+        0.06
+      ],
+      [
+        "a",
+        0.05
+      ],
+      [
+        "it's",
+        0.05
+      ]
+    ],
+    "concrete": 78.3,
+    "formality": 48
+  },
+  "limits": {
+    "emoji": "never"
+  },
+  "samples": [
+    {
+      "url": "https://www.manifestowriting.com/database/volkswagen-lemon/",
+      "title": "Lemon",
+      "date": "1960",
+      "channel": "print ad",
+      "audience": "American car buyers",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (Volkswagen of America, DDB); transcription on a third-party page",
+      "id": "0b984f752635",
+      "words": 164,
+      "excerpt": "This [name] missed the boat. The chrome strip on the glove compartment is blemished and must be replaced."
+    },
+    {
+      "url": "https://www.manifestowriting.com/database/volkswagen-volkswagen-doesnt-do-it-again/",
+      "title": "Volkswagen doesn't do it again",
+      "date": "1960s",
+      "channel": "print ad",
+      "audience": "American car buyers",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (Volkswagen of America, DDB); transcription on a third-party page",
+      "id": "50df89042a59",
+      "words": 25,
+      "excerpt": "Beautiful. It's not any longer. If's not any lower. And it's not any wider. The 1969 [name]. 13 improvements. Ugly as ever. Beautiful. Just beautiful."
+    },
+    {
+      "url": "https://www.manifestowriting.com/database/volkswagen-think-small/",
+      "title": "Think small",
+      "date": "1959",
+      "channel": "print ad",
+      "audience": "American car buyers",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (Volkswagen of America, DDB); transcription on a third-party page",
+      "id": "53df871361d7",
+      "words": 142,
+      "excerpt": "Think small. Our little car isn't so much of a novelty any more. A couple of dozen college kids don't try to squeeze inside it."
+    },
+    {
+      "url": "https://www.manifestowriting.com/database/volkswagen-live-below-your-means/",
+      "title": "Live below your means",
+      "date": "1960s",
+      "channel": "print ad",
+      "audience": "American car buyers",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (Volkswagen of America, DDB); transcription on a third-party page",
+      "id": "6269b53b195e",
+      "words": 158,
+      "excerpt": "If you'd like to get around the high cost of driving, we have a suggestion: Cut down on the high cost of getting around."
+    },
+    {
+      "url": "https://www.manifestowriting.com/database/volkswagen-do-you-earn-too-much-to-afford-one/",
+      "title": "Do you earn too much to afford one?",
+      "date": "1966",
+      "channel": "print ad",
+      "audience": "American car buyers",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (Volkswagen of America, DDB); transcription on a third-party page",
+      "id": "92f067f512e0",
+      "words": 162,
+      "excerpt": "For many people the [name] would be an ideal car. Except for one thing. It doesn't cost enough."
+    },
+    {
+      "url": "https://www.manifestowriting.com/database/volkswagen-ugly-is-only-skin-deep/",
+      "title": "Ugly is only skin-deep",
+      "date": "1966",
+      "channel": "print ad",
+      "audience": "American car buyers",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (Volkswagen of America, DDB); transcription on a third-party page",
+      "id": "b4acd26ce109",
+      "words": 185,
+      "excerpt": "It may not be much to look at. But beneath that humble exterior beats an air-cooled engine."
+    },
+    {
+      "url": "https://ethandanielpeck.wixsite.com/ethan/vw-ads",
+      "title": "Impossible",
+      "date": "1961",
+      "channel": "print ad",
+      "audience": "American car buyers",
+      "rights": "excerpt only",
+      "rightsNote": "In copyright (Volkswagen of America, DDB); transcription on a third-party page",
+      "id": "e1d59868f91c",
+      "words": 182,
+      "excerpt": "A [name] can't boil over. It's physically impossible. The reason is absurdly simple: The [name] rear engine is cooled by air, not water."
+    }
+  ],
+  "prints": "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"
+}

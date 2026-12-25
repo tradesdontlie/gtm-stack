@@ -1,0 +1,66 @@
+{
+  "practice": true,
+  "style": "direct-response",
+  "product": "Tablepay",
+  "what": "a payroll app for restaurants",
+  "reader": "the owner of one small restaurant who runs payroll by hand on Thursday nights",
+  "awareness": "problem",
+  "channel": "email",
+  "action": {
+    "do": "start the free trial",
+    "words": [
+      "free trial"
+    ]
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "text": "Imports hours from Square and Toast.",
+      "source": "practice"
+    },
+    {
+      "id": "F2",
+      "text": "Splits pooled tips by hours worked.",
+      "source": "practice"
+    },
+    {
+      "id": "F3",
+      "text": "Median payroll run took 7 minutes 40 seconds, over 212 runs in October 2026.",
+      "source": "practice"
+    },
+    {
+      "id": "F4",
+      "text": "Free trial is 30 days. No card needed.",
+      "source": "practice"
+    },
+    {
+      "id": "F5",
+      "text": "Price is $49 a month plus $5 per employee.",
+      "source": "practice"
+    },
+    {
+      "id": "F6",
+      "text": "Files federal payroll tax, and state payroll tax in 41 states. It does not file in the other 9.",
+      "source": "practice"
+    }
+  ],
+  "language": [
+    {
+      "text": "It never stops being Thursday.",
+      "source": "practice",
+      "permission": "public"
+    },
+    {
+      "text": "I do the tips on the back of a receipt.",
+      "source": "practice",
+      "permission": "public"
+    }
+  ],
+  "rivals": [
+    {
+      "text": "Payroll made easy for busy teams. Save time, stay compliant, and focus on what you do best.",
+      "source": "practice"
+    }
+  ],
+  "footer": "Unsubscribe: [link]\nPostal address: [address]"
+}

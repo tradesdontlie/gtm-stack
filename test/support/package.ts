@@ -47,7 +47,7 @@ export type Draft = {
   metrics: Metrics;
   fields: Record<LayerId, LayerRecord["fields"]>;
   bets: Bets;
-  assets: { id: string; file: string; channel: string; text: string }[];
+  assets: ({ text: string } & Pick<Asset, "id" | "file" | "channel" | "others">)[];
   /** Last changes to the finished records, after digests and seals are filled in. */
   finish: (records: Records) => void;
 };
@@ -67,7 +67,7 @@ const FIELD_CLAIMS: Record<LayerId, Record<string, string>> = {
   icp: { buyer: "c-paper", problem: "c-paper", trigger: "c-paper", vetoes: "c-rival-price", excluded: "c-pilot" },
   positioning: { against: "c-paper", category: "c-export", value: "c-cheaper", proof: "c-export" },
   monetization: { offer: "c-export", price: "c-price", alternativePrices: "c-rival-price", costToServe: "c-cost", guarantee: "c-price" },
-  channels: { order: "c-forum", reach: "c-pilot", allowed: "c-forum" },
+  channels: { order: "c-forum", reach: "c-pilot", newBuyers: "c-forum", allowed: "c-forum" },
   demand: { content: "c-paper", search: "c-paper", answerEngines: "c-paper", paid: "c-price", earned: "c-forum" },
   sales: { objections: "c-rival-price", proof: "c-ana", path: "c-forum" },
   retention: { activation: "c-activation", renewal: "c-activation", churn: "c-activation" },
@@ -173,8 +173,8 @@ export function writePackage(draft: Draft): string {
     const asset = draft.assets.find((a) => `assets/${a.file}` === path);
     return asset ? new TextEncoder().encode(asset.text) : null;
   };
-  const assets: Asset[] = draft.assets.map(({ id, file, channel }) => ({
-    id, file, channel, metricsDigest: metricsDigest(draft.metrics),
+  const assets: Asset[] = draft.assets.map(({ id, file, channel, others }) => ({
+    id, file, channel, ...(others && { others }), metricsDigest: metricsDigest(draft.metrics),
     inputs: { positioning: layerDigest({ claims, layers }, "positioning")!, monetization: layerDigest({ claims, layers }, "monetization")! },
   }));
 

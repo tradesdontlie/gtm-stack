@@ -63,6 +63,7 @@ export const LAYERS: Readonly<Record<LayerId, LayerSpec>> = {
     fields: {
       order: { asks: "Which channels, in what order?" },
       reach: { asks: "What shows these buyers are there?", supportedFor: "launch" },
+      newBuyers: { asks: "Where are people who do not know this yet, and how many were counted?", supportedFor: "launch" },
       allowed: { asks: "Does each channel allow this offer?", supportedFor: "launch-and-test" },
     },
   },

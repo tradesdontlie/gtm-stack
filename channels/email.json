@@ -6,7 +6,7 @@
   "rules": [
     {
       "kind": "required",
-      "pattern": "unsubscribe|\\bopt[- ]?out\\b|\\bstop (?:getting |receiving )?(?:(?:these|our|all|more) )*(?:e-?mails?|messages?|newsletters?)\\b",
+      "pattern": "unsubscribe|\\bopt[- ]?out\\b|\\bstop (?:getting |receiving )?(?:(?:these|our|all|more) )*(?:e-?mails?|messages?|newsletters?)\\b|\\breply\\b[^.\\n]{0,40}\\b(?:i|we)(?:(?:['’]ll| will) stop\\b(?! by)| won['’]t (?:e-?mail|write)| will (?:not|never) (?:e-?mail|write))",
       "why": "US law requires every marketing email to tell people how to stop getting them. Add a line such as \"Unsubscribe: [link]\"."
     },
     {

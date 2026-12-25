@@ -1,0 +1,20 @@
+{
+  "id": "d-participle-tail",
+  "half": "diagnostic",
+  "kind": "slop pattern",
+  "name": "Trailing participle",
+  "definition": "Ends a sentence with an '-ing' phrase that claims a benefit and adds no fact.",
+  "example": "It imports your hours, ensuring accuracy at every step.",
+  "counterexample": "She left early, taking the keys with her.",
+  "permitted": [],
+  "severity": "major",
+  "detect": {
+    "type": "regex",
+    "pattern": ",\\s(?:thereby\\s)?(?:ensuring|helping|allowing|enabling|empowering|giving you|making it (?:easy|easier|simple)|highlighting|reflecting|showcasing|fostering|freeing|saving you)\\b"
+  },
+  "blocks": false,
+  "fix": "End the sentence, or give the fact its own.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "pstack unslop rule 3, MIT, Copyright (c) 2026 Lauren Tan"
+}

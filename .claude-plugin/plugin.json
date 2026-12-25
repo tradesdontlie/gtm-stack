@@ -6,7 +6,7 @@
   "homepage": "https://github.com/tradesdontlie/gtm-stack",
   "repository": "https://github.com/tradesdontlie/gtm-stack",
   "license": "MIT",
-  "keywords": ["go-to-market", "launch", "positioning", "market-research", "skills", "subagents"],
+  "keywords": ["go-to-market", "launch", "positioning", "market-research", "copywriting", "skills", "subagents"],
   "mcpServers": {
     "gtm": { "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/src/server.ts"] }
   }

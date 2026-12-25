@@ -1,0 +1,51 @@
+{
+  "practice": true,
+  "style": "product-microcopy",
+  "product": "Daybook",
+  "what": "a shared calendar app",
+  "reader": "someone who just tried to save an event while the connection was down",
+  "awareness": "most",
+  "channel": "error",
+  "action": {
+    "do": "keep the app open until the event is saved",
+    "words": [
+      "keep",
+      "open"
+    ]
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "text": "The event is kept on this device.",
+      "source": "practice"
+    },
+    {
+      "id": "F2",
+      "text": "Daybook tries to save it again every 30 seconds while the app is open.",
+      "source": "practice"
+    },
+    {
+      "id": "F3",
+      "text": "Other people cannot see the event until it is saved.",
+      "source": "practice"
+    },
+    {
+      "id": "F4",
+      "text": "If the app is closed before then, the event is lost.",
+      "source": "practice"
+    }
+  ],
+  "language": [
+    {
+      "text": "Did it save or not?",
+      "source": "practice",
+      "permission": "public"
+    }
+  ],
+  "rivals": [
+    {
+      "text": "Oops! Something went wrong. Please try again later.",
+      "source": "practice"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "g-one-question",
+  "half": "generative",
+  "kind": "rhetorical device",
+  "name": "One real question",
+  "definition": "Asks one thing that the reader can answer from memory.",
+  "example": "Who's doing payroll for both?",
+  "counterexample": "Ready to transform your payroll?",
+  "permitted": [
+    {
+      "voice": "peer-note",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "cheeky-mascot",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "kitchen-table-letter",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    }
+  ],
+  "severity": "minor",
+  "use": "Ask it once, near the end, and only when a reply would help you both.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

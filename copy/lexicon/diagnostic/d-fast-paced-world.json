@@ -1,0 +1,20 @@
+{
+  "id": "d-fast-paced-world",
+  "half": "diagnostic",
+  "kind": "cliche",
+  "name": "Today's world",
+  "definition": "Opens with the state of the world.",
+  "example": "In today's fast-paced world, payroll matters.",
+  "counterexample": "Since the rules changed in May, tips are taxed another way.",
+  "permitted": [],
+  "severity": "major",
+  "detect": {
+    "type": "regex",
+    "pattern": "\\bin (?:today's|the modern|this day and age|an? (?:ever-changing|increasingly|fast-paced))\\b|\\b(?:fast-paced|ever-changing|ever-evolving) (?:world|\\p{L}+ world|landscape|environment|market)\\b|\\bnow more than ever\\b"
+  },
+  "blocks": true,
+  "fix": "Delete it. Start with the reader's situation.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

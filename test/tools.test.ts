@@ -13,11 +13,11 @@ import { ownerKey, saying, waiting, workshop, type Workshop } from "./support/wo
 
 const draft = goodDraft();
 const post = draft.assets[0]!;
-const ACTIONS = [{ id: "act-post", type: "publish", channel: "studio-forum", what: "Post on Friday morning", undo: "Delete the post", asset: "a-post" }];
+const ACTIONS = [{ id: "act-post", type: "publish", channel: "studio-forum", what: "Post on Friday morning", undo: "Delete the post", asset: "a-post", on: "2026-06-19" }];
 const PROPOSAL = {
   kind: "launch", actions: ACTIONS, spendCapUsd: 0, expires: "2026-07-01T00:00:00Z",
   why: { reason: "Studios already lose paper cards. {claim:c-paper}", objection: "A rival has a head start. {claim:c-rival-price}", rejected: "Paid ads, because we have no baseline." },
-  questions: [{ ask: "Do fewer than 3 studios have a login?", by: "2026-06-18", why: "They could not answer.", otherwise: "Ask 5 of them by phone." }],
+  questions: [{ ask: "Do fewer than 3 studios have a login?", by: "2026-06-18", tried: "The list of the pilot has no logins.", why: "They could not answer.", otherwise: "Ask 5 of them by phone.", changes: ["act-post"] }], assumptions: [],
   steps: [{ on: "2026-06-19", what: "Post on Friday morning.", hours: 1, stopIf: "Fewer than 3 studios answer." }],
 };
 
@@ -59,6 +59,7 @@ test("a measured claim is saved only when its quote is on the captured page", as
   const { passages } = await shop.call("gtm_read", { file: page.file, find: "$29" });
   assert.match(passages[0], /costs \$29 per month/u);
   assert.doesNotMatch(passages[0], /[<>]/u);
+  for (const file of [page.file.replace("sources/", ""), page.url]) assert.deepEqual((await shop.call("gtm_read", { file, find: "$29" })).passages, passages);
   await assert.rejects(shop.call("gtm_read", { file: "sources/none.html" }), /no saved source.*rival\.html/u);
   await shop.call("gtm_supply", { file: shop.factsFile, name: "facts", note: "Product facts from the owner" });
   const invented = { ...draft.claims[0]!, source: { file: "sources/rival.html", quote: "PotLedger costs $99 per month" } };
@@ -72,7 +73,7 @@ test("a measured claim is saved only when its quote is on the captured page", as
   await shop.call("gtm_claim", { claims: draft.claims });
 });
 
-test("a layer waits for the layers before it", async () => {
+test("a layer waits for the layers before it to be written, and not for their reviews", async () => {
   await assert.rejects(shop.call("gtm_layer", { layer: "icp", fields: draft.fields.icp }), /layer-order.*Market/su);
   await assert.rejects(shop.call("gtm_layer", { layer: "market" }), /Give the fields/u);
 });
@@ -111,6 +112,18 @@ test("a layer that still holds is confirmed without its fields, and reviewed aga
   assert.match(await gate(), /^pass/u);
 });
 
+test("one pass over the package opens every layer that is only unread", async () => {
+  await shop.call("gtm_layer", { layer: "market", fields: { ...draft.fields.market, whyNow: "unknown" } });
+  for (const layer of LAYER_IDS.slice(1)) await shop.call("gtm_layer", { layer });
+  const { gates } = await shop.call("gtm_check");
+  assert.equal(gates.icp, "fail", "drafts may build on unread work, but its gate stays closed");
+  const given = await shop.call("gtm_review", { targets: ["package"] });
+  assert.deepEqual([given.read, given.calls, given.open], ["whole package", 9, []]);
+  for (const gate of Object.values((await shop.call("gtm_check")).gates)) assert.match(gate as string, /^pass/u);
+  await assert.rejects(shop.call("gtm_review", { targets: ["package", "layer:market"] }), /Give it alone/u);
+  for (const layer of LAYER_IDS) await shop.call("gtm_layer", { layer, fields: draft.fields[layer] });
+});
+
 test("an asset with a number that no claim supports is refused, and the good one is saved", async () => {
   await shop.call("gtm_metrics", draft.metrics as never);
   const wrong = post.text.replace("$19", "$9");
@@ -119,6 +132,12 @@ test("an asset with a number that no claim supports is refused, and the good one
   await shop.call("gtm_asset", { id: "a-post", channel: post.channel, text: post.text });
   await shop.call("gtm_asset", { id: "a-post", channel: post.channel });
   assert.equal(readFileSync(join(root(), "assets/a-post.md"), "utf8"), post.text);
+  const saved = () => JSON.parse(readFileSync(join(root(), "assets/index.json"), "utf8")).assets[0].others;
+  assert.equal(saved(), undefined);
+  const others = [{ opens: "Your glaze book got wet again.", why: "Two sentences in it have no source." }];
+  await shop.call("gtm_asset", { id: "a-post", channel: post.channel, others });
+  await shop.call("gtm_asset", { id: "a-post", channel: post.channel, text: post.text });
+  assert.deepEqual(saved(), others, "a repair of the text keeps the list");
   await shop.call("gtm_bets", { bets: draft.bets });
 });
 
@@ -162,7 +181,7 @@ test("a finished package can be proposed, and the owner can read the brief from 
 
   const { text, code } = await cli("brief", "glaze-log");
   assert.equal(code, 0, text);
-  for (const heading of ["Decision", "Find out first", "Why", "The plan by day", "How we will judge it", "Weak points you accept", "What goes out", "How to approve"]) {
+  for (const heading of ["Decision", "New buyers", "Find out first", "Why", "The plan by day", "How we will judge it", "Weak points you accept", "What goes out", "How to approve"]) {
     assert.ok(text.includes(`\n## ${heading}\n`), heading);
   }
   assert.ok(text.includes("It costs $19 per month.\n"), "the exact text goes in, without markers");

@@ -1,0 +1,31 @@
+{
+  "id": "g-clock-time",
+  "half": "generative",
+  "kind": "rhetorical device",
+  "name": "Clock time",
+  "definition": "Places the reader in a scene with an hour and a place.",
+  "example": "At 2 she was still at table six.",
+  "counterexample": "She worked late.",
+  "permitted": [
+    {
+      "voice": "story-lead",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "imperative",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    },
+    {
+      "voice": "cheeky-mascot",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    }
+  ],
+  "severity": "minor",
+  "use": "Use it for a real case or for a scene that the reader knows as their own.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

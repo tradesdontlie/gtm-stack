@@ -1,0 +1,758 @@
+[
+  {
+    "id": "brand-1",
+    "style": "brand",
+    "clean": "It will rip.\n\nYou put a new handle on the shovel.\nA new chain on the saw.\nAnd a patch on the tire.\nThen the jacket tore, and you threw out the jacket.\n\nWhy was it ever the exception?\n\nA Dunlin is waxed cotton, and work will put holes in it like any other. Send it back torn. We repair it free, for as long as you have it.\n\nIt does want new wax once a year. That takes about 40 minutes.\n\nYou've spent longer than that shopping for the next one.\n\nDunlin. The work jacket you fix, too.",
+    "spoiled": "It will rip.\n\nYou put a new handle on the shovel.\nA new chain on the saw.\nAnd a patch on the tire.\nThen the jacket tore, and you threw out the jacket. It went in the trash.\n\nWhy was it ever the exception?\n\nA Dunlin is waxed cotton with doubled seams, and work will put holes in it like any other. Send it back torn, and tag us in a photo when you do. We repair it free, for as long as you have it. That's not just a repair, it's a promise.\n\nIt does want the face reproofed once a year. That takes about 40 minutes, and you'll love every one of them.\n\nYou've spent longer than that shopping for the next one.\n\nDunlin. The work jacket for people who work.",
+    "defects": [
+      {
+        "gate": "relevance",
+        "quote": "torn, and tag us in a photo when you do"
+      },
+      {
+        "gate": "veracity",
+        "quote": "with doubled seams"
+      },
+      {
+        "gate": "density",
+        "quote": "It went in the trash."
+      },
+      {
+        "gate": "distinctiveness",
+        "quote": "for people who work"
+      },
+      {
+        "gate": "voice",
+        "quote": "minutes, and you'll love every one of them"
+      },
+      {
+        "gate": "clarity",
+        "quote": "the face reproofed"
+      },
+      {
+        "gate": "slop",
+        "quote": "That's not just a repair, it's a promise."
+      }
+    ]
+  },
+  {
+    "id": "brand-2",
+    "style": "brand",
+    "clean": "**You'll tear this jacket.\nWe'll mend it free for as long as you have it.**\n\n*Left elbow.* Barbed wire.\nRepair: $0.\n\n*Right pocket.* A load of brick.\nRepair: $0.\n\n*Shoulder.* Rough lumber.\nRepair: $0.\n\n*Cuff.* The tailgate.\nRepair: $0.\n\nIt's waxed cotton, and it isn't maintenance-free.\nIt needs new wax once a year.\nThat takes about 40 minutes.\nOr one lunch break, if you eat slowly.\n\nAnd it only comes in brown.\nYou'll be seeing a lot of it.\n\n**Dunlin**\nThe work jacket you keep.",
+    "spoiled": "**You'll tear this jacket.\nWe'll mend it free for as long as you have it.**\n\n*Left elbow.* Barbed wire.\nRepair: $0.\n\n*Right pocket.* A load of brick.\nRepair: $0.\n\n*Shoulder.* Rough lumber.\nRepair: $0.\n\n*Cuff.* The tailgate.\nRepair: $0.\n\nIt's waxed cotton, cut and sewn in our own shop, and it isn't maintenance-free.\nIt needs a full reproof once a year.\nThat takes about 40 minutes. It's a job you do yearly.\nOr one lunch break per jacket, if you're outfitting a crew.\n\nAnd it only comes in brown. That's not a limitation, it's a commitment.\nYou'll be absolutely thrilled with it.\n\n**Dunlin**\nQuality workwear you can count on.",
+    "defects": [
+      {
+        "gate": "veracity",
+        "quote": "cut and sewn in our own shop,"
+      },
+      {
+        "gate": "clarity",
+        "quote": "a full reproof"
+      },
+      {
+        "gate": "density",
+        "quote": "It's a job you do yearly."
+      },
+      {
+        "gate": "relevance",
+        "quote": "per jacket, if you're outfitting a crew"
+      },
+      {
+        "gate": "slop",
+        "quote": "That's not a limitation, it's a commitment."
+      },
+      {
+        "gate": "voice",
+        "quote": "absolutely thrilled with"
+      },
+      {
+        "gate": "distinctiveness",
+        "quote": "Quality workwear you can count on"
+      }
+    ]
+  },
+  {
+    "id": "brand-3",
+    "style": "brand",
+    "clean": "**To the pile of dead jackets in the shed:\nYou're not getting the next one.\nWe repair it free, for as long as its owner has it.**\n\nIt's a needy jacket, we admit.\nIt wants new wax once a year.\nThat takes about 40 minutes.\nAnd it only comes in brown.\n\nBut a rip is a repair now. Not a funeral.\n\nYou'll have to make do with gloves.\n\n**Dunlin**\nThe waxed cotton work jacket.",
+    "spoiled": "**To the pile of dead jackets in the shed:\nYou're not getting the next one.\nWe repair it free, in our own workshop, for as long as its owner has it.**\n\nIt's a needy jacket, we admit, but oh, you're going to love it!\nIt wants its 12-ounce shell reproofed once a year.\nThat takes about 40 minutes. It's a job you do once every year.\nAnd it only comes in brown.\n\nBut a rip isn't just a repair now. It's a new chapter.\n\nYou'll have to make do with gloves. Shops can ask us for the trade price list.\n\n**Dunlin**\nThe work jacket you can rely on.",
+    "defects": [
+      {
+        "gate": "relevance",
+        "quote": "Shops can ask us for the trade price list."
+      },
+      {
+        "gate": "veracity",
+        "quote": "in our own workshop,"
+      },
+      {
+        "gate": "density",
+        "quote": "It's a job you do once every year."
+      },
+      {
+        "gate": "distinctiveness",
+        "quote": "work jacket you can rely on"
+      },
+      {
+        "gate": "voice",
+        "quote": "admit, but oh, you're going to love it!"
+      },
+      {
+        "gate": "clarity",
+        "quote": "its 12-ounce shell reproofed"
+      },
+      {
+        "gate": "slop",
+        "quote": "isn't just a repair now. It's a new chapter"
+      }
+    ]
+  },
+  {
+    "id": "conversion-page-1",
+    "style": "conversion-page",
+    "clean": "# Get a deleted folder back yourself, in minutes\n\nFerrybox is a backup service for law offices of up to 15 people, including those where nobody is the IT person.\n\n**In our 2026 test, 38 of 40 offices got a deleted folder back in under 10 minutes, without calling support.** The other two didn't meet that mark.\n\nCheck it in your own office before you pay. Your first test restore is free and takes about 20 minutes to set up.\n\n**[Start a free test restore]**\n\n## Follow one contract\n\n1. **Change it this morning.** Someone in your office edits a clause and saves the file. The computer is on.\n2. **Get it copied within the hour.** Ferrybox copies the office's files every hour while the computers are on. The contract is encrypted before it leaves the computer.\n3. **Bring it back if it's deleted.** Say the whole client folder disappears this afternoon. You restore it yourself, contract included.\n4. **Find this version in seven years.** Ferrybox keeps each version of a file for 7 years. Edit the contract again tomorrow, and today's version is still there.\n\n## Keep client files private\n\nOutsiders can't read your files from the backup, and neither can we. Files are encrypted before they leave the computer, and Ferrybox staff cannot read them.\n\n## Check the price\n\nPay $120 a month for up to 15 people. That's the price for the whole office, whether you're 3 people or 15.\n\n## Rule it out if it doesn't fit\n\nLook elsewhere, or plan around these limits, if:\n\n- **You need phones backed up.** Ferrybox works on Windows and Mac. It does not back up phones.\n- **Your computers are often off.** Ferrybox makes copies only while the computers are on. Leave them on while people work, so new changes get copied.\n- **You have more than 15 people.** The $120 price stops there.\n\n## Test it before you trust it\n\nDon't wait until you need a file to find out if your backup works. Run a restore now, while nothing is missing.\n\nSet aside about 20 minutes for setup. The first test restore is free, and you'll see for yourself how a folder comes back.\n\n**[Start a free test restore]**",
+    "spoiled": "# Get a deleted folder back yourself, in minutes\n\nFerrybox isn't just a backup service, it's peace of mind for law offices of up to 15 people, including those where nobody is the IT person.\n\n**In our 2026 test, 38 of 40 offices got a deleted folder back in under 10 minutes, without calling support.** The other two didn't meet that mark.\n\nCheck it in your own office before you pay. Your first test restore is free and takes about 20 minutes to set up.\n\n**[Start a free test restore]**\n\n## Follow one contract\n\n1. **Change it this morning.** Someone in your office edits a clause and saves the file. The computer is on.\n2. **Get it copied within the hour.** Ferrybox copies the office's files every hour while the computers are on. The contract is encrypted client-side at the endpoint prior to egress.\n3. **Bring it back if it's deleted.** Say the whole client folder disappears this afternoon. You restore it yourself, with every folder permission intact, contract included.\n4. **Find this version in seven years.** Ferrybox keeps each version of a file for 7 years. Edit the contract again tomorrow, and today's version is still there.\n\n## Keep client files private\n\nOutsiders can't read your files from the backup, and neither can we. Files are encrypted before they leave the computer, and Ferrybox staff cannot read them.\n\n## Check the price\n\nPay $120 a month for up to 15 people. That's the price for the whole office, whether you're 3 people or 15. An office of any size up to that limit pays the same monthly amount.\n\n## Rule it out if it doesn't fit\n\nLook elsewhere, or plan around these limits, if:\n\n- **You need phones backed up.** Ferrybox works on Windows and Mac. It does not back up phones.\n- **Your computers are often off.** Ferrybox makes copies only while the computers are on. It would generally be advisable for them to be left on while people work, so that new changes are able to be copied.\n- **You have more than 15 people.** The $120 price stops there.\n\n## Test it before you trust it\n\nDon't wait until you need a file to find out if your backup works. Run a restore now, while nothing is missing. Your data is one of your most valuable assets, and it deserves reliable protection.\n\nSet aside about 20 minutes for setup, and forward this page to the IT consultants you work with so they can offer it to their own clients. The first test restore is free, and you'll see for yourself how a folder comes back.\n\n**[Start a free test restore]**",
+    "defects": [
+      {
+        "gate": "relevance",
+        "quote": "setup, and forward this page to the IT consultants you work with so they can offer it to their own clients"
+      },
+      {
+        "gate": "veracity",
+        "quote": "with every folder permission intact,"
+      },
+      {
+        "gate": "density",
+        "quote": "An office of any size up to that limit pays the same monthly amount."
+      },
+      {
+        "gate": "distinctiveness",
+        "quote": "Your data is one of your most valuable assets, and it deserves reliable protection."
+      },
+      {
+        "gate": "voice",
+        "quote": "It would generally be advisable for them to be left on while people work, so that new changes are able to be"
+      },
+      {
+        "gate": "clarity",
+        "quote": "client-side at the endpoint prior to egress"
+      },
+      {
+        "gate": "slop",
+        "quote": "isn't just a backup service, it's peace of mind"
+      }
+    ]
+  },
+  {
+    "id": "conversion-page-2",
+    "style": "conversion-page",
+    "clean": "# Get a deleted folder back yourself, in minutes\n\nFerrybox is a backup service for small law offices, made for the person who got handed the backup job.\n\n**In our 2026 test, 38 of 40 offices got a deleted folder back in under 10 minutes without calling support. Two didn't.**\n\nFind out which group your office is in before you pay. Your first test restore is free and takes about 20 minutes to set up.\n\n**[Start a free test restore]**\n\n## Test your own office, not our word\n\n38 of 40 is a strong result, but it can't tell you how a restore will go on your computers, with you doing it. A test restore can.\n\nRun it now, while nothing's missing. A backup can stop in March, and you might not find out until you need a file in June.\n\n## See how it works\n\n1. **Set up the test.** Allow about 20 minutes. You can use Windows or Mac.\n2. **Leave the computers on.** Ferrybox copies your office's files every hour while they're running. Files are encrypted before they leave the computer.\n3. **Restore a folder.** Do it yourself and time it. Under 10 minutes with no call to support puts you with the 38.\n\nFerrybox keeps each version of a file for 7 years, so you can go back to an earlier version, not just the latest one.\n\n## Keep client files private\n\nCan outsiders read your client files? Files are encrypted before they leave your computer, and Ferrybox staff can't read them.\n\n## Check the price and the limits\n\n**Pay $120 a month for up to 15 people.** That's the price for the whole office, not per person.\n\nLook elsewhere if:\n\n- **You need phones backed up.** Ferrybox works on Windows and Mac only.\n- **You need copies made while computers are off.** Hourly copies run only while the computers are on.\n- **You have more than 15 people.** The $120 price stops there.\n\n## Find out which group you're in\n\nTime your own restore, then decide. If you land with the 38, you'll know you can get a folder back yourself. If you land with the two, you'll know before you've paid anything.\n\nThe first test restore is free. Setup takes about 20 minutes.\n\n**[Start a free test restore]**",
+    "spoiled": "# Get a deleted folder back yourself, in minutes\n\nFerrybox is a backup service that keeps your important files safe, so you can focus on your work.\n\n**In our 2026 test, 38 of 40 offices got a deleted folder back in under 10 minutes without calling support. Two didn't.**\n\nFind out which group your office is in before you pay. Your first test restore is free and takes about 20 minutes to set up.\n\n**[Start a free test restore]**\n\n## Test your own office, not our word\n\n38 of 40 is a strong result, but it can't tell you how a restore will go on your computers, with you doing it. A test restore isn't just a check, it's peace of mind.\n\nRun it now, while nothing's missing. A backup can stop in March, and you might not find out until you need a file in June.\n\n## See how it works\n\n1. **Set up the test.** Allow about 20 minutes. You can use Windows or Mac.\n2. **Leave the computers on.** Ferrybox copies your office's files every hour while they're running, alerts you if a copy fails, and picks up again on its own. Files are encrypted before they leave the computer.\n3. **Restore a folder.** Do it yourself and time it, then forward the result to your IT provider so they can roll it out to their other clients. Under 10 minutes with no call to support puts you with the 38.\n\nFerrybox keeps each version of a file for 7 years, so you can go back to an earlier version, not just the latest one.\n\n## Keep client files private\n\nCan outsiders read your client files? Files get client-side encryption with zero-knowledge key custody before they leave your computer, and Ferrybox staff can't read them.\n\n## Check the price and the limits\n\n**Pay $120 a month for up to 15 people.** That's the price for the whole office, not per person.\n\nLook elsewhere if:\n\n- **You need phones backed up.** Ferrybox works on Windows and Mac only.\n- **You need copies made while computers are off.** Hourly copies run only while the computers are on.\n- **You have more than 15 people.** The $120 price stops there.\n\n## Find out which group you're in\n\nWe'd be ever so delighted if you felt inclined to time a restore of your own before coming to any decision. If you land with the 38, you'll know you can get a folder back yourself. If you land with the two, you'll know before you've paid anything.\n\nThe first test restore is free. Setup takes about 20 minutes. There's no charge for that first test.\n\n**[Start a free test restore]**",
+    "defects": [
+      {
+        "gate": "relevance",
+        "quote": "it, then forward the result to your IT provider so they can roll it out to their other clients"
+      },
+      {
+        "gate": "veracity",
+        "quote": "running, alerts you if a copy fails, and picks up again on its own"
+      },
+      {
+        "gate": "density",
+        "quote": "There's no charge for that first test."
+      },
+      {
+        "gate": "distinctiveness",
+        "quote": "that keeps your important files safe, so you can focus on your work"
+      },
+      {
+        "gate": "voice",
+        "quote": "We'd be ever so delighted if you felt inclined to time a restore of your own before coming to any decision"
+      },
+      {
+        "gate": "clarity",
+        "quote": "get client-side encryption with zero-knowledge key custody"
+      },
+      {
+        "gate": "slop",
+        "quote": "isn't just a check, it's peace of mind"
+      }
+    ]
+  },
+  {
+    "id": "conversion-page-3",
+    "style": "conversion-page",
+    "clean": "# Get a deleted folder back yourself, in minutes\n\n**Skip Ferrybox if either of these is true:**\n\n- You need phones backed up. Ferrybox doesn't do that.\n- You have more than 15 people. The plan stops there.\n\nStill here? Ferrybox is a backup service for small law offices, including those where the person running the backup isn't an IT person.\n\n[Start a free test restore]\n\n## See what 40 offices did\n\nIn our 2026 test, 38 of 40 offices got a deleted folder back in under 10 minutes, without calling support. Two didn't.\n\nDon't settle for our test. Run your own before you pay.\n\n## Know what happens to your files\n\n1. **Copy.** Ferrybox copies your office's files every hour while the computers are on.\n2. **Encrypt.** Files are encrypted before they leave the computer.\n3. **Keep.** Each version of a file is kept for 7 years.\n4. **Restore.** When a folder gets deleted, you get it back yourself.\n\n## Keep client files private\n\nCan outsiders read your client files? They're encrypted before they leave your computer, and Ferrybox staff can't read them.\n\n## Check the price and limits\n\n- **Price:** $120 a month for up to 15 people. That's the total, not a price per person.\n- **Computers:** Windows and Mac.\n- **Phones:** Not backed up.\n- **Timing:** Copies are made only while the computers are on. Leave them on when you want the hourly copies to run.\n\n## Test it before you pay\n\nDon't wait until you need a file to find out if your backup works. Restore a folder now, while nothing is missing.\n\nYour first test restore is free. Set aside about 20 minutes to set it up.\n\n[Start a free test restore]",
+    "spoiled": "# Get a deleted folder back yourself, in minutes\n\n**Skip Ferrybox if either of these is true:**\n\n- You need phones backed up. Ferrybox doesn't do that.\n- You have more than 15 people. The plan stops there.\n\nStill here? Ferrybox is a backup service for small law offices, including those where the person running the backup isn't an IT person.\n\n[Start a free test restore]\n\n## See what 40 offices did\n\nIn our 2026 test, 38 of 40 offices got a deleted folder back in under 10 minutes, without calling support. Two didn't.\n\nDon't settle for our test. Run your own before you pay.\n\n## Know what happens to your files\n\n1. **Copy.** Ferrybox holds your office's files to a one-hour RPO while the computers are on.\n2. **Encrypt.** Files are encrypted before they leave the computer.\n3. **Keep.** Each version of a file is kept for 7 years. Throughout that time, every version stays stored.\n4. **Restore.** When a folder gets deleted, whether by accident or by ransomware, you get it back yourself.\n\n## Keep client files private\n\nCan outsiders read your client files? They're encrypted before they leave your computer, and Ferrybox staff can't read them. We take the security of your data seriously.\n\n## Check the price and limits\n\n- **Price:** $120 a month for up to 15 people. That's the total, not a price per person.\n- **Computers:** Windows and Mac.\n- **Phones:** Not backed up.\n- **Timing:** Copies are made only while the computers are on. It is advisable that they be left on whenever hourly copies are desired.\n\n## Test it before you pay\n\nBackup isn't just about saving files, it's about knowing you can get them back. Restore a folder now, while nothing is missing.\n\nYour first test restore is free. Set aside about 20 minutes to set it up. Then forward this page to your IT department for review.\n\n[Start a free test restore]",
+    "defects": [
+      {
+        "gate": "relevance",
+        "quote": "Then forward this page to your IT department for review."
+      },
+      {
+        "gate": "veracity",
+        "quote": "whether by accident or by ransomware,"
+      },
+      {
+        "gate": "density",
+        "quote": "Throughout that time, every version stays stored."
+      },
+      {
+        "gate": "distinctiveness",
+        "quote": "We take the security of your data seriously."
+      },
+      {
+        "gate": "voice",
+        "quote": "It is advisable that they be left on whenever hourly copies are desired"
+      },
+      {
+        "gate": "clarity",
+        "quote": "holds your office's files to a one-hour RPO"
+      },
+      {
+        "gate": "slop",
+        "quote": "Backup isn't just about saving files, it's about knowing you can get them back"
+      }
+    ]
+  },
+  {
+    "id": "direct-response-1",
+    "style": "direct-response",
+    "clean": "Subject: When a server asks how you worked out their tips\n\nIt is Thursday. The week's hours are still to be added up. The pooled tips are still to be split, perhaps on the back of a receipt.\n\nThen a server asks how their share was worked out. You know you were fair. But the proof is a column of figures done by hand, late, after a full shift. One wrong entry changes every share in the pool. To answer, you must find the figures and work them again.\n\nThat is the cost of doing payroll by hand. It takes your Thursday night, and it can leave you without a clear answer.\n\nA clear answer needs one rule, applied the same way to every person. The rule is this: pooled tips, split by hours worked.\n\nHere is an example. The pool is $600. The staff who share it worked 120 hours in all. That is $5 for each hour. A server who worked 30 hours gets $150. A server who worked 20 hours gets $100. You can explain that in a minute, and the server can check it.\n\nTablepay does payroll by that rule. It is a payroll app for restaurants.\n\nBy hand, you copy the hours, add them, divide the pool and multiply for each person. Each step is a place for a mistake. Tablepay brings in the hours from Square or Toast. It then splits the pooled tips by the hours each person worked. The hours do not have to be copied out. The split does not have to be done by hand.\n\nThe work is short. The median payroll run took 7 minutes 40 seconds, over 212 runs in October 2026. Half the runs took that long or less. That is minutes, in place of your Thursday night.\n\nTablepay also files your federal payroll tax. It files state payroll tax in 41 states. It does not file in the other 9, so make sure of your state before you count on that part.\n\nThe price is $49 a month plus $5 per employee. With 10 employees, that is $99 a month.\n\nThe trial is free for 30 days, and no card is needed. Use it on a real week. Time the run. Take one server's share and see if you can explain it in one sentence. Judge Tablepay by that.\n\nThe hours and tips for this week are waiting now. They are a fair test.\n\n**Start your free 30-day trial**",
+    "spoiled": "Subject: When a server asks how you worked out their tips\n\nIt is Thursday. The week's hours are still to be added up. The pooled tips are still to be split, perhaps on the back of a receipt.\n\nThen a server asks how their share was worked out. You know you were fair. But the proof is a column of figures done by hand, late, after a full shift. One wrong entry changes every share in the pool. To answer, you must find the figures and work them again.\n\nThat is the cost of doing payroll by hand. It takes your Thursday night, and it can leave you without a clear answer.\n\nA clear answer needs one deterministic allocation basis, applied the same way to every person. The rule is this: pooled tips, split by hours worked.\n\nHere is an example. The pool is $600. The staff who share it worked 120 hours in all. That is $5 for each hour. A server who worked 30 hours gets $150. A server who worked 20 hours gets $100. You can explain that in a minute, and the server can check it. The sum is a simple one, and it is easy to follow.\n\nTablepay does payroll by that rule. It is a payroll app that saves busy restaurants time and trouble.\n\nBy hand, you copy the hours, add them, divide the pool and multiply for each person. Each step is a place for a mistake. Tablepay brings in the hours, breaks and job roles from Square or Toast. It then splits the pooled tips by the hours each person worked. The hours do not have to be copied out. The split does not have to be done by hand.\n\nThe work is a total breeze, honestly. The median payroll run took 7 minutes 40 seconds, over 212 runs in October 2026. Half the runs took that long or less. That is not just a faster payroll run, it is your Thursday night back.\n\nTablepay also files your federal payroll tax. It files state payroll tax in 41 states. It does not file in the other 9, so make sure of your state before you count on that part.\n\nThe price is $49 a month plus $5 per employee. With 10 employees, that is $99 a month.\n\nThe trial is free for 30 days, and no card is needed. Use it on a real week, and book a call with our team to talk it through. Time the run. Take one server's share and see if you can explain it in one sentence. Judge Tablepay by that.\n\nThe hours and tips for this week are waiting now. They are a fair test.\n\n**Start your free 30-day trial**",
+    "defects": [
+      {
+        "gate": "relevance",
+        "quote": "week, and book a call with our team to talk it through"
+      },
+      {
+        "gate": "veracity",
+        "quote": "hours, breaks and job roles"
+      },
+      {
+        "gate": "density",
+        "quote": "The sum is a simple one, and it is easy to follow."
+      },
+      {
+        "gate": "distinctiveness",
+        "quote": "that saves busy restaurants time and trouble"
+      },
+      {
+        "gate": "voice",
+        "quote": "a total breeze, honestly"
+      },
+      {
+        "gate": "clarity",
+        "quote": "deterministic allocation basis"
+      },
+      {
+        "gate": "slop",
+        "quote": "not just a faster payroll run, it is your Thursday night back"
+      }
+    ]
+  },
+  {
+    "id": "direct-response-2",
+    "style": "direct-response",
+    "clean": "Subject: Price your Thursday nights against $49 plus $5 per employee\n\nIt is Thursday. The week's hours are still to be added. The pooled tips are still to be split. You will do it by hand, as you did last week.\n\nThe usual way is slow because every step waits on the one before it. You copy each person's hours. You add them up. You divide the tip pool by the total. Then you multiply that figure by each person's hours, often on the back of a receipt. One wrong number near the top makes every share below it wrong. Then you start again.\n\nThat work has a cost, though no bill comes for it. You pay it in evenings, and a month has at least four Thursdays.\n\nTablepay does the same work in minutes. It is a payroll app for restaurants. Here is how it saves the time.\n\nIt imports the hours from Square or Toast. You do not copy them out.\n\nIt splits the pooled tips by hours worked. A person who worked 30 of the week's 120 hours gets one quarter of the pool. You do not work out the shares.\n\nIt files your federal payroll tax. It also files state payroll tax in 41 states. It does not file state tax in the other 9, so check for your state before you count on that part.\n\nWe timed the result. The median payroll run took 7 minutes 40 seconds, over 212 runs in October 2026. Half the runs took that long or less.\n\nNow set the price against your own time. Tablepay costs $49 a month plus $5 per employee. With 8 employees, that is $49 plus $40, or $89 a month. With 15 employees, it is $49 plus $75, or $124 a month.\n\nPut your own head count in that sum. Then take the hours you spend on payroll in a month, and multiply them by what one hour of your time is worth. Lay the two figures side by side. If your Thursdays come to less than our price, keep your present way. If they come to more, you are already paying more than Tablepay costs.\n\nYou need not take our figure for the time, either. The trial is free for 30 days, and no card is needed. That is long enough to cover four Thursdays. Time each payroll run by the clock. Compare it with the night you have in front of you now.\n\n**Start your free 30-day trial**\n\nThe Tablepay team",
+    "spoiled": "Subject: Price your Thursday nights against $49 plus $5 per employee\n\nIt is Thursday. The week's hours are still to be added. The pooled tips are still to be split. You will do it by hand, as you did last week.\n\nThe usual way is slow because every step waits on the one before it. You copy each person's hours. You add them up. You divide the tip pool by the total. Then you multiply that figure by each person's hours, often on the back of a receipt. One wrong number near the top makes every share below it wrong. An early mistake carries through to all the later figures. Then you start again.\n\nThat work is not just a chore, it is a cost, though no bill comes for it. You pay it in evenings, and a month has at least four Thursdays.\n\nTablepay does the same work in minutes. It is a payroll app for restaurants, made to take the work out of payday. Here is how it saves the time.\n\nIt imports the hours, with breaks and overtime already marked, from Square or Toast. You do not copy them out.\n\nIt splits the pooled tips by hours worked. A person who worked 30 of the week's 120 hours gets one quarter of the pool. You do not work out the shares.\n\nIt files your federal payroll tax. It also files state payroll tax in 41 states. It does not file state tax in the other 9, so check for your state before you count on that part.\n\nWe timed the result. The median payroll run took 7 minutes 40 seconds, over 212 runs in October 2026. That is the P50 of the run-duration distribution.\n\nNow set the price against your own time. Tablepay costs $49 a month plus $5 per employee. With 8 employees, that is $49 plus $40, or $89 a month. With 15 employees, it is $49 plus $75, or $124 a month.\n\nPut your own head count in that sum. Then take the hours you spend on payroll in a month, and multiply them by what one hour of your time is worth. Lay the two figures side by side and notice how each one makes you feel. If your Thursdays come to less than our price, keep your present way. If they come to more, you are already paying more than Tablepay costs.\n\nYou need not take our figure for the time, either. The trial is free for 30 days, and no card is needed. That is long enough to cover four Thursdays. Forward this letter to your accountant as well, and ask for an opinion. Time each payroll run by the clock. Compare it with the night you have in front of you now.\n\n**Start your free 30-day trial**\n\nThe Tablepay team",
+    "defects": [
+      {
+        "gate": "relevance",
+        "quote": "Forward this letter to your accountant as well, and ask for an opinion."
+      },
+      {
+        "gate": "veracity",
+        "quote": "hours, with breaks and overtime already marked,"
+      },
+      {
+        "gate": "density",
+        "quote": "An early mistake carries through to all the later figures."
+      },
+      {
+        "gate": "distinctiveness",
+        "quote": "restaurants, made to take the work out of payday"
+      },
+      {
+        "gate": "voice",
+        "quote": "and notice how each one makes you feel"
+      },
+      {
+        "gate": "clarity",
+        "quote": "That is the P50 of the run-duration distribution"
+      },
+      {
+        "gate": "slop",
+        "quote": "is not just a chore, it i"
+      }
+    ]
+  },
+  {
+    "id": "direct-response-3",
+    "style": "direct-response",
+    "clean": "Subject: We do not file state payroll tax in 9 states\n\nWe do not file state payroll tax in 9 states. Check yours before you read further. The 9 are: [NEED PROOF: names of the 9 states].\n\nIf your state is on that list, the state filing stays with you. If it is not, you are in one of the 41 where we file it. We file federal payroll tax too.\n\nNow to the work in front of you. It is Thursday. The week's hours must be added up. The pooled tips must be worked out by hand, perhaps on the back of a receipt. Each share depends on the hours, so one wrong figure for hours makes the shares wrong. Then the week turns, and it is Thursday again.\n\nTablepay does that work another way.\n\nThe usual way is to copy the hours, add them, and divide the tips yourself. Our way starts with the hours you already have. Tablepay imports them from Square or Toast. Then it splits the pooled tips by hours worked.\n\nHere is the arithmetic. Say the pool is $600 and the staff worked 120 hours. That is $5 for each hour. A server who worked 30 hours gets $150. The rule is the same for every person in the pool.\n\nThe median payroll run took 7 minutes 40 seconds. That figure comes from 212 runs in October 2026. Half the runs took that long or less. The other half took that long or more.\n\nThe price is $49 a month plus $5 per employee. A restaurant with 10 employees pays $99 a month.\n\nThe trial is free for 30 days. No card is needed. Use it on a real week. Bring in your hours from Square or Toast. Compare the tip split with your own figures. Time the run, and set it against your Thursday night.\n\nStart your free 30-day trial.",
+    "spoiled": "Subject: We do not file state payroll tax in 9 states\n\nWe do not file state payroll tax in 9 states. Check yours before you read further. The 9 are: [NEED PROOF: names of the 9 states].\n\nIf your state is on that list, the state filing stays with you. If it is not, you are in one of the 41 where we file it. We file federal payroll tax too, though state remittance follows the nexus of each work location.\n\nNow to the work in front of you. It is Thursday. The week's hours must be added up. The pooled tips must be worked out by hand, perhaps on the back of a receipt. Each share depends on the hours, so one wrong figure for hours makes the shares wrong. Then the week turns, and it is Thursday again. This isn't just paperwork, it's your peace of mind.\n\nTablepay takes the work out of payroll, so you can get back to running your restaurant.\n\nThe usual way is to copy the hours, add them, and divide the tips yourself. Our way starts with the hours you already have. Tablepay imports them from Square or Toast as each shift closes, so nothing is keyed twice. Then it splits the pooled tips by hours worked.\n\nHere is the arithmetic. Say the pool is $600 and the staff worked 120 hours. That is $5 for each hour. A server who worked 30 hours gets $150. The rule is the same for every person in the pool. Each one is paid from the pool by that same rule.\n\nThe median payroll run took 7 minutes 40 seconds. That figure comes from 212 runs in October 2026. Half the runs took that long or less. The other half took that long or more.\n\nThe price is $49 a month plus $5 per employee. A restaurant with 10 employees pays $99 a month.\n\nThe trial is free for 30 days. No card is needed, so go on, treat yourself! Use it on a real week. Bring in your hours from Square or Toast. Compare the tip split with your own figures. If you keep the books for several restaurants, ask us about adding your other clients. Time the run, and set it against your Thursday night.\n\nStart your free 30-day trial.",
+    "defects": [
+      {
+        "gate": "relevance",
+        "quote": "If you keep the books for several restaurants, ask us about adding your other clients."
+      },
+      {
+        "gate": "veracity",
+        "quote": "as each shift closes, so nothing is keyed twice"
+      },
+      {
+        "gate": "density",
+        "quote": "Each one is paid from the pool by that same rule."
+      },
+      {
+        "gate": "distinctiveness",
+        "quote": "takes the work out of payroll, so you can get back to running your restaurant"
+      },
+      {
+        "gate": "voice",
+        "quote": "needed, so go on, treat yourself!"
+      },
+      {
+        "gate": "clarity",
+        "quote": "too, though state remittance follows the nexus of each work location"
+      },
+      {
+        "gate": "slop",
+        "quote": "This isn't just paperwork, it's your peace of mind."
+      }
+    ]
+  },
+  {
+    "id": "narrative-1",
+    "style": "narrative",
+    "clean": "**The Morning the Window Looked Empty**\n\nIt's past ten in the morning, and you're walking by Harbor Lane Bakery again. You glance at the window, find next to nothing in it, and draw the sensible conclusion. You wouldn't be the first. \"I thought you were closed,\" one customer told us, \"the window is so empty.\"\n\nWe're open. The first loaves come out at 7 a.m., and they're usually gone by 10. What you've been walking past is a bakery after its morning rush.\n\nNow, perhaps you're a person who likes a choice: something seeded for Saturday, something white for the toaster, a long loaf to carry home under your arm. Then you should hear this before you cross the street. There's no choice here. We sell rye, and rye is the only bread we sell.\n\nIt wasn't always so. When Ines Calder opened the bakery in 2011, you could have stood at the counter and made up your mind among eleven kinds of bread. She sold all eleven through the first year.\n\nThen, in February 2012, the big oven broke.\n\nThat left Ines with the small one, and the small one holds a single kind of loaf at a time. Eleven breads were out of the question. She had to pick one, so she picked the rye, and for six weeks she baked nothing else.\n\nYou can guess how that ought to have gone. Take ten breads out of a bakery that sells eleven, and you'd expect a good many people to go elsewhere for their loaf.\n\nBut look at what sold. In those six weeks Ines sold more rye than she'd sold of all eleven breads put together in the six weeks before.\n\nThe bakery has sold only rye ever since. In 2011 it was a place with eleven breads. Today people come in and say, \"You're the rye place,\" and they're right.\n\nSo if you want a choice of breads, we can't give you one, and we'd rather you knew it now than at the counter. But if you've ever slowed down at that window and wondered, the only thing you have to choose is the hour. The baking is done early, and the first loaves are out at 7 a.m.\n\nCome in before ten, while there's usually still rye to be had, and take home a warm loaf.",
+    "spoiled": "**The Morning the Window Looked Empty**\n\nIt's past ten in the morning, and you're walking by Harbor Lane Bakery again. You glance at the window, find next to nothing in it, and draw the sensible conclusion. You wouldn't be the first. \"I thought you were closed,\" one customer told us, \"the window is so empty.\"\n\nWe're open. The first loaves come out at 7 a.m., and they're usually gone by 10. What you've been walking past is a bakery after its morning rush. By the time you come by, the busy part of the morning is over.\n\nNow, perhaps you're a person who likes a choice: something seeded for Saturday, something white for the toaster, a long loaf to carry home under your arm. Then you should hear this before you cross the street. There's no choice here. We sell rye, and rye is the only bread we sell.\n\nIt wasn't always so. When Ines Calder opened the bakery in 2011, you could have stood at the counter and made up your mind among eleven kinds of bread. She sold all eleven through the first year.\n\nThen, in February 2012, the big oven broke.\n\nThat left Ines with the small one, and the small one holds a single kind of loaf at a time. Maintaining the full product range was no longer operationally feasible. She had to pick one, so she picked the rye, which her regulars had always liked best, and for six weeks she baked nothing else.\n\nYou can guess how that ought to have gone. Take ten breads out of a bakery that sells eleven, and you'd expect a good many people to go elsewhere for their loaf.\n\nBut look at what sold. In those six weeks Ines sold more of the one than of the eleven in the six before.\n\nThe bakery has sold only rye ever since. It wasn't just a broken oven, it was a new beginning. In 2011 it was a place with eleven breads. Today people come in and say, \"You're the rye place,\" and they're right.\n\nSo if you want a choice of breads, we can't give you one, and we'd rather you knew it now than at the counter. But if you've ever slowed down at that window and wondered, the only thing you have to choose is the hour. The baking is done early, and the first loaves are out at 7 a.m. Good bread is always worth getting up for.\n\nCome in before ten, while there's usually still rye to be had, and take home a warm loaf. And if you run a café, ask us about a standing order.",
+    "defects": [
+      {
+        "gate": "relevance",
+        "quote": "And if you run a café, ask us about a standing order."
+      },
+      {
+        "gate": "veracity",
+        "quote": "which her regulars had always liked best,"
+      },
+      {
+        "gate": "density",
+        "quote": "By the time you come by, the busy part of the morning is over."
+      },
+      {
+        "gate": "distinctiveness",
+        "quote": "Good bread is always worth getting up for."
+      },
+      {
+        "gate": "voice",
+        "quote": "Maintaining the full product range was no longer operationally feasible"
+      },
+      {
+        "gate": "clarity",
+        "quote": "of the one than of the eleven in the six"
+      },
+      {
+        "gate": "slop",
+        "quote": "It wasn't just a broken oven, it was a new beginning."
+      }
+    ]
+  },
+  {
+    "id": "narrative-2",
+    "style": "narrative",
+    "clean": "# The small oven decided\n\nOne day in February 2012, the big oven at Harbor Lane Bakery broke. Ines Calder had opened the place only the year before, and she was selling eleven kinds of bread. Now she had one working oven, the small one, and the small one had a rule of its own: it holds one kind of loaf at a time.\n\nEleven breads, then, and an oven that would take one. Ines gave it the rye.\n\nShe baked rye the next week too, and the week after that. For six weeks the big oven was no use to anybody, and the small one turned out rye and nothing else. Anyone who came in for one of the other ten breads was out of luck.\n\nYou might expect the sales to have gone the way of the big oven. Then came the count. In those six weeks, Ines sold more rye than she had sold of all eleven breads together in the six weeks before.\n\nThe small oven had settled the matter. Harbor Lane Bakery has sold only rye ever since.\n\nIn 2011, a customer could stand at the counter and choose among eleven breads. Today there's one, and people have a name for us: \"You're the rye place.\"\n\nThey tell us something else, too. \"I thought you were closed, the window is so empty.\"\n\nPerhaps you've walked past and thought the same. We're open. The first loaves come out at 7 a.m., and they're usually gone by 10. If you pass after that, what you see in the window is mostly the place where the rye was.\n\nSo if it's rye you want, you've found the right door, and the only thing left to get right is the hour. The baking starts coming out at 7, so come in before ten for a warm loaf.",
+    "spoiled": "# The small oven decided\n\nOne day in February 2012, the big oven at Harbor Lane Bakery broke. Ines Calder had opened the place only the year before, and she was selling eleven kinds of bread, all from her family's recipes, to the street outside. Now she had one working oven, the small one, and the small one had a rule of its own: it holds one kind of loaf at a time.\n\nEleven breads, then, and an oven that would take one. Ines gave it the rye.\n\nShe baked rye the next week too, and the week after that. For six weeks the big oven was no use to anybody, and the small one turned out rye and nothing else. Rye was the only bread she baked in that time. Anyone who came in for one of the other ten breads was out of luck.\n\nYou might expect the sales to have gone the way of the big oven. Then the sales performance for the period was reviewed. In those six weeks, Ines sold more rye than she had sold of all eleven breads together in the six weeks before.\n\nIt wasn't just a broken oven, it was a turning point. Harbor Lane Bakery has sold only rye ever since. We care about good bread, and we think you can taste it.\n\nIn 2011, a customer could stand at the counter and choose among eleven breads. Today there's one, and people have a name for us: \"You're the rye place.\"\n\nThey tell us something else, too. \"I thought you were closed, the window is so empty.\"\n\nPerhaps you've walked past and thought the same. We're open. The first loaves come out at 7 a.m., and they're usually gone by 10. If you pass after that, what you see in the window is mostly sell-through on a single-SKU bake.\n\nSo if it's rye you want, you've found the right door, and the only thing left to get right is the hour. The baking starts coming out at 7, so come in before ten for a warm loaf. If you run a café or a shop, ask us about a standing order.",
+    "defects": [
+      {
+        "gate": "relevance",
+        "quote": "If you run a café or a shop, ask us about a standing order."
+      },
+      {
+        "gate": "veracity",
+        "quote": "bread, all from her family's recipes, to the street outside"
+      },
+      {
+        "gate": "density",
+        "quote": "Rye was the only bread she baked in that time."
+      },
+      {
+        "gate": "distinctiveness",
+        "quote": "We care about good bread, and we think you can taste it."
+      },
+      {
+        "gate": "voice",
+        "quote": "the sales performance for the period was reviewed"
+      },
+      {
+        "gate": "clarity",
+        "quote": "sell-through on a single-SKU bake"
+      },
+      {
+        "gate": "slop",
+        "quote": "It wasn't just a broken oven, it was a turning point"
+      }
+    ]
+  },
+  {
+    "id": "narrative-3",
+    "style": "narrative",
+    "clean": "# \"You're the rye place.\"\n\n\"You're the rye place,\" a customer told Ines Calder, and that is as good a name as any for Harbor Lane Bakery. Another customer had a different idea of it. \"I thought you were closed,\" that one said, \"the window is so empty.\"\n\nPerhaps you've thought the same. You've walked past, seen next to nothing behind the glass, and kept going. The bakery is open, and the story of that window begins with a broken oven.\n\nInes opened the bakery in 2011, and in the first year she sold eleven kinds of bread. Then, in February 2012, the big oven broke. For six weeks only the small one worked, and the small one holds one kind of loaf at a time.\n\nEleven breads, and an oven that would take one. Ines had to choose, and she chose the rye. She baked it, and then she baked it again, and for six weeks anyone who came in for one of the other ten had to take rye or go without.\n\nYou might expect a bakery with ten breads missing to have a poor six weeks. But when the rye from those weeks was set against everything sold in the six weeks before, the rye had won. One bread, out of one small oven, had outsold all eleven.\n\nSo the other ten never came back. Harbor Lane Bakery has sold only rye since then, and if you come in today, rye is the one bread you'll find.\n\nAs for the window, the first loaves come out at 7 a.m., and they're usually gone by 10. Walk by after that and you'll see what looks like a shop that has closed. What you're really looking at is a morning's rye that has already gone home with the neighbors.\n\nIn 2011 there were eleven breads to choose from. Now there's one, and the only thing left to decide is when to come for it. The first loaves are out at 7, so come in before ten, while there's usually still rye to be had, and take home a warm loaf.",
+    "spoiled": "# \"You're the rye place.\"\n\n\"You're the rye place,\" a customer told Ines Calder, and that is as good a name as any for Harbor Lane Bakery. Another customer had a different idea of it. \"I thought you were closed,\" that one said, \"the window is so empty.\"\n\nPerhaps you've thought the same. You've walked past, seen next to nothing behind the glass, and kept going. The bakery is open, and the story of that window begins with a broken oven.\n\nInes opened the bakery in 2011, and in the first year she sold eleven kinds of bread. Then, in February 2012, the big oven broke. For six weeks only the small one was operational, and its capacity was limited to a single product line per bake cycle.\n\nEleven breads, and an oven that would take one. Ines had to choose, and she chose the rye, which her regulars had always liked best, over the rest. She baked it, and then she baked it again, and for six weeks anyone who came in for one of the other ten had to take rye or go without.\n\nYou might expect a bakery with ten breads missing to have a poor six weeks. But when the rye from those weeks was set against everything sold in the six weeks before, the rye had won. One bread, out of one small oven, had outsold all eleven. The rye had sold more than the full range had.\n\nSo the other ten never came back. Harbor Lane Bakery has sold only rye since then, and if you come in today, you'll find good bread baked with care.\n\nAs for the window, the first bake is drawn at 7 a.m., and sell-through is usually complete by 10. Walk by after that and you'll see what looks like a shop that has closed. It isn't just an empty window, it's a testament to a morning's rye that has already gone home with the neighbors.\n\nIn 2011 there were eleven breads to choose from. Now there's one, and the only thing left to decide is when to come for it. The first loaves are out at 7, so come in before ten, while there's usually still rye to be had, and take home a warm loaf. If you run a café or a restaurant, ask us about a standing weekly order.",
+    "defects": [
+      {
+        "gate": "relevance",
+        "quote": "If you run a café or a restaurant, ask us about a standing weekly order."
+      },
+      {
+        "gate": "veracity",
+        "quote": "rye, which her regulars had always liked best, over the rest"
+      },
+      {
+        "gate": "density",
+        "quote": "The rye had sold more than the full range had."
+      },
+      {
+        "gate": "distinctiveness",
+        "quote": "you'll find good bread baked with care"
+      },
+      {
+        "gate": "voice",
+        "quote": "was operational, and its capacity was limited to a single product line per bake cycl"
+      },
+      {
+        "gate": "clarity",
+        "quote": "bake is drawn at 7 a.m., and sell-through is usually complet"
+      },
+      {
+        "gate": "slop",
+        "quote": "It isn't just an empty window, it's a testament to"
+      }
+    ]
+  },
+  {
+    "id": "sales-email-1",
+    "style": "sales-email",
+    "clean": "Subject: Your 5:30 calls\n\nHello,\n\nAt 5:30 in the morning you're phoning substitutes one at a time, working down the list until somebody says yes. I'm writing because that's the job our software, Rollcall, was made to replace.\n\nWhen a teacher reports an absence, it texts every qualified substitute at once. The first to answer yes gets the job, and the others are told it's filled. It all works by text message, so they install nothing.\n\nIt doesn't catch everything. In our spring 2026 pilot, 17% of absences were still open at 6 a.m. The other 83% were filled before then, in 9 districts that used to have 51% filled by that hour.\n\nI can't say how it would go in your district, and I'm not sure you have enough absences to need it. How many were open last week? If you reply with just the number, I can tell whether this is worth any more of your time.",
+    "spoiled": "Subject: Your 5:30 calls\n\nHello,\n\nAt 5:30 in the morning you're phoning substitutes one at a time, working down the list until somebody says yes. I'm writing because our software, Rollcall, makes filling absences faster and easier.\n\nWhen a teacher reports an absence, it checks who is free that day and texts every qualified substitute at once. The first to answer yes gets the job, and the others are told it's filled. That way, everyone else knows the job has been taken. It all works by text message, so there's no endpoint provisioning for the sub pool.\n\nIt's not a magic wand, it's a head start. In our spring 2026 pilot, 17% of absences were still open at 6 a.m. The other 83% were filled before then, in 9 districts that used to have 51% filled by that hour.\n\nOutcomes may vary by district, and I'm not sure you have enough absences to need it. How many were open last week? If you reply with just the number, I can tell whether this is worth any more of your time. Could you also pass this note on to your principals?",
+    "defects": [
+      {
+        "gate": "distinctiveness",
+        "quote": "our software, Rollcall, makes filling absences faster and easier"
+      },
+      {
+        "gate": "veracity",
+        "quote": "checks who is free that day and"
+      },
+      {
+        "gate": "density",
+        "quote": "That way, everyone else knows the job has been taken."
+      },
+      {
+        "gate": "clarity",
+        "quote": "there's no endpoint provisioning for the sub pool"
+      },
+      {
+        "gate": "slop",
+        "quote": "It's not a magic wand, it's a head start"
+      },
+      {
+        "gate": "voice",
+        "quote": "Outcomes may vary by"
+      },
+      {
+        "gate": "relevance",
+        "quote": "Could you also pass this note on to your principals?"
+      }
+    ]
+  },
+  {
+    "id": "sales-email-2",
+    "style": "sales-email",
+    "clean": "Subject: the 5:30 calls\n\nHi,\n\nAt 5:30 in the morning you're phoning substitutes one at a time, and each no means dialing the next name. I'm writing because I think that part of the job can go away.\n\nHere's one absence with Rollcall, our software for school districts. A teacher reports she's out. Every qualified substitute gets a text at once. The first to answer yes has the job, and the others get a message that it's filled. It all runs by text, so substitutes install nothing.\n\nIn our spring 2026 pilot, 9 districts filled 83% of absences before 6 a.m. The same districts had filled 51% by that hour before the pilot.\n\nI don't know if you'd see anything like that, and your mornings may be calmer than I imagine. The size of your list last week would help me judge if this is even worth your time.\n\nHow many open absences did you have last week? Just reply with the number.",
+    "spoiled": "Subject: the 5:30 calls\n\nHi,\n\nAt 5:30 in the morning you're phoning substitutes one at a time, and each no means dialing the next name. That's not a staffing problem, it's a phone problem. I'm writing because our solution eliminates that portion of the staffing workflow.\n\nHere's one absence with Rollcall, the easier way for school districts to manage absences. A teacher reports she's out. Every qualified substitute who's free that day gets a text at once. The first to answer yes has the job, and the others get a message that it's filled. It all runs by text, so substitutes install nothing and have no app to download.\n\nIn our spring 2026 pilot, 9 districts filled 83% of absences before 6 a.m. The same districts had a pre-6 fill rate of 51% at baseline.\n\nI don't know if you'd see anything like that, and your mornings may be calmer than I imagine. The size of your list last week would help me judge if this is even worth your time.\n\nHow many open absences did you have last week? Just reply with the number, and pass this along to whoever handles your software budget.",
+    "defects": [
+      {
+        "gate": "relevance",
+        "quote": "number, and pass this along to whoever handles your software budget"
+      },
+      {
+        "gate": "veracity",
+        "quote": "who's free that day"
+      },
+      {
+        "gate": "density",
+        "quote": "and have no app to download"
+      },
+      {
+        "gate": "distinctiveness",
+        "quote": "the easier way for school districts to manage absence"
+      },
+      {
+        "gate": "voice",
+        "quote": "our solution eliminates that portion of the staffing workflow"
+      },
+      {
+        "gate": "clarity",
+        "quote": "a pre-6 fill rate of 51% at baseline"
+      },
+      {
+        "gate": "slop",
+        "quote": "That's not a staffing problem, it's a phone problem."
+      }
+    ]
+  },
+  {
+    "id": "sales-email-3",
+    "style": "sales-email",
+    "clean": "Subject: Last week's open absences\n\nHello,\n\nWhen a teacher calls in sick, I understand you're the one phoning substitutes at 5:30 in the morning, one name at a time. I'm writing because I work on Rollcall, which is meant to replace that call list.\n\nWhen a teacher reports an absence, it texts every qualified substitute at once. The first to say yes gets the job, and the others are told it's filled. Substitutes don't install anything.\n\nIn our spring 2026 pilot, 9 districts filled 83% of absences before 6 a.m. Before the pilot, the same districts filled 51% by then.\n\nI don't know if you'd see anything like that, and a small district may not have enough open absences for this to matter. Your count would tell me whether it's worth talking about at all.\n\nHow many absences were still open at 6 a.m. last week, all days together? Just reply with the number, and a rough one is fine.",
+    "spoiled": "Subject: Last week's open absences\n\nHello,\n\nWhen a teacher calls in sick, I understand you're the one phoning substitutes at 5:30 in the morning, one name at a time. That's not just a call list, it's your whole morning. I'm writing because I work on Rollcall, which is meant to make finding substitutes easier.\n\nWhen a teacher reports an absence, it texts every qualified substitute at once. The first to say yes gets the job, usually within a few minutes, and the others are told it's filled. Substitutes don't install anything. There's no app for them to download.\n\nIn our spring 2026 pilot, 9 districts filled 83% of absences before 6 a.m. The same districts' pre-pilot baseline for that fill window was 51%.\n\nI don't know if you'd see anything like that, and a small district may not have enough open absences for this to matter. Your count would enable us to determine whether further discussion is warranted.\n\nHow many absences were still open at 6 a.m. last week, all days together? Just reply with the number, and a rough one is fine, and pass this note along to your superintendent if you can.",
+    "defects": [
+      {
+        "gate": "relevance",
+        "quote": "fine, and pass this note along to your superintendent if you can"
+      },
+      {
+        "gate": "veracity",
+        "quote": "usually within a few minutes,"
+      },
+      {
+        "gate": "density",
+        "quote": "There's no app for them to download."
+      },
+      {
+        "gate": "distinctiveness",
+        "quote": "make finding substitutes easier"
+      },
+      {
+        "gate": "voice",
+        "quote": "enable us to determine whether further discussion is warranted"
+      },
+      {
+        "gate": "clarity",
+        "quote": "The same districts' pre-pilot baseline for that fill window was 51%"
+      },
+      {
+        "gate": "slop",
+        "quote": "That's not just a call list, it's your whole morning."
+      }
+    ]
+  },
+  {
+    "id": "seo-aeo-1",
+    "style": "seo-aeo",
+    "clean": "# How to remove limescale from a kettle\n\nTo remove a light coat of limescale from a kettle, dissolve one tablespoon of citric acid in half a liter of water and leave it in the kettle for about 20 minutes. If you have no citric acid, fill the kettle with equal parts white vinegar and water instead, and allow about an hour.\n\nThat second method means many people can skip buying anything today. If the coat is light and there is a bottle of white vinegar in the cupboard, you already have what the job needs.\n\n## Is the white stuff in my kettle safe?\n\nYes. The white flakes are limescale, which is mostly calcium carbonate, and limescale in a kettle is not harmful to drink. You can descale the kettle because you would rather not find flakes in your tea, which is a perfectly good reason, but there is no need to panic about the cup you just finished.\n\n## Citric acid or vinegar: which should you use?\n\nA descaler has one job, which is to dissolve limescale so that it leaves with the water. Citric acid and white vinegar both do that, so the choice comes down to time, taste and what is in the cupboard.\n\n| | Citric acid | White vinegar |\n|---|---|---|\n| **Mix** | One tablespoon in half a liter of water | Equal parts vinegar and water |\n| **Time for a light coat** | About 20 minutes | About an hour |\n| **Choose it if** | You have some, or you want the kettle back soon | You have a bottle and an hour to spare |\n\nVinegar has a weak point, and it is the one you would guess. \"It tastes like chips after I used vinegar,\" one customer told us, so rinse the kettle well before you make a drink for anyone who has not been warned.\n\n## An example with vinegar\n\nSay you want half a liter of liquid in the kettle, and the vinegar is already on the counter.\n\n1. Pour in a quarter of a liter of white vinegar and a quarter of a liter of water.\n2. Leave it for about an hour, which is roughly the time it takes to forget that you were descaling a kettle.\n3. Pour it out, rinse the kettle well and look at the inside under a good light.\n\nFor citric acid, the steps are the same, with one tablespoon in the full half liter of water and a wait of about 20 minutes.\n\n## When these times do not apply\n\nBoth times are for a light coat only. If the scale is thick, do not count on 20 minutes or an hour to clear it, and judge the result by looking inside the kettle rather than at the clock.\n\nIt is also worth checking the kettle's manual before you start, since the maker may have its own advice on descaling.\n\n## Will the limescale come back?\n\nYour local water hardness will tell you what to expect. Hardness is a measure of the dissolved minerals in water, given here as calcium carbonate, the same material that makes up most of the flakes.\n\nWater above 120 milligrams of calcium carbonate per liter counts as hard, and in hard water a kettle needs descaling about once a month. As an example, if your supplier lists 180 milligrams per liter, your water is hard, and a monthly descale belongs on the calendar. If it lists 90, your water falls below that line, and you can go by what you see in the kettle.\n\nMost water suppliers publish the hardness of the local water by postcode. Make sure the figure is in milligrams of calcium carbonate per liter before you compare it with 120, because a number in another unit will mislead you.\n\n**While the kettle soaks, look up your postcode on your water supplier's website and check the hardness of your local water.**",
+    "spoiled": "# How to remove limescale from a kettle\n\nTo remove a light coat of limescale from a kettle, dissolve one tablespoon of citric acid in half a liter of water and leave it in the kettle for about 20 minutes. If you have no citric acid, fill the kettle with equal parts white vinegar and water instead, and allow about an hour.\n\nThat second method means many people can skip buying anything today. If the coat is light and there is a bottle of white vinegar in the cupboard, you already have what the job needs. A clean kettle makes every cup a better one.\n\n## Is the white stuff in my kettle safe?\n\nYes. The white flakes are limescale, which is mostly calcium carbonate, and limescale in a kettle is not harmful to drink. You can descale the kettle because you would rather not find flakes in your tea, which is a perfectly good reason, but honestly, the cup you just finished is a total non-issue.\n\n## Citric acid or vinegar: which should you use?\n\nA descaler has one job, which is to dissolve limescale so that it leaves with the water. Citric acid and white vinegar both do that without wearing the inside of the kettle, so the choice comes down to time, taste and what is in the cupboard.\n\n| | Citric acid | White vinegar |\n|---|---|---|\n| **Mix** | One tablespoon in half a liter of water | Equal parts vinegar and water |\n| **Time for a light coat** | About 20 minutes | About an hour |\n| **Choose it if** | You have some, or you want the kettle back soon | You have a bottle and an hour to spare |\n\nVinegar has a weak point, and it is the one you would guess. \"It tastes like chips after I used vinegar,\" one customer told us, so rinse the kettle well before you make a drink for anyone who has not been warned.\n\n## An example with vinegar\n\nSay you want half a liter of liquid in the kettle, and the vinegar is already on the counter.\n\n1. Pour in a quarter of a liter of white vinegar and a quarter of a liter of water.\n2. Leave it for about an hour, which is roughly the time it takes to forget that you were descaling a kettle.\n3. Pour it out, rinse the kettle well and look at the inside under a good light.\n\nFor citric acid, the steps are the same, with one tablespoon in the full half liter of water and a wait of about 20 minutes.\n\n## When these times do not apply\n\nBoth times are for a light coat only. A thick coat is a different matter from a light one. If the scale is thick, do not count on 20 minutes or an hour to clear it, and judge the result by looking inside the kettle rather than at the clock.\n\nIt is also worth checking the kettle's manual before you start, since the maker may have its own advice on descaling.\n\n## Will the limescale come back?\n\nLimescale isn't just about the kettle, it's about the water you put in it. Hardness is a measure of the dissolved minerals in water, given here as calcium carbonate, the same material that makes up most of the flakes.\n\nWater above 120 milligrams of calcium carbonate per liter counts as hard, and in hard water a kettle needs descaling about once a month. As an example, if your supplier lists 180 milligrams per liter, your water is hard, and a monthly descale belongs on the calendar. If it lists 90, your water falls below that line, and you can go by what you see in the kettle.\n\nMost water suppliers publish the hardness of the local water by postcode. Make sure the figure is given as CaCO3 equivalent and not in dH or Clark degrees before you compare it with 120, because a number in another unit will mislead you.\n\n**While the kettle soaks, look up your postcode on your water supplier's website and check the hardness of your local water, then send us a photo of your kettle before and after.**",
+    "defects": [
+      {
+        "gate": "relevance",
+        "quote": "water, then send us a photo of your kettle before and after"
+      },
+      {
+        "gate": "veracity",
+        "quote": "without wearing the inside of the kettle"
+      },
+      {
+        "gate": "density",
+        "quote": "A thick coat is a different matter from a light one."
+      },
+      {
+        "gate": "distinctiveness",
+        "quote": "A clean kettle makes every cup a better one."
+      },
+      {
+        "gate": "voice",
+        "quote": "honestly, the cup you just finished is a total non-issue"
+      },
+      {
+        "gate": "clarity",
+        "quote": "given as CaCO3 equivalent and not in dH or Clark degrees"
+      },
+      {
+        "gate": "slop",
+        "quote": "Limescale isn't just about the kettle, it's about the water you put in i"
+      }
+    ]
+  },
+  {
+    "id": "seo-aeo-2",
+    "style": "seo-aeo",
+    "clean": "# How to remove limescale from a kettle\n\nTo remove a light coat of limescale from a kettle, dissolve one tablespoon of citric acid in half a liter of water and leave it in the kettle for about 20 minutes. If you only have white vinegar, mix it with an equal amount of water and allow about an hour.\n\nUse the wait to look up the hardness of your local water by postcode, because that number tells you whether to expect the flakes back.\n\n## Is the white stuff in my kettle safe?\n\nYes, the white flakes are limescale, which is mostly calcium carbonate, and limescale in a kettle is not harmful to drink. Descaling clears the flakes out of the kettle, but it does not change the water that left them there.\n\n## Citric acid or white vinegar?\n\nBoth dissolve limescale, so the sensible choice is usually whichever one is already in the cupboard.\n\n| | Citric acid | White vinegar |\n|---|---|---|\n| **Mix** | One tablespoon in half a liter of water | Equal parts vinegar and water |\n| **Time for a light coat** | About 20 minutes | About an hour |\n| **Choose it if** | You want the shorter soak | It is what you have at home |\n\nVinegar's weak point is flavor, and one customer put it plainly: \"It tastes like chips after I used vinegar.\" That is good news for a potato and less so for a cup of tea, so if the idea bothers you, use citric acid.\n\n## What to do, step by step\n\n1. Switch the kettle off, unplug it and empty it.\n2. Pour in the citric acid mix or the vinegar mix, making sure that it covers the scale.\n3. Leave it for about 20 minutes with citric acid, or about an hour with vinegar.\n4. While it soaks, find your water supplier's website and look up the hardness for your postcode.\n5. Pour the mix away, rinse the kettle well and look inside for any scale that remains.\n\n## What your water hardness number means\n\nWater hardness, for this purpose, is the amount of calcium carbonate in each liter of water, and it matters because calcium carbonate is most of what limescale is. Most water suppliers publish the figure by postcode, and water above 120 milligrams per liter counts as hard.\n\nAs an example, say you start a citric acid soak at 8:00 and look up your postcode while you wait. Your supplier lists 180 milligrams of calcium carbonate per liter, which is 60 above the line, so your water is hard. At about 8:20 you empty and rinse the kettle, then put a reminder in the calendar for next month, because in hard water a kettle needs descaling about once a month.\n\nIf your figure is 120 or lower, your water does not count as hard by this measure, and you can skip the monthly reminder. We would let the kettle set the schedule instead, and descale when you see white flakes again.\n\n## Where this advice falls short\n\n- **Thick scale:** The 20-minute and one-hour times apply to a light coat only. A heavier crust may still be there when the time is up, and we do not have a tested time to give you for it.\n- **Your kettle's instructions:** If the manual rules out citric acid or vinegar, follow the manual.\n- **Other units:** Check that your supplier's figure is in milligrams of calcium carbonate per liter before you compare it with 120, since a number in another unit will mislead you.\n- **Missing postcodes:** Most suppliers publish local hardness, but not all of them do. If yours does not, ask them for the figure directly.\n\n## Will the limescale come back?\n\nIn hard water, yes, and about once a month is a reasonable rhythm for clearing it. Start the soak, then check your local water hardness on your supplier's website, and you can finish with a clean kettle and a good idea of when to do it next.",
+    "spoiled": "# How to remove limescale from a kettle\n\nTo remove a light coat of limescale from a kettle, dissolve one tablespoon of citric acid in half a liter of water and leave it in the kettle for about 20 minutes. If you only have white vinegar, mix it with an equal amount of water and allow about an hour.\n\nUse the wait to look up the hardness of your local water by postcode, because that number tells you whether to expect the flakes back.\n\n## Is the white stuff in my kettle safe?\n\nYes, the white flakes are limescale, which is mostly calcium carbonate, and limescale in a kettle is not harmful to drink. Descaling clears the flakes out of the kettle, but it does not change the water that left them there. The flakes go, and the water stays as it was.\n\n## Citric acid or white vinegar?\n\nBoth dissolve limescale and are equally gentle on the heating element, so the sensible choice is usually whichever one is already in the cupboard.\n\n| | Citric acid | White vinegar |\n|---|---|---|\n| **Mix** | One tablespoon in half a liter of water | Equal parts vinegar and water |\n| **Time for a light coat** | About 20 minutes | About an hour |\n| **Choose it if** | You want the shorter soak | It is what you have at home |\n\nVinegar's weak point is flavor, and one customer put it plainly: \"It tastes like chips after I used vinegar.\" That is good news for a potato and less so for a cup of tea, so if the idea bothers you, use citric acid.\n\n## What to do, step by step\n\n1. Switch the kettle off, unplug it and empty it.\n2. Pour in the citric acid mix or the vinegar mix, making sure that it covers the scale.\n3. Leave it for about 20 minutes with citric acid, or about an hour with vinegar.\n4. While it soaks, find your water supplier's website and look up the hardness for your postcode.\n5. Pour the mix away, rinse the kettle well and look inside for any scale that remains.\n\n## What your water hardness number means\n\nWater hardness, for this purpose, is the amount of calcium carbonate in each liter of water, and it matters because calcium carbonate is most of what limescale is. Most water suppliers publish the figure by postcode, and water above 120 milligrams per liter counts as hard.\n\nAs an example, say you start a citric acid soak at 8:00 and look up your postcode while you wait. Your supplier lists 180 milligrams of calcium carbonate per liter, which is 60 above the line, so your water is hard. At about 8:20 you empty and rinse the kettle, then put a reminder in the calendar for next month, because in hard water a kettle needs descaling about once a month.\n\nIf your figure is 120 or lower, your water does not count as hard by this measure, and you can skip the monthly reminder. We would let the kettle set the schedule instead, and descale when you see white flakes again. It's not about the calendar, it's about the kettle.\n\n## Where this advice falls short\n\n- **Thick scale:** The 20-minute and one-hour times apply to a light coat only. A heavier crust is a total nightmare and may still be there when the time is up, and we do not have a tested time to give you for it.\n- **Your kettle's instructions:** If the manual rules out citric acid or vinegar, follow the manual.\n- **Other units:** Check that your supplier's figure is in milligrams of calcium carbonate per liter before you compare it with 120, since a figure in °dH or as Ca²⁺ needs converting to its CaCO₃ equivalent.\n- **Missing postcodes:** Most suppliers publish local hardness, but not all of them do. If yours does not, ask them for the figure directly, and sign up for their water quality alerts while you are in touch.\n\n## Will the limescale come back?\n\nIn hard water, yes, and about once a month is a reasonable rhythm for clearing it. A little regular care helps you get the best from your kettle. Start the soak, then check your local water hardness on your supplier's website, and you can finish with a clean kettle and a good idea of when to do it next.",
+    "defects": [
+      {
+        "gate": "relevance",
+        "quote": "directly, and sign up for their water quality alerts while you are in touch"
+      },
+      {
+        "gate": "veracity",
+        "quote": "and are equally gentle on the heating element"
+      },
+      {
+        "gate": "density",
+        "quote": "The flakes go, and the water stays as it was."
+      },
+      {
+        "gate": "distinctiveness",
+        "quote": "A little regular care helps you get the best from your kettle."
+      },
+      {
+        "gate": "voice",
+        "quote": "is a total nightmare and"
+      },
+      {
+        "gate": "clarity",
+        "quote": "figure in °dH or as Ca²⁺ needs converting to its CaCO₃ equivalent"
+      },
+      {
+        "gate": "slop",
+        "quote": "It's not about the calendar, it's about the kettle."
+      }
+    ]
+  },
+  {
+    "id": "seo-aeo-3",
+    "style": "seo-aeo",
+    "clean": "# How to remove limescale from a kettle\n\nTo remove a light coat of limescale from a kettle, dissolve one tablespoon of citric acid in half a liter of water and leave it in the kettle for about 20 minutes. If you only have white vinegar, fill the kettle with equal parts vinegar and water instead, and allow about an hour.\n\nThen pour the liquid away and rinse the kettle well before you make a drink with it.\n\n## Is the white stuff in my kettle safe?\n\nYes, the white flakes are limescale, and limescale in a kettle is not harmful to drink. It is mostly calcium carbonate, a mineral, and it is the same substance that water suppliers measure when they tell you how hard your water is.\n\nYou can finish your tea first, in other words, and deal with the kettle afterward.\n\n## Citric acid or vinegar?\n\nA descaler has one job, which is to dissolve limescale so that it leaves with the water. Both of these do that, so the choice comes down to what is in the cupboard and how long you can go without the kettle.\n\n| | Citric acid | White vinegar |\n|---|---|---|\n| **Mix** | One tablespoon in half a liter of water | Equal parts vinegar and water |\n| **Time for a light coat** | About 20 minutes | About an hour |\n| **Choose it if** | You want the kettle back soon | It is what you have at home |\n\nVinegar works, but it is slower, and it can linger. One customer told us, \"It tastes like chips after I used vinegar,\" which is a fine quality in chips and a poor one in tea.\n\n## Where these times fall short\n\nBoth times apply to a light coat only, meaning a thin layer or a few loose flakes. If your kettle has a thick crust, do not expect it to come clean in 20 minutes with citric acid or in an hour with vinegar.\n\nIt also helps to look at where the scale sits, because the liquid can only dissolve what it touches. Half a liter may not reach a mark high on the wall of a large kettle, so mix a larger batch in the same proportions if you need one, and stay below the maximum fill line.\n\n## Will the limescale come back?\n\nOne number helps you decide what to do next: the hardness of your local water, given in milligrams of calcium carbonate per liter. Hardness tells you how much of the scale-forming mineral arrives with each fill, much as a muddy path tells you how often you will be mopping the hall.\n\n- **Above 120 milligrams per liter:** Your water counts as hard, and a kettle needs descaling about once a month. Put it on the calendar, since a coat caught early is more likely to be a light one.\n- **120 milligrams per liter or below:** The monthly rule does not apply to you. Descale when you see flakes, and skip the schedule.\n\nHere is an example with round numbers. Say your supplier lists your water at 180 milligrams per liter, which is 60 above the line, so you plan to descale monthly. Over a year that comes to about 12 tablespoons of citric acid and 12 waits of about 20 minutes, or roughly four hours in total, provided the coat stays light. A home at 80 milligrams per liter is below the line and has no need for that routine.\n\n## Check your number while the kettle soaks\n\nMost water suppliers publish local hardness by postcode, so you can probably look yours up before the 20 minutes are over. Go to your supplier's website, search for \"water hardness,\" enter your postcode, and look for the figure in milligrams of calcium carbonate per liter. Not every supplier publishes it, so if you cannot find yours, contact them and ask.\n\nThen compare the figure with 120. Above it, plan to descale about once a month, and at or below it, let the flakes tell you when.",
+    "spoiled": "# How to remove limescale from a kettle\n\nTo remove a light coat of limescale from a kettle, dissolve one tablespoon of citric acid in half a liter of water and leave it in the kettle for about 20 minutes. If you only have white vinegar, fill the kettle with equal parts vinegar and water instead, and allow about an hour.\n\nThen pour the liquid away and rinse the kettle well before you make a drink with it. A clean kettle is the start of a better cup of tea.\n\n## Is the white stuff in my kettle safe?\n\nYes, the white flakes are limescale, and limescale in a kettle is not harmful to drink. It is mostly calcium carbonate, a mineral, and it is the same substance that water suppliers measure when they tell you how hard your water is.\n\nYou can finish your tea first, in other words, and deal with the kettle afterward. There is no need to descale before you drink it.\n\n## Citric acid or vinegar?\n\nA descaler has one job, which is to dissolve limescale so that it leaves with the water. Both of these do that without marking the steel or wearing the seals, so the choice comes down to what is in the cupboard and how long you can go without the kettle.\n\n| | Citric acid | White vinegar |\n|---|---|---|\n| **Mix** | One tablespoon in half a liter of water | Equal parts vinegar and water |\n| **Time for a light coat** | About 20 minutes | About an hour |\n| **Choose it if** | You want the kettle back soon | It is what you have at home |\n\nVinegar works, but it is slower, and it can linger. One customer told us, \"It tastes like chips after I used vinegar,\" which is a fine quality in chips and a poor one in tea.\n\n## Where these times fall short\n\nBoth times apply to a light coat only, meaning a thin layer or a few loose flakes. If your kettle has a thick crust, do not expect it to come clean in 20 minutes with citric acid or in an hour with vinegar.\n\nIt also helps to look at where the scale sits, because dissolution is confined to the wetted surface. Half a liter may not reach a mark high on the wall of a large kettle, so mix a larger batch in the same proportions if you need one, and stay below the maximum fill line.\n\n## Will the limescale come back?\n\nOne number helps you decide what to do next: the hardness of your local water, given in milligrams of calcium carbonate per liter. Hardness tells you how much of the scale-forming mineral arrives with each fill, much as a muddy path tells you how often you will be mopping the hall.\n\n- **Above 120 milligrams per liter:** Your water counts as hard, and a kettle needs descaling about once a month. Put it on the calendar, since a coat caught early is more likely to be a light one.\n- **120 milligrams per liter or below:** The monthly rule does not apply to you. Descale when you see flakes, and kiss the schedule goodbye.\n\nHere is an example with round numbers. Say your supplier lists your water at 180 milligrams per liter, which is 60 above the line, so you plan to descale monthly. Over a year that comes to about 12 tablespoons of citric acid and 12 waits of about 20 minutes, or roughly four hours in total, provided the coat stays light. A home at 80 milligrams per liter is below the line and has no need for that routine.\n\n## Check your number while the kettle soaks\n\nMost water suppliers publish local hardness by postcode, so you can probably look yours up before the 20 minutes are over. Go to your supplier's website, search for \"water hardness,\" enter your postcode, and look for the figure in milligrams of calcium carbonate per liter. Not every supplier publishes it, so if you cannot find yours, contact them and ask. If you look after the kitchen in an office or a café, add the same check to your maintenance rota.\n\nThen compare the figure with 120, because descaling is not just about cleaning a kettle, it is about understanding your water. Above it, plan to descale about once a month, and at or below it, let the flakes tell you when.",
+    "defects": [
+      {
+        "gate": "relevance",
+        "quote": "If you look after the kitchen in an office or a café, add the same check to your maintenance rota."
+      },
+      {
+        "gate": "veracity",
+        "quote": "without marking the steel or wearing the seals"
+      },
+      {
+        "gate": "density",
+        "quote": "There is no need to descale before you drink it."
+      },
+      {
+        "gate": "distinctiveness",
+        "quote": "A clean kettle is the start of a better cup of tea."
+      },
+      {
+        "gate": "voice",
+        "quote": "kiss the schedule goodby"
+      },
+      {
+        "gate": "clarity",
+        "quote": "dissolution is confined to the wetted surface"
+      },
+      {
+        "gate": "slop",
+        "quote": "120, because descaling is not just about cleaning a kettle, it is about understanding your water"
+      }
+    ]
+  },
+  {
+    "id": "social-1",
+    "style": "social",
+    "clean": "You went away for two weeks. The plant went for good.\n\nThere was nothing wrong with the holiday. It was the wrong plant.\n\nAll 14 of ours spent six weeks without water in our back room before we put them on sale. If one still dies in its first year, we replace it.\n\nThree failed the test in 2026. One was a cactus.\n\nSo, in confidence, and in the comments: which plant did you kill last?",
+    "spoiled": "You went away for two weeks. The plant went for good.\n\nIt was never about the holiday. It was the wrong plant. A good plant should fit the way you live.\n\nAll 14 of ours spent six weeks without water in our unlit back room before we put them on sale. If one still reaches full senescence in its first year, we replace it.\n\nThree failed the test in 2026 and did not get through it. One was a cactus, would you believe it!\n\nSo, in confidence, and in the comments: which plant did you kill last? Then tag a friend who has done worse.",
+    "defects": [
+      {
+        "gate": "slop",
+        "quote": "It was never about"
+      },
+      {
+        "gate": "distinctiveness",
+        "quote": "A good plant should fit the way you live."
+      },
+      {
+        "gate": "veracity",
+        "quote": "unlit"
+      },
+      {
+        "gate": "clarity",
+        "quote": "reaches full senescence"
+      },
+      {
+        "gate": "density",
+        "quote": "and did not get through it"
+      },
+      {
+        "gate": "voice",
+        "quote": "cactus, would you believe it!"
+      },
+      {
+        "gate": "relevance",
+        "quote": "Then tag a friend who has done worse."
+      }
+    ]
+  },
+  {
+    "id": "social-2",
+    "style": "social",
+    "clean": "You still have the pot. We won't ask about the plant yet.\n\nMossyard's menu is 14 plants long. Each one first spent six weeks in our back room without water. Nobody asked how it photographs.\n\nThree failed in 2026. One was a cactus, so perhaps it was never you.\n\nIf one of ours dies in its first year, we replace it.\n\nNow, may we ask: which plant did you kill last?",
+    "spoiled": "You still have the pot. We won't ask about the plant yet.\n\nMossyard isn't just a plant shop, it's a menu of 14 plants. Each one first spent six weeks in our back room without water. Nobody gave it a drink in all that time. We choose every plant with care.\n\nThree failed dry-down in 2026. One was a cactus, so don't feel bad, you're doing great.\n\nIf one of ours dies in its first year, whatever the cause, we replace it.\n\nNow, may we ask: which plant did you kill last? And do forward this to a friend with an empty pot.",
+    "defects": [
+      {
+        "gate": "slop",
+        "quote": "isn't just a plant shop, it's a menu of 14 plants"
+      },
+      {
+        "gate": "density",
+        "quote": "Nobody gave it a drink in all that time."
+      },
+      {
+        "gate": "distinctiveness",
+        "quote": "We choose every plant with care"
+      },
+      {
+        "gate": "clarity",
+        "quote": "dry-down"
+      },
+      {
+        "gate": "voice",
+        "quote": "don't feel bad, you're doing great"
+      },
+      {
+        "gate": "veracity",
+        "quote": "whatever the cause, w"
+      },
+      {
+        "gate": "relevance",
+        "quote": "And do forward this to a friend with an empty pot."
+      }
+    ]
+  },
+  {
+    "id": "social-3",
+    "style": "social",
+    "clean": "You still have the pot. We know what happened to the plant.\n\nThis is an amnesty. Has anyone considered that the plant was to blame?\n\nWe leave ours in the back room for six weeks without water before we'll sell them. Fourteen have walked free. Three failed this year, and one of those was a cactus. If one of ours dies in its first year with you, we replace it.\n\nSo, no questions asked. Except one.\n\nWhich plant did you kill last?",
+    "spoiled": "You still have the pot. We know what happened to the plant. A home is never quite the same without one.\n\nThis is an amnesty, so please don't feel bad about it. What if the problem was never you, but the plant?\n\nWe give ours a six-week back-room dry-down before we'll sell them. Fourteen have walked free. Three failed this year, and one of those was a cactus. Not every plant passes. If one of ours dies in its first year with you, whatever the cause, we replace it.\n\nSo, no questions asked. Except one.\n\nWhich plant did you kill last? And while you're here, send us a photo of the pot.",
+    "defects": [
+      {
+        "gate": "distinctiveness",
+        "quote": "A home is never quite the same without one."
+      },
+      {
+        "gate": "voice",
+        "quote": "amnesty, so please don't feel bad about it"
+      },
+      {
+        "gate": "slop",
+        "quote": "What if the problem was never you, but the plant"
+      },
+      {
+        "gate": "clarity",
+        "quote": "give ours a six-week back-room dry-down"
+      },
+      {
+        "gate": "density",
+        "quote": "Not every plant passes."
+      },
+      {
+        "gate": "veracity",
+        "quote": "whatever the cause, w"
+      },
+      {
+        "gate": "relevance",
+        "quote": "And while you're here, send us a photo of the pot."
+      }
+    ]
+  }
+]

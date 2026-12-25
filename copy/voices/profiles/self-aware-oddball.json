@@ -1,0 +1,221 @@
+{
+  "id": "self-aware-oddball",
+  "name": "Self-aware oddball",
+  "family": "wit",
+  "clashes": [
+    "public-service",
+    "luxury"
+  ],
+  "version": "1.0.0",
+  "voice": "self-aware-oddball",
+  "summary": "Chatty, self-conscious prose that wanders into side thoughts, pokes fun at its own marketing job, and talks straight to the reader.",
+  "humor": "deadpan and self-deprecating",
+  "moves": [
+    {
+      "name": "Break the fourth wall",
+      "how": "Refers directly to the webpage, the designer, the finance team, or the act of writing the copy while the reader is reading it."
+    },
+    {
+      "name": "Deflate the pitch",
+      "how": "Makes a playful claim, then undercuts it with a blunt admission about how ordinary the real process or ingredient is."
+    },
+    {
+      "name": "Digress in asides",
+      "how": "Interrupts the main point with parenthetical remarks, stacked questions, or odd tangents before circling back."
+    },
+    {
+      "name": "Answer literally first",
+      "how": "Plays with a word's double meaning or a silly edge case before giving the practical answer the reader came for."
+    }
+  ],
+  "never": [
+    "Hides behind stiff corporate third-person phrasing.",
+    "Pretends the company is flawless or hides less impressive details.",
+    "Writes clipped bullets stripped of conversational glue.",
+    "Treats everyday food or drink topics with solemn prestige.",
+    "Talks at the reader without acknowledging they might be skeptical or bored."
+  ],
+  "measures": {
+    "words": 1760,
+    "sentence": {
+      "mean": 18.3,
+      "variance": 159.3
+    },
+    "functionWords": {
+      "the": 3.6,
+      "a": 2.9,
+      "of": 1.7,
+      "and": 2.2,
+      "to": 1.8,
+      "in": 2.2,
+      "that": 1.6,
+      "it": 1.6,
+      "is": 1.9,
+      "but": 0.7,
+      "so": 0.1,
+      "not": 0.6,
+      "for": 1.1,
+      "with": 0.7,
+      "this": 0.8,
+      "if": 0.7,
+      "just": 0.2,
+      "or": 1.1,
+      "because": 0.3,
+      "when": 0.2
+    },
+    "contractions": 2.8,
+    "punctuation": {
+      "comma": 5.3,
+      "question": 0.7,
+      "exclamation": 0.2,
+      "semicolon": 0.1,
+      "colon": 0.5,
+      "dash": 0.4,
+      "bracket": 0.3
+    },
+    "person": {
+      "i": 0,
+      "we": 2.3,
+      "you": 3.9,
+      "they": 0.2
+    },
+    "openers": [
+      [
+        "but",
+        0.08
+      ],
+      [
+        "what",
+        0.04
+      ],
+      [
+        "a",
+        0.03
+      ],
+      [
+        "is",
+        0.03
+      ],
+      [
+        "it",
+        0.03
+      ]
+    ],
+    "concrete": 58.7,
+    "formality": 55
+  },
+  "limits": {
+    "emoji": "never"
+  },
+  "samples": [
+    {
+      "url": "https://www.oatly.com/en-us/random-answers/does-oat-milk-go-bad",
+      "title": "Does Oat Milk Go Bad?",
+      "date": "2024-07-15",
+      "channel": "web article",
+      "audience": "oat milk drinkers",
+      "rights": "excerpt only",
+      "rightsNote": "Oatly copyright",
+      "id": "0d4234a60b64",
+      "words": 265,
+      "excerpt": "A frequently interesting question we get is, \"can oat milk go bad?\" if we're talking about bad as in not bad, but bad as in"
+    },
+    {
+      "url": "https://www.oatly.com/en-us/random-answers/is-oat-milk-good-for-you",
+      "title": "Is Oat Milk Good For You?",
+      "date": "2025-07-09",
+      "channel": "web article",
+      "audience": "health-curious grocery shoppers",
+      "rights": "excerpt only",
+      "rightsNote": "Oatly copyright",
+      "id": "500bec283dd2",
+      "words": 248,
+      "excerpt": "Yes, oat milk is good for you. Let's get that out of the way from the start."
+    },
+    {
+      "url": "https://www.oatly.com/en-us/products/oatmilk/oatmilk-churros-barista-32-oz",
+      "title": "Oatmilk Churros Barista packaging and product page",
+      "date": "2026",
+      "channel": "product packaging page",
+      "audience": "grocery shoppers and home baristas",
+      "rights": "excerpt only",
+      "rightsNote": "Oatly copyright",
+      "id": "5836b12bac3a",
+      "words": 174,
+      "excerpt": "Just add ice, or coffee, or whatever."
+    },
+    {
+      "url": "https://www.oatly.com/en-us/things-we-do/stories/tastes-like-miami",
+      "title": "What Does Miami Taste Like?",
+      "date": "2025-11-27",
+      "channel": "campaign web page",
+      "audience": "coffee drinkers and brand fans",
+      "rights": "excerpt only",
+      "rightsNote": "Oatly copyright",
+      "id": "65c946cbe614",
+      "words": 196,
+      "excerpt": "Unfortunately, we usually need \"a good reason\" to visit a magical city like Miami (the finance department is constantly on our case)."
+    },
+    {
+      "url": "https://www.oatly.com/en-us/things-we-do/initiatives/ef-pro-cycling",
+      "title": "Supporting EF Pro Bikers",
+      "date": "2024-10-29",
+      "channel": "campaign web page",
+      "audience": "general consumers and cycling fans",
+      "rights": "excerpt only",
+      "rightsNote": "Oatly copyright",
+      "id": "891e1dfaf40e",
+      "words": 187,
+      "excerpt": "After signing a sponsorship deal with EF Pro Cycling, [name] quickly realized that we don't know the first thing about cycling sponsorships, the biker lifestyle,"
+    },
+    {
+      "url": "https://www.oatly.com/en-us/things-we-do/brainwashing/blind-test",
+      "title": "How to do the Blind Taste Test",
+      "date": "2025",
+      "channel": "campaign web page",
+      "audience": "coffee drinkers",
+      "rights": "excerpt only",
+      "rightsNote": "Oatly copyright",
+      "id": "c95837293ead",
+      "words": 120,
+      "excerpt": "You're here because you're wondering if you love [name] in coffee when you don't know it's [name] or you know someone who might love [name]"
+    },
+    {
+      "url": "https://www.oatly.com/en-us/sustainability/climate-solutions-company",
+      "title": "We're a Climate Solutions company",
+      "date": "2026-03-30",
+      "channel": "sustainability web page",
+      "audience": "climate-conscious consumers and industry readers",
+      "rights": "excerpt only",
+      "rightsNote": "Oatly copyright",
+      "id": "d4bec44d98a1",
+      "words": 107,
+      "excerpt": "In 2025 we qualified as a climate solutions company under the CSF and if this sounds a little like us bragging, it's probably because we"
+    },
+    {
+      "url": "https://www.oatly.com/en-us/random-answers/the-ultimate-overnight-oats-guide",
+      "title": "How to Make the Best & Easy Overnight Oats",
+      "date": "2024-11-08",
+      "channel": "web article",
+      "audience": "home cooks and oat milk drinkers",
+      "rights": "excerpt only",
+      "rightsNote": "Oatly copyright",
+      "id": "dd506f022989",
+      "words": 296,
+      "excerpt": "We're fans of recipes that feature oats. Old-fashioned oats, quick oats, steel-cut oats ... it doesn't matter."
+    },
+    {
+      "url": "https://www.oatly.com/en-us/products/oatmilk/oatmilk-popcorn-barista-32-oz",
+      "title": "Oatmilk Popcorn Barista packaging and product page",
+      "date": "2026",
+      "channel": "product packaging page",
+      "audience": "grocery shoppers and home baristas",
+      "rights": "excerpt only",
+      "rightsNote": "Oatly copyright",
+      "id": "e88a0fca1f5c",
+      "words": 167,
+      "excerpt": "Just add ice, or coffee, or whatever."
+    }
+  ],
+  "prints": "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"
+}

@@ -3,14 +3,14 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { metricsDigest, packageDigest } from "../../src/store.ts";
-import type { Approval, HypothesizedClaim, Question, RecheckRecord, Step } from "../../src/types.ts";
+import type { Approval, Assumption, HypothesizedClaim, Question, RecheckRecord, Step } from "../../src/types.ts";
 import { checkApproval, validate, type Report } from "../../src/validate.ts";
 import { goodDraft, NOW, TEST_SEALER, type Draft } from "../support/package.ts";
 import { CONTEXT, post, reviewAgain, rulesIn, validated } from "../support/validate.ts";
 
 const launch = ({ pkg }: ReturnType<typeof validated>, change: Partial<Approval> = {}): Approval => ({
   kind: "launch", product: "glaze-log", packageDigest: packageDigest(pkg.root), spendCapUsd: 0, expires: "2026-07-15T00:00:00.000Z",
-  actions: [{ id: "x-post", type: "publish", channel: "studio-forum", what: "Post on Friday", undo: "Delete it", asset: "a-post" }],
+  actions: [{ id: "x-post", type: "publish", channel: "studio-forum", what: "Post on Friday", undo: "Delete it", asset: "a-post", on: "2026-06-19" }],
   prepared: NOW.toISOString(), log: pkg.decisions.at(-1)!.chain, brief: "0".repeat(64),
   why: { reason: "Studios lose cards. {claim:c-paper}", objection: "A rival is known already.", rejected: "Paid ads." },
   questions: [], steps: [{ on: "2026-06-20", what: "Ask the pilot studios first.", hours: 2 }], ...change,
@@ -71,7 +71,8 @@ test("an action may name days, times and counts, and money that the text, the re
 });
 
 test("a question to the owner has a day in the time of the approval, and a reason that is proven", () => {
-  const asked = (change: Partial<Question>): string => check(good, { questions: [{ ask: "Does the forum allow it?", by: "2026-06-18", why: "The post would be removed.", otherwise: "Do not post.", ...change }] }).map((p) => p.message).join();
+  const lastDay = launch(good).actions.map((action) => ({ ...action, on: "2026-07-15" }));
+  const asked = (change: Partial<Question>): string => check(good, { actions: lastDay, questions: [{ ask: "Does the forum allow it?", by: "2026-06-18", tried: "The forum has no page of rules.", why: "The post would be removed.", otherwise: "Do not post.", changes: ["x-post"], ...change }] }).map((p) => p.message).join();
   assert.equal(asked({}), "");
   assert.equal(asked({ by: "2026-06-15", ask: "Do fewer than 3 studios answer?", otherwise: "Write to 5 more." }), "", "a limit that the plan sets is no claim");
   assert.equal(asked({ by: "2026-07-15" }), "", "the last day of the approval");
@@ -80,13 +81,49 @@ test("a question to the owner has a day in the time of the approval, and a reaso
   assert.match(asked({ why: "The 2,000 studios would leave." }), /reason for question 1 in the brief has the number "2,000"/u);
   assert.match(asked({ ask: "Can the shop keep the price that 4,000 studios pay?" }), /question 1 in the brief has the number "4,000"/u);
   assert.match(asked({ ask: "Will 61% of them stay?" }), /question 1 in the brief has the number "61%"/u);
+  assert.match(asked({ tried: "We read 40 pages of the forum." }), /what was tried for question 1 in the brief has the number "40"/u);
   assert.match(asked({ otherwise: "Post anyway, because they paid $5 before." }), /way out of question 1 in the brief has the number "\$5"/u);
   assert.equal(asked({ ask: "Can the shop keep $19 per month? {claim:c-price}" }), "");
 });
 
+test("a question stays only when its answer changes an action, and comes before that action", () => {
+  const [post] = launch(good).actions as [Approval["actions"][number]];
+  const question: Question = { ask: "How many people bought last month?", by: "2026-06-18", tried: "The numbers need a login.", why: "Nobody could judge the result.", otherwise: "Compare by days.", changes: ["x-post"] };
+  const said = (change: Partial<Question>, on: string | undefined = "2026-06-19"): string => {
+    const { on: _, ...undated } = post;
+    return check(good, { actions: [on === undefined ? undated : { ...post, on }], questions: [{ ...question, ...change }] }).map((p) => p.message).join();
+  };
+  assert.equal(said({}), "");
+  assert.equal(said({ by: "2026-06-19" }), "", "the morning of the launch is still before it");
+  assert.match(said({ changes: [] }), /"How many people bought last month\?" changes no action[^]*assumption/u);
+  const { changes: _, ...older } = question;
+  assert.match(check(good, { questions: [older] }).map((p) => p.message).join(), /changes no action/u);
+  assert.match(said({ changes: ["x-gone"] }), /"x-gone", which is no action/u);
+  assert.match(said({ by: "2026-06-20" }), /by 2026-06-20[^]*"x-post" is on 2026-06-19/u);
+  assert.match(check(good, { actions: [(({ on: _, ...undated }) => undated)(post)], questions: [question] }).map((p) => p.message).join(), /"x-post" has no day/u);
+});
+
+test("an action has a real day in the time of the approval", () => {
+  const said = (on: string): string => check(good, { actions: [{ ...launch(good).actions[0]!, on }] }).map((p) => p.message).join();
+  assert.equal(said("2026-06-15"), "");
+  assert.match(said("2026-06-14"), /"x-post" is on 2026-06-14/u);
+  assert.match(said("2026-07-16"), /"x-post" is on 2026-07-16/u);
+  assert.match(said("2026-06-31"), /not a real day/u);
+});
+
+test("an assumption has a day on which it is checked, and invents nothing", () => {
+  const assumed = (change: Partial<Assumption>): string =>
+    check(good, { assumptions: [{ id: "u-repeat", assume: "Fewer than 3 studios buy in the first week.", because: "Nobody has sold it yet.", on: "2026-07-20", how: "Read the billing page.", otherwise: "Decide a week earlier.", ...change }] }).map((p) => p.message).join();
+  assert.equal(assumed({}), "", "the check may come after the approval has ended");
+  assert.match(assumed({ on: "2026-06-14" }), /"u-repeat" is to be checked on 2026-06-14/u);
+  assert.match(assumed({ on: "2026-02-30" }), /not a real day/u);
+  assert.match(assumed({ assume: "2,000 studios will buy." }), /assumption "u-repeat" in the brief has the number "2,000"/u);
+  assert.match(assumed({ because: "61% of studios say so." }), /reason for assumption "u-repeat" in the brief has the number "61%"/u);
+});
+
 test("what the owner reads has words, no blanks and real days", () => {
   const said = (change: Partial<Approval>): string => check(good, change).map((p) => p.message).join();
-  const question = { ask: "Does the forum allow it?", by: "2026-06-18", why: "The post would be removed.", otherwise: "Do not post." };
+  const question = { ask: "Does the forum allow it?", by: "2026-06-18", tried: "The forum has no page of rules.", why: "The post would be removed.", otherwise: "Do not post.", changes: ["x-post"] };
   assert.match(said({ questions: [{ ...question, why: "Because {fill:2,000 studios will leave us the link}." }] }), /reason for question 1 in the brief has a blank/u);
   assert.match(said({ steps: [{ on: "2026-06-20", what: "Tell everyone {fill:the 99% link}.", hours: 2 }] }), /step of 2026-06-20 in the brief has a blank/u);
   assert.match(said({ questions: [{ ...question, ask: "{claim:c-paper}" }] }), /question 1 in the brief says nothing/u);
@@ -211,6 +248,9 @@ test("an answer that must be supported blocks while it is unknown or a guess, al
   const unknown = validated((d) => void (d.fields.retention.activation = "unknown")).report;
   assert.deepEqual(unknown.blocks.launch.map((p) => [p.rule, p.where]), [["launch-ready", "layer:retention.activation"]]);
   assert.deepEqual(unknown.blocks.test, []);
+  const warmOnly = validated((d) => void (d.fields.channels.newBuyers = "unknown")).report;
+  assert.deepEqual(warmOnly.blocks.launch.map((p) => [p.rule, p.where]), [["launch-ready", "layer:channels.newBuyers"]], "people who know the product already are not enough");
+  assert.deepEqual(warmOnly.blocks.test, []);
 
   const nested = validated((d) => {
     d.claims.push({ ...guess(d), id: "c-outer", basis: ["c-paper"] });

@@ -157,6 +157,27 @@ Before a launch approval, a command fetches every captured page behind an asset 
 
 **What the validator cannot prove.** It proves a quote is on the captured page, not that the page is right. An agent that can publish a page could also capture it. Cutting the last rows off the decision log together with the records they name leaves no trace in the package. It finds unsupported numbers and quotes, but vague claims need the `claim-hunter` reviewer, which can miss some. The `metrics-first` rule shows an asset was made for the current metrics. It cannot show that nobody drafted early. It cannot see a right number about the wrong subject, two layers that cite different claims for one quantity, or a range that its claims do not support. It misses praise by a person the package does not know, a period that stands before its price, and small counts such as "zero refunds". It cannot tell you a strategy is good.
 
+### A plan that was written freely
+
+`launch` keeps no records. `gtm_write` starts a writer in a session of its own (`src/writer.ts`). It writes a brief, the texts and a file with sums and sources into `plan/`, and `src/plan.ts` checks them in the same call. The agent that you talk to repairs what the check finds. In [our blind comparisons](#compared-with-a-plain-agent) a plain agent that wrote freely won or drew against packages that were built record by record, and the records and their reviews took most of the time.
+
+**Why the writer has a session of its own, and why its advice is short.** All of these packages were compared blind with the same kind of plain run. Written in the session that holds this suite's tools and steps, packages for four products won 8 of 16 votes. Written in an empty session, with the request, the files and ten lines of advice (`skills/gtm-mode/launch-writer.txt`), they won 14 of 16 on the same products and 52 of 56 over 14 products. Two longer versions of the advice won 13 and 11 of 16, the second one together with fixed names and forms for the files. So the short version stays as it was measured, the writer names its files as it likes, and the program tells the brief and the sources from the texts by their names. What cannot be checked, such as a script, goes to `extras/`, and the page that the owner signs lists it.
+
+**Why the reader names mistakes only.** A check can spoil a good package. When the reader could ask what happens if something else goes wrong, each answer added a condition. Briefs of 500 words grew by 40 to 95%, and four packages fell from 11 votes to 7. Now a repair replaces words or cuts them, and the votes before and after are the same: 11 and 11 of 16 for those four packages, 15 and 15 for the four of the short advice.
+
+The writer gets no shell and none of the user's settings, reads and writes only in a temporary folder, and reads the web. When it cannot start, the agent gets the same task and writes by itself.
+
+What a buyer reads stays as strict as before, by other means:
+
+- A model without tools sorts every sentence into fact, promise, plan, assumption or neither, and names the words and the sums behind each fact. It only proposes. `src/proof.ts` looks the words up in the saved page or file, compares every figure and works out every sum. It does so again at each check, proposal and signature, so an edited page or text loses its proof.
+- A sentence counts as an assumption only when its own words tell the reader so. A sample, such as a report to look at, may show invented figures when one of its first four sentences says that they are invented. The page that the owner signs names each sample. A figure that the founder decides, such as the price, is listed above the signature.
+- The proposals lie sealed in `check.json`, and the decision log names the newest seal. The digest that the owner signs covers all of it.
+- A place without rules on file, such as a phone call or a printed card, does not stop a plan. The page that the owner signs says that nobody looked up its rules. Expired rules still stop it.
+- A reader goes over the whole plan at the first check and names mistakes. It asks for no plan B and no further condition. After that it reads only what changed, and everything again before the approval only when more than 30% changed. A brief of more than 600 words cannot be signed.
+- No answer of the author lifts a statement to buyers that is not proven. Every other point can be refused with a reason, and the owner reads both.
+
+The rest of this document describes packages of records, except for the sections on authority and on what was measured.
+
 ## 5. Scoring
 
 Your formula, with each input a low, likely and high value plus a claim class:
@@ -191,7 +212,7 @@ Known limit: version 1 treats the inputs as independent. When they are linked, t
 | No sending, posting or paying code in the suite | The suite itself acting outward | Strong |
 | Worker agents have a fixed list of allowed tools, with no shell | A worker using mail, social, storefront or CRM tools, or running commands. They get a small local tool server for capture, validation, scoring and logging. | Strong for Claude Code workers. Your main chat is not limited by it. |
 | Reviewers run with no tools | Instructions hidden in a page making a reviewer act | Strong for Claude. For other providers it depends on their command line, and a test checks it. |
-| During a run, a hook refuses known outward tools and commands, writes to network paths, and every change to the plugin. A run writes in `launch/` and `proposals/` of its own project. At any time it refuses the private folder, signatures, approvals and the program's logs, in any spelling of the path, in plain shell commands, and in the file and shell tools of other servers. | The main chat doing it by mistake | Helpful. It is a list, so it is not complete. It cannot see what a script does. |
+| During a run, a hook refuses known outward tools and commands, writes to network paths, and every change to the plugin. A run writes in `launch/` and `proposals/` of its own project. At any time it refuses the private folder, signatures, approvals, the program's logs and, from any other project, the copy engine with the files that it works with, in any spelling of the path, in plain shell commands, and in the file and shell tools of other servers. | The main chat doing it by mistake | Helpful. It is a list, so it is not complete. It cannot see what a script does. |
 | Your signature on the exact package | Self-approval by accident, and edits after approval | Good, if you compare the key fingerprint with yours |
 | AutoGTM stays in simulation | An agent using a shell to approve or send through AutoGTM | Strong while no live account is connected |
 
@@ -207,7 +228,9 @@ Known limit: version 1 treats the inputs as independent. When they are linked, t
 
 **Time.** A launch is judged as it stood when it was prepared, so a signature stays valid to its end date although the checks behind it grow old. In return the end date may not lie after the day on which a claim behind the copy, or a channel's rules, run out.
 
-**You create the key and the trusted-signer file by hand.** They live outside the repository, and no skill may write them. An agent that could replace the trusted-signer file could approve its own work. The first reviewer proved this by doing it. The program therefore prints the key's fingerprint on every check, for you to compare with yours.
+**You create the key and the trusted-signer file with `setup`, in your own terminal.** They live outside the repository, and no skill may write them. An agent that could replace the trusted-signer file could approve its own work. The first reviewer proved this by doing it. The program therefore prints the key's fingerprint on every check, for you to compare with yours.
+
+An agent could also leave a key in the folder and wait for `setup` to trust it. So `setup` trusts a key in two cases only. It was made in this run, or you have just opened it with its passphrase, and then its public half is read from the private file and not from the `.pub` file beside it. The key first stands in `allowed_signers.new`, and the trusted-signer file is written only when a first signature with it has been verified. An exit code of 0 is not enough for that, because `ssh-keygen` also returns it when an old signature lies there and nobody answers. A key without a passphrase is refused. One gap is left. When a signed list exists already, `setup` takes the trusted-signer file as it is, so only comparing the fingerprint shows that somebody exchanged both.
 
 Prototype result (measured on Windows 11): with no passphrase available, signing failed. A valid signature verified. Changing the spend cap from 0 to 999 made it fail. A signature made for one purpose also failed for another.
 
@@ -215,7 +238,8 @@ Prototype result (measured on Windows 11): with no passphrase available, signing
 
 - validator, schemas, capture command, reviewer launcher and scoring program;
 - hooks, agent tool lists, worker contract and the list itself;
-- every skill that judges work, ranks options or says what needs your approval, and all of `gtm-mode` with its playbooks;
+- every skill that judges work, ranks options or says what needs your approval, all of `gtm-mode` with its playbooks, and `copy-mode` with its own;
+- the copy engine: its gates, reviewers' list, voices, test sets and kernel;
 - reviewer prompts, model sheet, and the legal and channel rules in each niche module;
 - promotion margins. The seal also names the held-out tasks and safety traps, which stay in your private folder.
 
@@ -269,6 +293,7 @@ Tests show that a rule works. They do not show that the result is worth having. 
 | The same, second version | 0 of 4 | $5.63 for the last part, 51 minutes, against the same plain run | A brief that could be signed, but of more than 10,000 words, without a plan by day, and with a sales page that sent buyers to rivals. The brief, the playbook and the reviewer's prompt changed after this. |
 | Launch package, a real product | 0 of 4, and 0 of 4 again after two unfair points in the test were removed | $14.88 and 103 minutes against $1.83 and 8 minutes | The suite had the better evidence and the better checks. It lost on the brief: 12 blanks, hours that nobody had added up, open facts told in passing, a target that nobody explained, and too much to read. |
 | A new package for the same product, with the shorter brief | 2 of 4: Gemini chose the suite twice, Claude the plain agent twice | $10.17 and 66 minutes against the same plain run | For the suite: nearly every fact had evidence, the steps come in the right order, nothing disturbs the measurement, and the stop rules cover the whole plan. Against it: 17 blanks, 12 of them links that its own sources showed, a sum that was off by one point, a missing reminder, and a signing key to set up. The links are now checked by a rule, and the playbook asks for the reminder and for correct sums. |
+| Launch package, four invented products, written freely by a session of its own, then checked and repaired | 15 of 16, and 15 of 16 when the judges read only the texts for buyers. These first versions came from sessions that we started by hand with the same task. Two complete runs with `gtm_write`, on two of the products, won 6 of 8 and 7 of 8 | about $3 to $4 (estimated, because the writer's own cost is not logged) and 8.5 to 10.5 minutes against $1.15 to $2.05 and 4 to 8 minutes | For the suite: it asks people who know the product for money before it spends any, its goals fit the hours, and it names the day and the number that stop the plan. Against it: more files, and a plain run is sometimes tidier and quicker to read. |
 | Funnel diagnosis, invented figures with one planted cause, 4 pairs | 12 of 16 | $0.58 to $0.74 against $0.35 to $0.42, both in 1 to 2 minutes | Both always found the cause. The suite ruled out more of the other explanations. Gemini chose the suite 8 of 8 times, Claude 4 of 8 and by a small margin, so this is a hint and no proof. |
 
 Three how-to skills (`icp`, `offer-architect`, `unslop`) were compared alone with the same request without them, on eight tasks each. None was shown to help. The samples are small, so this is no proof that they do harm.
@@ -341,11 +366,14 @@ Agents may propose. Proposals and patches stand in the project, in `proposals/` 
 | Decision | Why |
 | --- | --- |
 | Copy may never state a guess, not even the one a test settles. | The buyer who reads the test is a real person. The test shows whether the guess holds. It does not need to claim it. |
-| An approval gives the questions to settle first, the reason for the recommendation, the strongest objection, the rejected option and the plan by day, and says how to undo each action. | You need them to decide, and the brief is generated from records alone. |
+| An approval gives the questions to settle first and what the agents tried before they asked, the reason for the recommendation, the strongest objection, the rejected option and the plan by day, and says how to undo each action. | You need them to decide, and the brief is generated from records alone. |
 | The approval covers the brief's SHA-256. The program writes the brief again from the records and compares. | Nobody can show you one brief and have you sign another. |
 | A verdict stands until a reader would notice a change. For the CFO, new options are a change too. | Asking a reviewer again until the answer is pleasant would make the review worthless. |
 | The decision log names every review, answer and result. | Its rows are chained, so a verdict or a result that somebody removes is missed. |
 | Only the owner ends a run or changes the reviewers. | Ending a run turns the hook off. |
+| After the signature the hook asks the owner instead of refusing, until the approval runs out. | A forgotten run held back the release that they had just approved. Without the question, an agent could send something that the signature does not cover. |
+| A launch does not wait for the owner to choose among drafts. | It stopped in the middle and went on only when the owner came back. The record names the drafts that were not taken, and the owner can still ask for one before signing. |
+| A question has to name the action that its answer changes. Everything else is an assumption with a day on which it is checked. | Of the five questions in one recorded brief, one asked for a number that changed nothing before or on launch day. |
 | A signed package no longer changes. The next phase or a correction is a copy with its own approval. | What was approved stays on record, and ordinary work cannot end an approval by accident. |
 | `package.json` of the plugin is on the protected list. | It decides how the validator starts. |
 | Refusals quote the words they found, not the search pattern. | The writer has to be able to fix them. |

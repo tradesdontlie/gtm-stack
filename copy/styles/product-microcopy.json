@@ -1,0 +1,40 @@
+{
+  "id": "product-microcopy",
+  "name": "Product microcopy",
+  "summary": "Tells people inside the product what happens and what to do.",
+  "channels": [
+    "app",
+    "button",
+    "error",
+    "notification",
+    "sms"
+  ],
+  "awareness": [
+    "product",
+    "most"
+  ],
+  "actions": [
+    "save",
+    "approve",
+    "enter",
+    "add",
+    "fix",
+    "continue",
+    "open"
+  ],
+  "voices": [
+    "public-service",
+    "accountable-human",
+    "crisp-technologist"
+  ],
+  "structure": [
+    "What happened or what this does",
+    "What to do next",
+    "What happens then"
+  ],
+  "words": {
+    "min": 1,
+    "max": 50
+  },
+  "grade": 6
+}

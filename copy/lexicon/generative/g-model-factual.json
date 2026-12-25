@@ -1,0 +1,21 @@
+{
+  "id": "g-model-factual",
+  "half": "generative",
+  "kind": "annotated exemplar",
+  "name": "Evidence with a human end",
+  "definition": "A measured fact, then a detail that makes it believable.",
+  "example": "The longest payroll in our tests took nine minutes. Most of it was the manager finding her glasses.",
+  "counterexample": "Our tests show amazing speed.",
+  "permitted": [
+    {
+      "voice": "factual-authority",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    }
+  ],
+  "severity": "minor",
+  "use": "Note the order. The number stands first and the smile second. Neither says that the product is good.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "calibration line of the brief, fictional"
+}

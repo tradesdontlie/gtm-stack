@@ -1,0 +1,305 @@
+{
+ "about": "Written by Gemini from the names of the jobs, on 2026-12-24. They were first used to reject a table of words in code.",
+ "cases": [
+  {
+   "request": "hey im opening a mobile dog grooming van in austin next mo, gotta get the whole thing out there from scratch, branding promo booking all of it",
+   "job": "launch",
+   "level": "blind"
+  },
+  {
+   "request": "trim down this catering flyer way too long wont fit on the card",
+   "job": "copy:rewrite",
+   "level": "blind"
+  },
+  {
+   "request": "square reader froze mid rush got 10 custmers waiting to pay how do i hard reset",
+   "job": "none",
+   "level": "blind"
+  },
+  {
+   "request": "our hvac quote form gets tons of clicks from google but barely anyone fills it out anymore tanked hard since feb wtf is going on",
+   "job": "funnel-diagnosis",
+   "level": "blind"
+  },
+  {
+   "request": "need a quick welcome email for new folks joining my climbing gym just that one",
+   "job": "copy:produce-asset",
+   "level": "blind"
+  },
+  {
+   "request": "hold off on evrything til next month my kid broke his arm wrap it up tidy so we dont lose our spot",
+   "job": "pause",
+   "level": "blind"
+  },
+  {
+   "request": "ugh meta double charged my card $350 for ads this morning whats their billing number so i can dispute it",
+   "job": "none",
+   "level": "blind"
+  },
+  {
+   "request": "uh oh black friday fb promo went live 20 mins ago and already blew thru 400 bucks w zero orders can u look asap??",
+   "job": "live-forensics",
+   "level": "blind"
+  },
+  {
+   "request": "doing a mothers day candle bundle need 3 emails 4 ig captions and an sms blast all pushing the same deal",
+   "job": "copy:campaign-set",
+   "level": "blind"
+  },
+  {
+   "request": "just wanna see whats going on w boutique pilates studios around denver who goes to em and what other spots charge thats all i need",
+   "job": "market-intel",
+   "level": "blind"
+  },
+  {
+   "request": "paying like $85 per booked roof inspection on google and its wrecking my margins gotta get that down",
+   "job": "unit-cost",
+   "level": "blind"
+  },
+  {
+   "request": "dont draft anything yet just spitball like 5 or 6 different hooks to pitch our eco pest control to young parents",
+   "job": "copy:explore-angles",
+   "level": "blind"
+  },
+  {
+   "request": "quick q how much sales tax do i charge shipping pottery from vermont to a customer in florida",
+   "job": "none",
+   "level": "blind"
+  },
+  {
+   "request": "same exact bookkeeping we always did for freelancers not changing how we work just wanna pivot as a high end wealth partner for doctors",
+   "job": "reposition",
+   "level": "blind"
+  },
+  {
+   "request": "thinking bout adding a gluten free sourdough sub box at my bakery but flour aint cheap how do we check if locals would actually pay for it first",
+   "job": "demand-validation",
+   "level": "blind"
+  },
+  {
+   "request": "need a punchier cta than submit on my tattoo booking form",
+   "job": "copy:tune-element",
+   "level": "blind"
+  },
+  {
+   "request": "gonna paste two homepage intros one i did and one my cousin did tell me which hits harder im not telling u whos is whos",
+   "job": "copy:blind-compare",
+   "level": "blind"
+  },
+  {
+   "request": "my wedding photo site feels super flat and nobody inquires tell me whats actually wrong w the writing before we touch it",
+   "job": "copy:diagnose-copy",
+   "level": "blind"
+  },
+  {
+   "request": "one of my wholesale coffee accounts is 45 days late on a $1200 invoice how does small claims court work",
+   "job": "none",
+   "level": "blind"
+  },
+  {
+   "request": "partner gave the green light go ahead and push the spring lawn push out",
+   "job": "release",
+   "level": "blind"
+  },
+  {
+   "request": "rolling out my meal prep app in waves soft open for 50 gym regulars first then full city then neighboring towns if it holds up",
+   "job": "phased-rollout",
+   "level": "blind"
+  },
+  {
+   "request": "pull the exact way ppl complain about back pain from our yelp reviews and reddit so i stop sounding like a textbook",
+   "job": "copy:mine-voice-of-customer",
+   "level": "blind"
+  },
+  {
+   "request": "wanna keep chipping away at our coffee club churn rate every mo til its under 4% just focus on that stat month after month",
+   "job": "optimize-metric",
+   "level": "blind"
+  },
+  {
+   "request": "my gmail wont sync on my iphone and im missing salon client emails how do i fix imap",
+   "job": "none",
+   "level": "blind"
+  },
+  {
+   "request": "can u audit whats actually up on our dental clinic site and fb against the final doc my partner ok'd last wk swear the agency messed w it",
+   "job": "message-parity",
+   "level": "blind"
+  },
+  {
+   "request": "quick etsy blurb for a handmade walnut cutting board pls",
+   "job": "copy:produce-asset",
+   "level": "blind"
+  },
+  {
+   "request": "we got 3 new craft sodas dropping in may june and july help me line em all up together so we arent scrambling",
+   "job": "launch-queue",
+   "level": "blind"
+  },
+  {
+   "request": "wrote this about us blurb for my bike shop on my phone last nite way too wordy keep the vibe just tighten it up",
+   "job": "copy:rewrite",
+   "level": "blind"
+  },
+  {
+   "request": "cant decide if homeowners care more about 24hr emergency response or flat upfront pricing for plumbing lets put both pitches in front of real folks and see what wins",
+   "job": "message-test",
+   "level": "blind"
+  },
+  {
+   "request": "customer at my bakery wants a refund cuz she dropped her own cake in the parking lot whats the law in texas",
+   "job": "none",
+   "level": "blind"
+  },
+  {
+   "request": "got a doc for our summer camp promo thats like 85% there just messy w missing dates and rough bullets polish it up so its good to go",
+   "job": "brief-to-ready",
+   "level": "blind"
+  },
+  {
+   "request": "go dig up indie pet boutiques in ohio and keep going on ur own til u got 60 solid ones w owner names ping me when u hit that",
+   "job": "research-run",
+   "level": "blind"
+  },
+  {
+   "request": "our tiktok promo promises 10 min oil changes the site talks about full diagnostics and the shop takes 40 mins check how badly those clash",
+   "job": "copy:message-match",
+   "level": "blind"
+  },
+  {
+   "request": "my friday taco truck email subject is boring af gimme a few spicier ones just for that",
+   "job": "copy:tune-element",
+   "level": "blind"
+  },
+  {
+   "request": "if i pay my cousin $200 cash to hand out flyers for my lawn biz do i gotta send him a 1099",
+   "job": "none",
+   "level": "blind"
+  },
+  {
+   "request": "all the pieces for the new ceramics line are done and in the folder send the whole bundle over to my cofounder for green light",
+   "job": "launch-brief",
+   "level": "blind"
+  },
+  {
+   "request": "lets jump back into that bridal shop promo we started tues also check if any old pricing stats we used are outdated",
+   "job": "pickup",
+   "level": "blind"
+  },
+  {
+   "request": "running a 20% off winter tune up for my snowblower repair shop need an email a fb post and a nextdoor post all pushing that deal",
+   "job": "copy:campaign-set",
+   "level": "blind"
+  },
+  {
+   "request": "can we build a reusable little playbook specifically for seasonal tire swap reminders at my auto shop so we can plug it in every fall and spring",
+   "job": "author-a-module",
+   "level": "blind"
+  },
+  {
+   "request": "we picked draft 2 of the chiro brochure send it over to dr patel for final ok",
+   "job": "copy:submit-copy",
+   "level": "blind"
+  },
+  {
+   "request": "how much cash should i keep in the register drawer on saturdays for my thrift store",
+   "job": "none",
+   "level": "blind"
+  },
+  {
+   "request": "save a note for my skate shop that we never use exclamation marks or corporate buzzwords like synergy keep it deadpan",
+   "job": "copy:author-entry",
+   "level": "blind"
+  },
+  {
+   "request": "write a short postcard we can drop on doorsteps for my window washing biz",
+   "job": "copy:produce-asset",
+   "level": "blind"
+  },
+  {
+   "request": "sent this cold email to 100 local realtors for my home staging biz and got 0 replies whats turning em off in this draft",
+   "job": "copy:diagnose-copy",
+   "level": "blind"
+  },
+  {
+   "request": "why do my quickbooks invoices keep landing in spam when i email my plumbing clients",
+   "job": "none",
+   "level": "blind"
+  },
+  {
+   "request": "built a tiny invoicing app for independent electricians need the full game plan to take it from my laptop to paying users",
+   "job": "launch",
+   "level": "blind"
+  },
+  {
+   "request": "people put my handmade soap in their cart all day on shopify then vanish at shipping been happening for months help me figure out why",
+   "job": "funnel-diagnosis",
+   "level": "blind"
+  },
+  {
+   "request": "yo my google ads for emergency locksmithing stopped getting calls an hr ago and budgets draining super weird check it rn",
+   "job": "live-forensics",
+   "level": "blind"
+  },
+  {
+   "request": "trying to decide if i should buy a used sprinter van for $18k or lease one for my catering sales deliveries",
+   "job": "none",
+   "level": "blind"
+  },
+  {
+   "request": "brainstorm a few fresh slants for pitching my mobile car detailing to busy soccer moms no drafts yet",
+   "job": "copy:explore-angles",
+   "level": "blind"
+  },
+  {
+   "request": "heres my bio for my tutoring site feels kinda stiff and clunky smooth it out without changing the facts",
+   "job": "copy:rewrite",
+   "level": "blind"
+  },
+  {
+   "request": "wanna see if dog owners in my neighborhood would actually sign up for weekly poop scooping before i buy a truck and print stuff",
+   "job": "demand-validation",
+   "level": "blind"
+  },
+  {
+   "request": "someone left a fake 1 star review on my barber shop google page saying we overcharged em how do i flag it to google",
+   "job": "none",
+   "level": "blind"
+  },
+  {
+   "request": "draft a quick sms reminding dental patients to use their insurance before dec 31",
+   "job": "copy:produce-asset",
+   "level": "blind"
+  },
+  {
+   "request": "cost per new trial signup at my jiu jitsu gym jumped to $60 cant afford that gotta bring it way down",
+   "job": "unit-cost",
+   "level": "blind"
+  },
+  {
+   "request": "my vintage rug store top title sucks gimme a stronger one",
+   "job": "copy:tune-element",
+   "level": "blind"
+  },
+  {
+   "request": "do a quick rundown on the indie bookstore scene in portland who shops there and who the main players are thats it",
+   "job": "market-intel",
+   "level": "blind"
+  },
+  {
+   "request": "my repeat booking rate for lash extensions is stuck at 30% wanna keep tweaking month after month til we push it way higher",
+   "job": "optimize-metric",
+   "level": "blind"
+  },
+  {
+   "request": "my cashier quit and took $80 from the till should i call the cops or take it out of her last paycheck",
+   "job": "none",
+   "level": "blind"
+  },
+  {
+   "request": "new matcha latte dropping friday at my cafe whip up a flyer a couple insta stories and a loyalty text around it",
+   "job": "copy:campaign-set",
+   "level": "blind"
+  }
+ ]
+}

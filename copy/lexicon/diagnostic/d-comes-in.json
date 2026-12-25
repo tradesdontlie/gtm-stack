@@ -1,0 +1,20 @@
+{
+  "id": "d-comes-in",
+  "half": "diagnostic",
+  "kind": "formulaic structure",
+  "name": "Staged entrance",
+  "definition": "Introduces the product as if it walked on stage.",
+  "example": "That's where Tablepay comes in.",
+  "counterexample": "Tablepay reads the hours from your register.",
+  "permitted": [],
+  "severity": "major",
+  "detect": {
+    "type": "regex",
+    "pattern": "\\bthat(?:'s| is) (?:where|why)\\b[^.!?]{1,40}\\b(?:comes? in|built|created)\\b|(?:^|[.!?]\\s+|\\n)(?:say hello to\\b|meet (?:the|your) new\\b|(?:enter|meet) \\p{L}+[.:!])"
+  },
+  "blocks": true,
+  "fix": "Say what the product does.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

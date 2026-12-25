@@ -516,6 +516,9 @@
           "type": "integer",
           "minimum": 0
         },
+        "pass": {
+          "$ref": "#/$defs/digest"
+        },
         "seal": {
           "type": "string",
           "minLength": 1
@@ -904,6 +907,34 @@
             "monetization"
           ],
           "additionalProperties": false
+        },
+        "others": {
+          "description": "The drafts of the same text that were not taken.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 9,
+          "items": {
+            "type": "object",
+            "properties": {
+              "opens": {
+                "description": "Its first sentence, word for word.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "why": {
+                "description": "Why it was not taken, in one sentence.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "required": [
+              "opens",
+              "why"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
@@ -1081,6 +1112,17 @@
         },
         "asset": {
           "$ref": "#/$defs/id"
+        },
+        "part": {
+          "description": "For a file with several messages: the heading of the one that this action sends.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "on": {
+          "description": "The day on which it happens.",
+          "type": "string",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
         }
       },
       "required": [
@@ -1149,6 +1191,13 @@
         },
         "brief": {
           "$ref": "#/$defs/digest"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assumption"
+          },
+          "maxItems": 8
         }
       },
       "required": [
@@ -1165,6 +1214,23 @@
         "steps",
         "brief"
       ],
+      "additionalProperties": false
+    },
+    "planApproval": {
+      "description": "An approval of a plan that an agent wrote freely. Its reasons, steps and questions stand in the brief of that plan.",
+      "type": "object",
+      "properties": {
+        "kind": { "enum": ["launch", "test"] },
+        "product": { "$ref": "#/$defs/id" },
+        "packageDigest": { "$ref": "#/$defs/digest" },
+        "actions": { "type": "array", "items": { "$ref": "#/$defs/action" }, "minItems": 1 },
+        "spendCapUsd": { "type": "number", "minimum": 0 },
+        "expires": { "$ref": "#/$defs/instant" },
+        "prepared": { "$ref": "#/$defs/instant" },
+        "log": { "$ref": "#/$defs/digest" },
+        "brief": { "$ref": "#/$defs/digest" }
+      },
+      "required": ["kind", "product", "packageDigest", "actions", "spendCapUsd", "expires", "prepared", "log", "brief"],
       "additionalProperties": false
     },
     "step": {
@@ -1229,7 +1295,7 @@
       "additionalProperties": false
     },
     "question": {
-      "description": "A fact that only the owner can find out and that could change what they sign.",
+      "description": "A fact that only the owner can find out and whose answer changes an action before or on its day.",
       "type": "object",
       "properties": {
         "ask": {
@@ -1240,6 +1306,12 @@
         },
         "by": {
           "$ref": "#/$defs/day"
+        },
+        "tried": {
+          "description": "What you did to find this out without the owner, and what stopped you, such as: The shop's help pages do not say it, and its numbers need the owner's login.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
         },
         "why": {
           "description": "What would be wrong or impossible without the answer.",
@@ -1252,12 +1324,66 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 250
+        },
+        "changes": {
+          "description": "The IDs of the actions that an answer changes. A question that changes none is an assumption.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1
         }
       },
       "required": [
         "ask",
         "by",
+        "tried",
         "why",
+        "otherwise"
+      ],
+      "additionalProperties": false
+    },
+    "assumption": {
+      "description": "What the plan takes as true although nobody has confirmed it. The owner is told and not asked.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "assume": {
+          "description": "The assumption in one sentence. Take the case that does the least harm when it is wrong.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "because": {
+          "description": "Why this case is likely or safe. Mark evidence as {claim:c-id}.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "on": {
+          "$ref": "#/$defs/day"
+        },
+        "how": {
+          "description": "Who checks it on that day, and where.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "otherwise": {
+          "description": "What changes in the plan when it is wrong.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        }
+      },
+      "required": [
+        "id",
+        "assume",
+        "because",
+        "on",
+        "how",
         "otherwise"
       ],
       "additionalProperties": false

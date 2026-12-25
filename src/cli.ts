@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { basename, join } from "node:path";
 import { parseArgs } from "node:util";
 import { approvalState } from "./approval.ts";
 import { publishable } from "./asset-text.ts";
@@ -11,18 +11,22 @@ import { doctor } from "./doctor.ts";
 import { localHost } from "./host.ts";
 import { LAYER_IDS, LAYERS } from "./layers.ts";
 import { RUN_FILE } from "./paths.ts";
-import { changedTasks, checkProtected, isProtected, lockContents } from "./protected.ts";
+import { isPlan, readPlan, textsOf } from "./plan.ts";
+import { checkProtected, isProtected } from "./protected.ts";
+import { next } from "./next.ts";
+import { sealList, setup, sign } from "./owner.ts";
 import { REGISTRY_FILE } from "./registry.ts";
 import { keyFile, signCommand } from "./signature.ts";
+import { localTerminal, type Terminal } from "./terminal.ts";
 import { validate } from "./validate.ts";
-import { CONFIG_FILE, context, describeProblems, lockFile, openPackage, ownerCommand, readConfig, reviewers, save, saveJson, signersFile, type Host } from "./workspace.ts";
+import { CONFIG_FILE, context, describeProblems, lockFile, openPackage, ownerCommand, readConfig, reviewers, saveJson, signersFile, type Host } from "./workspace.ts";
 
 // The owner's commands. Agents use the tools in tools.ts.
 
 type Command = { usage: string; about: string; run: (host: Host, args: string[], models: Models) => Done | Promise<Done> };
 type Done = { text: string; ok: boolean };
 /** Stand-ins, so that a test needs no real model and no AutoGTM. */
-type Models = Pick<BenchDeps, "writer" | "judge"> & { autogtm?: Run };
+type Models = Pick<BenchDeps, "writer" | "judge"> & { autogtm?: Run; terminal?: Terminal };
 const good = (text: string): Done => ({ text, ok: true });
 
 const need = (args: string[], what: string): string => {
@@ -31,12 +35,31 @@ const need = (args: string[], what: string): string => {
 };
 
 const COMMANDS: Record<string, Command> = {
+  setup: {
+    usage: "setup", about: "Check this machine, repair it, create your key and sign the protected list. Once, before the first launch.",
+    run: (host, _, models) => setup(host, models.terminal ?? localTerminal()),
+  },
+  sign: {
+    usage: "sign <product>", about: "Read the brief, sign it, and get the final texts with your links and names filled in.",
+    run: (host, args, models) => sign(host, need(args, "product"), models.terminal ?? localTerminal()),
+  },
+  next: {
+    usage: "next [accept|refuse <proposal>] [weekly]", about: "Compare the results of every signed launch with its plan, and propose the next change. weekly shows how to run it each week.",
+    run: (host, args, models) => next(host, args, models.terminal ?? localTerminal()),
+  },
   check: {
-    usage: "check <product>", about: "Show the gate of each layer and every problem.",
+    usage: "check <product>", about: "Show what is still open: the points of the last check, or the gate of each layer and every problem.",
     run: (host, args) => {
       const pkg = openPackage(host, need(args, "product"));
-      const report = validate(pkg, context(host, pkg));
       const { state, problems } = approvalState(host, pkg);
+      if (isPlan(pkg)) {
+        const { points, saved } = readPlan(host, pkg);
+        return {
+          ok: state !== "none" && !problems.length,
+          text: [...points.map(({ id, file, words, problem, stops }) => `${stops ? "stops  " : "       "} ${id} ${file}: ${words ? `"${words.slice(0, 120)}" ` : ""}${problem}`), "", `Checked ${saved?.round ?? 0} times. Approval: ${state}.`, ...(state !== "none" && problems.length ? [`These stop a signature:\n${describeProblems(problems)}`] : [])].join("\n"),
+        };
+      }
+      const report = validate(pkg, context(host, pkg));
       const left = report.blocks.launch.filter((problem) => !report.problems.includes(problem));
       return {
         ok: report.blocks.launch.length === 0 && problems.length === 0,
@@ -96,13 +119,13 @@ const COMMANDS: Record<string, Command> = {
       const { state, approval, problems } = approvalState(host, pkg);
       if (state !== "signed and valid") throw new Error([`No text is ready to go out, because the approval is ${state}.`, ...(problems.length ? [describeProblems(problems)] : [])].join("\n"));
       const folder = join(host.project, "texts", basename(pkg.root));
-      const files = new Set(approval!.actions.flatMap(({ asset }) => pkg.assets.find(({ id }) => id === asset)?.file ?? []));
+      const texts = textsOf(pkg).filter(({ id }) => approval!.actions.some(({ asset }) => asset === id));
       mkdirSync(folder, { recursive: true });
-      const lines = [...files].map((file) => {
+      const lines = texts.map(({ file, text }) => {
         const path = join(folder, file);
         // The owner fills in blanks there, so a second run must not take their words away.
         if (existsSync(path)) return `- kept as you have it: ${path}`;
-        writeFileSync(path, publishable(new TextDecoder().decode(pkg.read(`assets/${file}`)!)));
+        writeFileSync(path, publishable(text));
         return `- ${path}`;
       });
       return good(["These are the texts you signed, without the marks for evidence. Fill in what stands in square brackets, and change nothing else:", "", ...lines].join("\n"));
@@ -126,24 +149,10 @@ const COMMANDS: Record<string, Command> = {
   lock: {
     usage: "lock", about: "Seal the protected files as they are now, ready for you to sign.",
     run: (host) => {
-      const lock = lockContents(host.plugin, host.home);
-      const file = lockFile(host);
-      // Kept apart, so that sealing twice still shows what changed since the owner last signed.
-      const lastSigned = join(dirname(file), "last-signed.json");
-      const compare = (signed: string): ReturnType<typeof checkProtected> => checkProtected(host.plugin, signed, signersFile(host), host.sealer);
-      if (compare(file).fingerprint) for (const end of ["", ".sig"]) copyFileSync(file + end, lastSigned + end);
-      const { problems, fingerprint, heldout = {} } = compare(lastSigned);
-      const changed = [
-        ...problems.map(({ where }) => `- ${where}${isProtected(host.plugin, where) ? "" : ", without a benchmark that shows a gain"}`),
-        ...changedTasks(host.home, heldout).map((name) => `- held-out task ${name}`),
-      ];
-      const text = `${JSON.stringify(lock, null, 2)}\n`;
-      // An old signature that no longer fits would only make ssh-keygen ask whether to overwrite it.
-      if (existsSync(file) && readFileSync(file, "utf8") !== text) rmSync(`${file}.sig`, { force: true });
-      save(dirname(file), basename(file), text);
+      const { file, text, lock, changed } = sealList(host);
       return good([
         `Sealed ${Object.keys(lock.files).length} protected files of ${host.plugin} in ${file}, ${Object.keys(lock.benchmarked).length} that may also change through a benchmark, and ${Object.keys(lock.heldout).length} held-out tasks.`,
-        fingerprint ? `Changed since you last signed:\n${changed.join("\n") || "- nothing"}` : "There is no signed list to compare with, so every file counts as new.",
+        changed ? `Changed since you last signed:\n${changed.join("\n") || "- nothing"}` : "There is no signed list to compare with, so every file counts as new.",
         "Your signature accepts all of it. Review it first (git diff shows the changes). Then sign:", "",
         `   ${signCommand(file, "gtm-protected", shortDigest(text))}`,
       ].join("\n"));
@@ -174,7 +183,7 @@ const COMMANDS: Record<string, Command> = {
       return good([
         `Added ${names.length} tasks to ${join(host.home, "heldout")}.`,
         "Move the folder you added them from to a place where no agent works.",
-        `A benchmark uses only tasks that you signed, so seal and sign again: ${ownerCommand(host, "lock")}`,
+        `A benchmark uses only tasks that you signed, so sign again: ${ownerCommand(host, "setup")}`,
       ].join("\n"));
     },
   },
@@ -205,10 +214,10 @@ const COMMANDS: Record<string, Command> = {
     run: (host, args, models) => good(args[0] === "setup" ? setUp(host, args.slice(1)) : autogtm(host, args, models.autogtm)),
   },
   finish: {
-    usage: "finish", about: "End the active run in this folder. The hook then allows outward actions again.",
+    usage: "finish", about: "End a run that you give up, or stop the questions of the hook after you signed.",
     run: (host) => {
       rmSync(join(host.project, RUN_FILE), { force: true });
-      return good("No run is active in this folder. The next work on a package starts one again.");
+      return good("No run is active in this folder, so the hook allows outward actions again. The next work on a package that is not signed starts a run.");
     },
   },
 };

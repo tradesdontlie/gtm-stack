@@ -1,0 +1,214 @@
+{
+  "id": "natural-speech",
+  "name": "Natural speech",
+  "family": "narrative",
+  "clashes": [
+    "luxury",
+    "public-service"
+  ],
+  "version": "1.0.0",
+  "voice": "natural-speech",
+  "summary": "Someone talks as they think, says things twice, starts again, and tells what happened in small everyday detail.",
+  "humor": "rare and by accident",
+  "moves": [
+    {
+      "name": "Start again",
+      "how": "Breaks off a sentence and begins it another way, or stops to ask itself for a fact."
+    },
+    {
+      "name": "Say it twice",
+      "how": "Repeats the word or the short sentence that matters most instead of finding a new one."
+    },
+    {
+      "name": "Chain with and and so",
+      "how": "Runs events together with and, but, so and then, in the order they happened."
+    },
+    {
+      "name": "Complaint with a detail",
+      "how": "Shows the trouble through one real thing, such as a repair bill, a late call or pockets too short to hold anything."
+    },
+    {
+      "name": "Small fillers",
+      "how": "Leaves in a few words such as well, um, I mean and you know where the speaker is thinking."
+    }
+  ],
+  "never": [
+    "Ends on a polished line.",
+    "Announces its points before making them.",
+    "Pretends to be sure when it is not.",
+    "Swaps a repeated word for a finer one.",
+    "Describes a feeling without saying what caused it."
+  ],
+  "measures": {
+    "words": 1783,
+    "sentence": {
+      "mean": 17.2,
+      "variance": 245.5
+    },
+    "functionWords": {
+      "the": 3,
+      "a": 2.7,
+      "of": 2.3,
+      "and": 3.5,
+      "to": 2.7,
+      "in": 1.7,
+      "that": 2.8,
+      "it": 0.7,
+      "is": 0.4,
+      "but": 0.9,
+      "so": 0.5,
+      "not": 0.6,
+      "for": 0.4,
+      "with": 0.4,
+      "this": 0.7,
+      "if": 0.1,
+      "just": 0.3,
+      "or": 0.7,
+      "because": 0.6,
+      "when": 0.4
+    },
+    "contractions": 3.3,
+    "punctuation": {
+      "comma": 7.2,
+      "question": 0.2,
+      "exclamation": 0,
+      "semicolon": 0,
+      "colon": 0,
+      "dash": 0,
+      "bracket": 0
+    },
+    "person": {
+      "i": 6.4,
+      "we": 0.7,
+      "you": 2,
+      "they": 3.3
+    },
+    "openers": [
+      [
+        "i",
+        0.32
+      ],
+      [
+        "and",
+        0.16
+      ],
+      [
+        "um",
+        0.08
+      ],
+      [
+        "there",
+        0.06
+      ],
+      [
+        "it",
+        0.04
+      ]
+    ],
+    "concrete": 111.4,
+    "formality": 44
+  },
+  "limits": {
+    "exclamation": "never",
+    "emoji": "never"
+  },
+  "samples": [
+    {
+      "url": "https://prde.upress.virginia.edu/conversations/4006350",
+      "title": "Lyndon Johnson orders trousers from Joe Haggar",
+      "date": "1964-08-09",
+      "channel": "recorded phone call",
+      "audience": "a clothing maker",
+      "rights": "excerpt only",
+      "rightsNote": "The talk is a US government recording. The transcript is an edited one from the University of Virginia, so treated as normal copyright. Passage from one speaker's turn.",
+      "id": "03c5122dd8c5",
+      "words": 54,
+      "excerpt": "So leave me at least two and a half, three inches in the back where I can let them out or take them up, and"
+    },
+    {
+      "url": "https://anc.org/MASC/texts/RindnerBonnie.txt",
+      "title": "Charlotte narratives: a story about a mother",
+      "date": "c. 1999",
+      "channel": "recorded interview",
+      "audience": "an interviewer",
+      "rights": "open licence",
+      "rightsNote": "Open American National Corpus, no limits on use or redistribution. Plain punctuated text. Year worked out from what the speaker says about moving house.",
+      "id": "5f7ad3a81660",
+      "words": 285,
+      "excerpt": "My name is [name] and I was born in San Antonio, TX, and the story I'm going to tell is about my mother. Um, a little background first. Her, let's see, her mother's family were wealthy people at one time. They owned car dealerships and extensive land."
+    },
+    {
+      "url": "https://anc.org/MASC/texts/sw2071-ms98-a-trans.txt",
+      "title": "Switchboard call 2071: buying a car, and a clutch that failed",
+      "date": "c. 1991",
+      "channel": "recorded phone call",
+      "audience": "a stranger on the phone",
+      "rights": "open licence",
+      "rightsNote": "Open American National Corpus, no limits on use or redistribution. Plain text with no speaker names, but also no capitals or punctuation, so sentence counts are not valid. The corpus was recorded in 1990 and 1991.",
+      "id": "648f08dedb60",
+      "words": 495,
+      "excerpt": "okay Ellen what kind of a car do you think you're going to buy well as a matter of fact i was thinking about that the other day and uh i really don't know the answer um i would sort of like to uh think about something in the way of uh uh sort of a sporty car but not"
+    },
+    {
+      "url": "https://docsouth.unc.edu/sohp/K-0481/K-0481.html",
+      "title": "Oral history interview: the parade",
+      "date": "2000-10-17",
+      "channel": "recorded interview",
+      "audience": "an interviewer",
+      "rights": "excerpt only",
+      "rightsNote": "University of North Carolina oral history, free to read, treated as normal copyright. Plain punctuated text from one speaker's turn.",
+      "id": "9204f765ec29",
+      "words": 142,
+      "excerpt": "I didn't relate to it in terms of myself, in terms of my attending a school other than Northwest because at that time I was"
+    },
+    {
+      "url": "https://prde.upress.virginia.edu/conversations/9060284",
+      "title": "Lyndon Johnson complains to McGeorge Bundy about Vietnam",
+      "date": "1964-05-27",
+      "channel": "recorded phone call",
+      "audience": "an adviser",
+      "rights": "excerpt only",
+      "rightsNote": "The talk is a US government recording. The transcript is an edited one from the University of Virginia, so treated as normal copyright. Passage from one speaker's turn.",
+      "id": "943600e2adf0",
+      "words": 46,
+      "excerpt": "I don't think that we can fight them 10,000 miles away from home and ever get anywhere on-in that area."
+    },
+    {
+      "url": "https://docsouth.unc.edu/sohp/K-0167/K-0167.html",
+      "title": "Oral history interview: put in the wrong class",
+      "date": "1998-05-18",
+      "channel": "recorded interview",
+      "audience": "an interviewer",
+      "rights": "excerpt only",
+      "rightsNote": "University of North Carolina oral history, free to read, treated as normal copyright. Plain punctuated text from one speaker's turn.",
+      "id": "b19ede06a603",
+      "words": 196,
+      "excerpt": "I liked English, and Daddy Townsend made me like history, because he would pound that in us."
+    },
+    {
+      "url": "https://docsouth.unc.edu/sohp/K-0171/K-0171.html",
+      "title": "Oral history interview: becoming a nurse",
+      "date": "1998-06-17",
+      "channel": "recorded interview",
+      "audience": "an interviewer",
+      "rights": "excerpt only",
+      "rightsNote": "University of North Carolina oral history, free to read, treated as normal copyright. Plain punctuated text from one speaker's turn.",
+      "id": "d795c2063724",
+      "words": 136,
+      "excerpt": "Well, actually I didn't go right after graduation. I went to Central Piedmont."
+    },
+    {
+      "url": "https://anc.org/MASC/texts/sw2015-ms98-a-trans.txt",
+      "title": "Switchboard call 2015: unwanted sales calls",
+      "date": "c. 1991",
+      "channel": "recorded phone call",
+      "audience": "a stranger on the phone",
+      "rights": "open licence",
+      "rightsNote": "Open American National Corpus, no limits on use or redistribution. Plain text with no speaker names, but also no capitals or punctuation, so sentence counts are not valid. The corpus was recorded in 1990 and 1991.",
+      "id": "edf394455276",
+      "words": 429,
+      "excerpt": "have you ever got one of those calls that's either generated by a computer or somebody going down a list and they're either offering a service or they're introducing some new product in the area and normally when they call you're either in the shower or you in the middle of cooking something and you had to stop everything to"
+    }
+  ],
+  "prints": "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"
+}

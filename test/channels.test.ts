@@ -24,7 +24,7 @@ const files = new Map([...channels, [NICHE, loadNiche(NICHE)]]);
 /** For each pattern, in file order: texts it must accept and texts it must refuse. */
 const EXAMPLES: Record<string, { good: string[]; bad: string[] }[]> = {
   email: [
-    { good: ["Unsubscribe here: https://glazelog.example/u", "{{unsubscribe_url}}", "You can opt out at any time.", "[Stop getting these emails](https://glazelog.example/u)", "To leave, open https://glazelog.example/unsubscribe."], bad: ["See you on Tuesday.", "Stop getting cloudy glazes.", "<!-- unsubscribe -->", "[Click here](https://glazelog.example/unsubscribe)"] },
+    { good: ["Unsubscribe here: https://glazelog.example/u", "{{unsubscribe_url}}", "You can opt out at any time.", "[Stop getting these emails](https://glazelog.example/u)", "To leave, open https://glazelog.example/unsubscribe.", "If not, reply \"no more\" and I will stop.", "Reply “stop” and I won’t email you again."], bad: ["Reply today and I will stop by on Friday.", "See you on Tuesday.", "Stop getting cloudy glazes.", "<!-- unsubscribe -->", "[Click here](https://glazelog.example/unsubscribe)"] },
     {
       good: ["[postal address]", "{{company_address}}", "Glaze Log, PO Box 12, Salem", "1 Kiln Road, Salem, OR 97301", "1 Infinite Loop, Cupertino, CA 95014"],
       bad: ["Reply to this email address.", "<!-- PO Box 12 -->", "Join 10000 studios.", "Used by pros, in 20000 studios."],

@@ -1,0 +1,38 @@
+{
+  "id": "seo-aeo",
+  "name": "Search and answer pages",
+  "summary": "Answers one question so well that a person or a machine can quote it.",
+  "channels": [
+    "article",
+    "help-page",
+    "faq"
+  ],
+  "awareness": [
+    "unaware",
+    "problem",
+    "solution"
+  ],
+  "actions": [
+    "learn",
+    "read",
+    "find out",
+    "compare"
+  ],
+  "voices": [
+    "expert-explainer",
+    "public-service"
+  ],
+  "first": "Its first two sentences answer the question in full, because that is all that a search page shows.",
+  "structure": [
+    "The question as people type it",
+    "The full answer in the first two sentences",
+    "An example with numbers",
+    "Limits and exceptions",
+    "The next question, or the action"
+  ],
+  "words": {
+    "min": 120,
+    "max": 1800
+  },
+  "grade": 9
+}

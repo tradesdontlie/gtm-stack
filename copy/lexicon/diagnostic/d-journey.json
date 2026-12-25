@@ -1,0 +1,20 @@
+{
+  "id": "d-journey",
+  "half": "diagnostic",
+  "kind": "cliche",
+  "name": "Journey",
+  "definition": "Turns a purchase into a journey.",
+  "example": "Take the next step on your payroll journey.",
+  "counterexample": "The journey from the depot takes two hours.",
+  "permitted": [],
+  "severity": "minor",
+  "detect": {
+    "type": "regex",
+    "pattern": "\\b(?:your|our|the) (?:\\p{L}+ )?journey (?:to(?:ward)?s? (?!the (?:depot|airport|city))|starts|begins|with)|\\bnext step (?:on|in) your \\p{L}*\\s?journey\\b|\\bat the heart of (?:every|everything|what)\\b"
+  },
+  "blocks": true,
+  "fix": "Name the step.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

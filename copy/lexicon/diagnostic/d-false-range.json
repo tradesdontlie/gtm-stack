@@ -1,0 +1,19 @@
+{
+  "id": "d-false-range",
+  "half": "diagnostic",
+  "kind": "formulaic structure",
+  "name": "Range with no scale",
+  "definition": "Says 'from X to Y' when nothing lies between the two.",
+  "example": "From payroll to peace of mind, we do it all.",
+  "counterexample": "It handles teams from 5 to 200 people.",
+  "permitted": [],
+  "severity": "minor",
+  "detect": {
+    "type": "reader"
+  },
+  "blocks": false,
+  "fix": "Name the two things, or the one that matters.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "pstack unslop rule 12, MIT, Copyright (c) 2026 Lauren Tan"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "d-imagine-opener",
+  "half": "diagnostic",
+  "kind": "formulaic structure",
+  "name": "Imagine a world",
+  "definition": "Asks the reader to picture a benefit that the text could show.",
+  "example": "Imagine a world where payroll runs itself.",
+  "counterexample": "Last Thursday the run took seven minutes.",
+  "permitted": [
+    {
+      "voice": "story-lead",
+      "max": 1,
+      "why": "It may set one scene when the scene is real."
+    },
+    {
+      "voice": "absurdist",
+      "max": 1,
+      "why": "Its borrowed world has to be opened.",
+      "attitude": true
+    }
+  ],
+  "severity": "major",
+  "detect": {
+    "type": "regex",
+    "pattern": "\\b(?:imagine (?:a|if|being|having|never|waking|what)|picture this|what if (?:you could|there (?:was|were)))\\b"
+  },
+  "blocks": true,
+  "fix": "Show the moment, or give the fact.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

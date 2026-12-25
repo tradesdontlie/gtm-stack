@@ -1,0 +1,21 @@
+{
+  "id": "g-model-moral",
+  "half": "generative",
+  "kind": "annotated exemplar",
+  "name": "Side taken in one sentence",
+  "definition": "Names a wrong in the words of the one who bears it.",
+  "example": "A late paycheck is a loan your cook never agreed to give you.",
+  "counterexample": "We believe that people deserve to be paid on time.",
+  "permitted": [
+    {
+      "voice": "moral-clarity",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    }
+  ],
+  "severity": "minor",
+  "use": "Note that it states what the thing is and does not say what the company believes.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "calibration line of the brief, fictional"
+}

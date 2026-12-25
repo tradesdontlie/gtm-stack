@@ -16,13 +16,13 @@ The suite is `gtm-stack`, and its router is `gtm-mode`.
 | **Merge** | Folded into another component, named in the row. |
 | **Omit** | Left out, with the reason. |
 
-Totals: 22 playbooks become 19, with 2 merged and 1 omitted. 36 non-principle skills become 21, with 7 merged and 8 omitted. 8 new skills cover GTM work that has no pstack ancestor, which makes 29 skills in all. All 24 principles survive, and 3 are added.
+Totals: 22 playbooks become 19, with 2 merged and 1 omitted. The twentieth, `launch`, has no pstack ancestor. 36 non-principle skills become 21, with 7 merged and 8 omitted. 8 new skills cover GTM work that has no pstack ancestor, which makes 29 skills in all. All 24 principles survive, and 3 are added.
 
 ## 1. Playbooks (22)
 
 | pstack playbook | GTM playbook | Mark | What carries over, and what changes |
 | --- | --- | --- | --- |
-| Feature | `launch` | Given | You own the design and delegate the drafting. The nine layers run in dependency order. Each layer passes its gate before the next one starts. |
+| Feature | `launch-records` | Given | You own the design and delegate the drafting. The nine layers run in dependency order. Each layer passes its gate before the next one starts. |
 | Investigation | `market-intel` | Given | Stays read-only. Produces cited findings or a recommendation with trade-offs. Writes claims, never assets. |
 | Prototype | `demand-validation` | Given | Still a throwaway instrument for one named decision. No decision means no test. A landing page or interview script built here is never promoted to a real asset. |
 | Bug fix | `funnel-diagnosis` † | Given | Reproduce the drop in the source data first. Split by stage, then segment, then time, until one mechanism survives. Ship only the change the evidence supports. |
@@ -69,11 +69,11 @@ Totals: 22 playbooks become 19, with 2 merged and 1 omitted. 36 non-principle sk
 | create-verification-skill | `launch-verifier` | Adapt | Generates a project-local check that walks the funnel as a buyer: page, price, form, link and tag. |
 | maintain-verification-skill | `launch-verifier` | Merge | Second mode of the same skill. |
 | no-comments | `claim-hunter` | Adapt | Hunts unsupported claims in copy the way Comment Sicko hunts comments. **Protected.** |
-| unslop | `unslop` | Keep | Applies to all customer-facing copy. |
+| unslop | `unslop` | Keep | For replies and internal notes. Copy for customers goes through the [copy engine](copy-engine.md). |
 | technical-writing | `launch-brief` | Merge | Its rules shape the brief template. |
 | typescript-best-practices | `channel-rules` | Adapt | Same mechanism: a rule sheet that loads for a given medium. Holds dated, sourced limits and legal rules per channel. **Protected.** |
-| automate-me | `voice-profile` | Adapt | Builds a brand voice from real published material. |
-| setup-pstack | `setup-gtm` | Adapt | Sets the product profile and proposes the models per role. It never touches the approver key, the trusted-signer file or spend caps. You set those by hand. |
+| automate-me | `voice-capture` | Adapt | Builds a voice from real texts, with source, date and rights. |
+| setup-pstack | `setup-gtm` | Adapt | Sets the product profile and proposes the models per role. It never touches the approver key, the trusted-signer file or spend caps. You make the first two with `setup` in your own terminal, and you agree to a spend cap by signing. |
 | poteto-help | `gtm-help` | Adapt | Explains what to type. |
 | recall | `pickup` | Merge | The package on disk replaces chat archaeology. |
 | in-your-own-words | `gtm-mode` | Merge | The router restates the goal first. |

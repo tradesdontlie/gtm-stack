@@ -120,6 +120,6 @@ test("a field for the owner has a longest length, and the message names both num
   const step = (what: string): string[] => check("step", { on: "2026-06-20", what, hours: 1 });
   assert.deepEqual(step("x".repeat(400)), []);
   assert.deepEqual(step("x".repeat(401)), ["step.what: has 401 characters. Say it in at most 400"]);
-  const questions = (count: number): string[] => check("approval", { questions: Array.from({ length: count }, () => ({ ask: "a", by: "2026-06-20", why: "b", otherwise: "c" })) }).filter((message) => message.startsWith("approval.questions"));
+  const questions = (count: number): string[] => check("approval", { questions: Array.from({ length: count }, () => ({ ask: "a", by: "2026-06-20", tried: "t", why: "b", otherwise: "c", changes: ["x"] })) }).filter((message) => message.startsWith("approval.questions"));
   assert.deepEqual([questions(5), questions(6)], [[], ["approval.questions: has 6. Keep the 5 most important"]]);
 });

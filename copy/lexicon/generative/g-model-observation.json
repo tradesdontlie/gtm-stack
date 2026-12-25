@@ -1,0 +1,21 @@
+{
+  "id": "g-model-observation",
+  "half": "generative",
+  "kind": "annotated exemplar",
+  "name": "Observation and question",
+  "definition": "One thing noticed and one question about it.",
+  "example": "Saw you opened a second location in March. Who's doing payroll for both?",
+  "counterexample": "Congrats on your growth! Would you be open to a quick chat?",
+  "permitted": [
+    {
+      "voice": "peer-note",
+      "max": 2,
+      "why": "It fits how this voice argues."
+    }
+  ],
+  "severity": "minor",
+  "use": "Note that the product is absent and that the question can be answered in three words.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "calibration line of the brief, fictional"
+}

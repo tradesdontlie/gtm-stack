@@ -1,0 +1,203 @@
+{
+  "id": "accountable-human",
+  "name": "Accountable human",
+  "family": "warmth",
+  "clashes": [
+    "absurdist",
+    "cheeky-mascot"
+  ],
+  "version": "1.0.0",
+  "voice": "accountable-human",
+  "summary": "A person at a company says in everyday words what broke, who was hit, and that the company is sorry.",
+  "humor": "none",
+  "moves": [
+    {
+      "name": "When and how many",
+      "how": "Gives the time it started, how long it lasted and the share of people it touched, early in the piece."
+    },
+    {
+      "name": "What you saw",
+      "how": "Describes the fault as the customer met it, such as a payment that came back or an answer that took days."
+    },
+    {
+      "name": "Plain sorry",
+      "how": "Says sorry in a short sentence of its own, as we or I, and calls the result not good enough."
+    },
+    {
+      "name": "Own the cause",
+      "how": "Names the real cause, even a supplier or a team that was too small, and still takes the blame for the effect."
+    },
+    {
+      "name": "What we do now",
+      "how": "Lists the repair already done, the next step and what the customer needs to do, if anything."
+    }
+  ],
+  "never": [
+    "Leaves the apology out.",
+    "Blames the customer.",
+    "Makes a joke about the fault.",
+    "Says sorry only for how people feel instead of for what happened.",
+    "Uses praise for itself to soften the news."
+  ],
+  "measures": {
+    "words": 1925,
+    "sentence": {
+      "mean": 22.1,
+      "variance": 119.8
+    },
+    "functionWords": {
+      "the": 3.8,
+      "a": 1.8,
+      "of": 1.9,
+      "and": 3.1,
+      "to": 4.4,
+      "in": 1.6,
+      "that": 1,
+      "it": 0.8,
+      "is": 0.6,
+      "but": 0.4,
+      "so": 0.3,
+      "not": 0.1,
+      "for": 1.1,
+      "with": 0.7,
+      "this": 1.5,
+      "if": 0.3,
+      "just": 0.1,
+      "or": 0.6,
+      "because": 0.3,
+      "when": 0.2
+    },
+    "contractions": 3.8,
+    "punctuation": {
+      "comma": 4.7,
+      "question": 0,
+      "exclamation": 0,
+      "semicolon": 0.1,
+      "colon": 0.1,
+      "dash": 0.1,
+      "bracket": 0.3
+    },
+    "person": {
+      "i": 0.3,
+      "we": 6,
+      "you": 1.5,
+      "they": 0.7
+    },
+    "openers": [
+      [
+        "we",
+        0.1
+      ],
+      [
+        "we're",
+        0.09
+      ],
+      [
+        "and",
+        0.07
+      ],
+      [
+        "our",
+        0.07
+      ],
+      [
+        "this",
+        0.06
+      ]
+    ],
+    "concrete": 52,
+    "formality": 57
+  },
+  "limits": {
+    "exclamation": "never",
+    "question": "never",
+    "emoji": "never"
+  },
+  "samples": [
+    {
+      "url": "https://monzo.com/blog/2019/05/30/faster-payments-issue",
+      "title": "We're experiencing problems with some bank transfers",
+      "date": "2019-05-30",
+      "channel": "company blog post",
+      "audience": "bank customers in the UK",
+      "rights": "excerpt only",
+      "rightsNote": "Normal copyright, Monzo.",
+      "id": "46dc64e3e009",
+      "words": 200,
+      "excerpt": "We're currently experiencing some issues with some incoming and outgoing bank transfers and wanted to provide an update for our customers here."
+    },
+    {
+      "url": "https://monzo.com/blog/2019/09/08/why-monzo-wasnt-working-on-july-29th/",
+      "title": "We had issues with Monzo on 29th July",
+      "date": "2019-08-09",
+      "channel": "incident report on the blog",
+      "audience": "bank customers in the UK",
+      "rights": "excerpt only",
+      "rightsNote": "Normal copyright, Monzo.",
+      "id": "693fdffee5ec",
+      "words": 173,
+      "excerpt": "On the 29th July from about 13:10 onwards, you might have had some issues with [name]."
+    },
+    {
+      "url": "https://monzo.com/blog/2018/06/29/typeform-breach",
+      "title": "We suspect some data has been compromised in the Typeform breach",
+      "date": "2018-06-29",
+      "channel": "company blog post",
+      "audience": "bank customers in the UK",
+      "rights": "excerpt only",
+      "rightsNote": "Normal copyright, Monzo.",
+      "id": "d2eedaa48f78",
+      "words": 402,
+      "excerpt": "We were notified at 4.55pm this afternoon that Typeform, a company we've used to collect survey results in the past, has suffered a data breach."
+    },
+    {
+      "url": "https://monzo.com/blog/2018/12/17/customer-support",
+      "title": "Why we made a mistake with customer support",
+      "date": "2018-12-17",
+      "channel": "company blog post",
+      "audience": "bank customers in the UK",
+      "rights": "excerpt only",
+      "rightsNote": "Normal copyright, Monzo.",
+      "id": "e153e8ba1596",
+      "words": 496,
+      "excerpt": "When you reach out to us for help, you should be able to get useful, delightful support within minutes."
+    },
+    {
+      "url": "https://web.archive.org/web/20190805195916id_/https://monzo.com/blog/2017/08/04/apology-from-monzo/",
+      "title": "An Apology from Monzo",
+      "date": "2017-08-04",
+      "channel": "customer email, posted on the blog",
+      "audience": "bank customers in the UK",
+      "rights": "excerpt only",
+      "rightsNote": "Normal copyright, Monzo. Read from a web archive copy, because the live address now leads to the home page.",
+      "id": "e40ff5816bae",
+      "words": 288,
+      "excerpt": "I'm writing to apologise for the recent card outages you've experienced over the last week."
+    },
+    {
+      "url": "https://community.monzo.com/t/resolved-current-account-payments-may-fail-major-outage-27-10-2017/26296/95",
+      "title": "Current account payments may fail, major outage: closing remarks",
+      "date": "2017-10",
+      "channel": "incident report on the community forum",
+      "audience": "bank customers in the UK",
+      "rights": "excerpt only",
+      "rightsNote": "Normal copyright, Monzo.",
+      "id": "f88f4932fcc3",
+      "words": 174,
+      "excerpt": "A large scale failure in a distributed system can be very difficult to understand, and well-intentioned human action can sometimes compound issues, as happened here."
+    },
+    {
+      "url": "https://monzo.com/blog/2019/06/20/why-bank-transfers-failed-on-30th-may-2019",
+      "title": "We had problems with bank transfers on 30th May",
+      "date": "2019-06-19",
+      "channel": "incident report on the blog",
+      "audience": "bank customers in the UK",
+      "rights": "excerpt only",
+      "rightsNote": "Normal copyright, Monzo.",
+      "id": "f93e21f7a41f",
+      "words": 192,
+      "excerpt": "On the 30th of May 2019 between 09:54 and 19:20, around a quarter of bank transfers into [name] accounts were failing or delayed by several"
+    }
+  ],
+  "prints": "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rXBf5Ip/re1dgeEkrfG4NlqWrhiTEnWRrj0LJg72rjdIiPQKrjrM3V7Zrkok3egJrnmQiUbps+kazxdds1PNNV5os2MixMdSs3ugsxhGs4xwHs5ms80TjS9AsCRSYOzOsCmOO50SsD5bL9qGsESngEJvsEdMP62CsHBHdiaysHWbAr53sIXE1yDssM3qk+WBsPRE4HZesQBvGEYjsTfSlEOOsYYC8bspsZNLyGsNseky53iesfP8gEplsjOpGVuZsmLymfZvsoScwlWWss1FkZSMss4ahobJssCesy/XsuNsQE63swry0E32sz9+iMHGt+O3nSxht4avQPmct5lbP8tztCaQnrj4tDS687v9tDsr9v4qtHKc8GUOtKa1Y3d/tM9cTI7qtReqRU0MtV1newCptWxrSxzGtXYVGcyitetPnmNKtfIRyYY6thqETJXCti1pxknltidAz6nStk6Qz6L1ty13RIdetyU4Kx5Au1LilihJu1i9prBYu4z03EP4u7/SGokvu82CqrYYu82n8zUOu8OWfaTzu8xZeadju9OTZ7yJuEKY+laZuF+dCi74uFgvLmgluGiVCaoWuHYbiucQuP0PmBCluUVsNQViuWEpBnoMuWqsXxekuWveOqxauXpgFJ9puZbqLPjWubCiw47LubMHthKAucsqeA5nudN32wUcudcqEqpuufqHTSzAuhnvsFyXulr0vf+SupZiKjU1urIHTubMurnzI4UOut1E69N+uvH/ZA4Zuw826ZFdv+eI9EeEv2WheIpnv44c03niv4ePKJOevBZq4csavE1d63rcvIad9rLYvIgeKKdYvKtiTCpdvNqdWy28vNuA6aqVvP1qcleavX69CFyFvcisV5YtvdJutfszvgZBBDabvhH03Bv0vi80Fe4Uvli8RNthvnRfNbYvvsCLXG6SvvF9Zxw1vvRprp9KvvmKrnvFvvnCs+Q6vxgsxN2dvzC2Fig+w+4xiUa8w5ifSAGXw6ugjZC3w9hmKwsqwAt+Ts54wBH3dNajwG/2aA8JwIU7OkyuwJTpKEblwURFQez8wUykH9+AwWA8RM1rwYZtC69owcZvgZCXwdDhIz5Twh7fjZwCwjH7Omgvwkgn0PE6wla07iDywlnVGtg3wmnSn4qmwp0HbTVZwroXCkonwu5aycAnwvzMQhD6wz2j50v+x+nD6oJBx0R2CqNrx0k95H8Tx4Ho5cCjx6QfaPkyx80Lhq39xBvCe3xvxGZgHz3AxGaNasABxHK3exPXxHmtbf38xKeTBJq6xLMvq8zyxM0J3MfvxM6XtJVtxMEWarpWxNOT+Oy6xPm1WjWnxVW2vKzoxX7x8azVxYPMz7+UxfWTcVHkxg1zDTNnxgJJEUo3xi+22986xk7NjCXAxpxzni/2xq9WB8uhxqhiJZ21xtxqZRn3xuzKzgIFxvRW5bBby1RGiHh3y9Y6WrBlyCkdAQ5/yCuYcUQQyFBuFKI6yML1merqyMp5LV93yOPPnksTyOm6DcwIyPEfpicryQu7Zc9wyTVG0lrgyUqNTEnAyWfBDmrnyiJTOpA+yjvb2SE9ymR38Yrxyte5e09/yv4TLhxzyvuMbiX0yy+TPt4Jz+NZiRr1z2JHzPGLz5Ljr4lkz6NEOuWhzAG8wTdWzAwxlIs2zBW/RNqnzCJptMo5zD32/g+azE5BLFVzzEptZVpdzP+am2v+zRClwdokzX19oNx0zXgeRufWza7PIS6MzbmEPvB2zdNLySzWzjwz5xTZzm12kVMfznggqmw6zr3f+duRztLKhiUWztLZhUyQztvYLclLzuTAEwqRzyuAmP4H"
+}

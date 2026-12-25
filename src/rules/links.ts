@@ -35,8 +35,8 @@ function knownPlaces({ sources, read }: Package, wanted: readonly Place[]): (pla
 }
 
 /** Every address in the texts as they go out. A marker in the middle of an address is gone by then. A blank leads nowhere yet, like a jump within the text. */
-export function leadsTo({ pkg, assets }: Pick<Facts, "pkg" | "assets">): LeadsTo[] {
-  const found = assets.flatMap(({ asset, text }) => addressesIn(publishable(text ?? "", "#blank")).map((address) => ({ address, place: placeOf(address), id: asset.id })));
+export function leadsTo({ pkg, assets }: Pick<Facts, "pkg"> & { assets: readonly { asset: { id: string }; text: string | null }[] }): LeadsTo[] {
+  const found = assets.flatMap(({ asset, text }) => addressesIn(publishable(text ?? "", "#blank")).filter((address) => !/^\w+:#blank/u.test(address)).map((address) => ({ address, place: placeOf(address), id: asset.id })));
   if (!found.length) return [];
   const known = knownPlaces(pkg, found.flatMap(({ place }) => place ?? []));
   return [...Map.groupBy(found, ({ address, place }) => (place ? `${place.page} ${place.rest}` : address)).values()].map((uses) => {

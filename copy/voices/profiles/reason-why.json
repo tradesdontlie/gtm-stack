@@ -1,0 +1,215 @@
+{
+  "id": "reason-why",
+  "name": "Reason-why",
+  "family": "authority",
+  "clashes": [
+    "absurdist",
+    "luxury"
+  ],
+  "version": "1.0.0",
+  "voice": "reason-why",
+  "summary": "A plain salesman who makes a claim, shows the process behind it, gives the figure and then asks you to test it.",
+  "humor": "none",
+  "moves": [
+    {
+      "name": "Claim, process, proof",
+      "how": "States the benefit, explains step by step how the maker gets it, then gives a number or a test result."
+    },
+    {
+      "name": "Your way, our way",
+      "how": "Sets the usual method beside the maker's method and shows where the usual one fails."
+    },
+    {
+      "name": "Exact figure",
+      "how": "Uses a precise count, temperature, cost or profit where others would use a general word."
+    },
+    {
+      "name": "Short hammer sentences",
+      "how": "Runs of short statements that start with the thing or with it, each adding one step to the argument."
+    },
+    {
+      "name": "Test it yourself",
+      "how": "Tells the reader to compare, try a sample or judge the result, and says what to look for."
+    }
+  ],
+  "never": [
+    "Makes a joke or a play on words.",
+    "Asks a question and leaves it for the reader to answer.",
+    "Names a rival, though it often attacks the old or usual way.",
+    "Leaves the main claim without a reason.",
+    "Uses rare or literary words where a kitchen word will do."
+  ],
+  "measures": {
+    "words": 2130,
+    "sentence": {
+      "mean": 11.5,
+      "variance": 46.2
+    },
+    "functionWords": {
+      "the": 5.7,
+      "a": 2.9,
+      "of": 2.2,
+      "and": 2.2,
+      "to": 2.4,
+      "in": 1.9,
+      "that": 1.3,
+      "it": 2,
+      "is": 1.9,
+      "but": 0.4,
+      "so": 0.4,
+      "not": 0.6,
+      "for": 0.8,
+      "with": 0.8,
+      "this": 0.6,
+      "if": 0,
+      "just": 0,
+      "or": 0.1,
+      "because": 0.1,
+      "when": 0.1
+    },
+    "contractions": 0.4,
+    "punctuation": {
+      "comma": 3.9,
+      "question": 0,
+      "exclamation": 0,
+      "semicolon": 0,
+      "colon": 0.2,
+      "dash": 0.1,
+      "bracket": 0
+    },
+    "person": {
+      "i": 0,
+      "we": 1.7,
+      "you": 1.5,
+      "they": 2.3
+    },
+    "openers": [
+      [
+        "the",
+        0.13
+      ],
+      [
+        "it",
+        0.1
+      ],
+      [
+        "they",
+        0.06
+      ],
+      [
+        "and",
+        0.04
+      ],
+      [
+        "our",
+        0.04
+      ]
+    ],
+    "concrete": 48.4,
+    "formality": 61
+  },
+  "limits": {
+    "exclamation": "never",
+    "question": "never",
+    "emoji": "never"
+  },
+  "samples": [
+    {
+      "url": "https://archive.org/stream/sim_saturday-evening-post_1913-05-03_185_44/sim_saturday-evening-post_1913-05-03_185_44_djvu.txt",
+      "title": "Goodyear: Our Profit",
+      "date": "1913-05-03",
+      "channel": "magazine ad",
+      "audience": "car owners in the US",
+      "rights": "public domain",
+      "rightsNote": "published in the US before 1931",
+      "id": "0f7653fbf7c5",
+      "words": 110,
+      "excerpt": "We make more tires than any other plant. Our equipment is new and modern. We believe our making cost, quality considered, to be the lowest that exists. Our capital cost is extremely low, because we have clung to small capitalization. Our average profit last year was $2.90 per tire, figuring no interest on millions of capital invested."
+    },
+    {
+      "url": "https://archive.org/stream/sim_saturday-evening-post_1913-05-03_185_44/sim_saturday-evening-post_1913-05-03_185_44_djvu.txt",
+      "title": "Van Camp's: Living at the Ritz",
+      "date": "1913-05-03",
+      "channel": "magazine ad",
+      "audience": "women who cook at home in the US",
+      "rights": "public domain",
+      "rightsNote": "published in the US before 1931",
+      "id": "1511b3b72971",
+      "words": 88,
+      "excerpt": "The only way to get a dish like this is to join these million others. The beans are grown on a special soil, very rich in nitrogen. The tomatoes are grown from special seed, and ripened on the vines. Some of the spices come 10,000 miles, solely for use in this sauce."
+    },
+    {
+      "url": "https://archive.org/stream/sim_saturday-evening-post_1911-04-29_183_44/sim_saturday-evening-post_1911-04-29_183_44_djvu.txt",
+      "title": "Van Camp's: The Steam-Oven Kitchen for Baking Beans",
+      "date": "1911-04-29",
+      "channel": "magazine ad",
+      "audience": "women who cook at home in the US",
+      "rights": "public domain",
+      "rightsNote": "published in the US before 1931",
+      "id": "2681f8d3889c",
+      "words": 176,
+      "excerpt": "You can't compete with us, Madam-what- ever your skill-in the baking of pork and beans. We' ve spent 49 years in learning how. Our chefs are all trained to this one great dish. A million women, who are buying [name], expect us to bake them better than anyone else. Our whole future depends on it."
+    },
+    {
+      "url": "https://www.holloway.com/g/scientific-advertising",
+      "title": "Scientific Advertising, chapter Being Specific",
+      "date": "1923",
+      "channel": "book chapter",
+      "audience": "people who pay for advertising",
+      "rights": "public domain",
+      "rightsNote": "published in the US before 1931",
+      "id": "3d265850ae0d",
+      "words": 630,
+      "excerpt": "Platitudes and generalities roll off the human understanding like water from a duck. They leave no impression whatever. To say, \"Best in the world,\" \"Lowest price in existence,\" etc. are at best simply claiming the expected. But superlatives of that sort are usually damaging. They suggest looseness of expression, a tendency to exaggerate, a careless truth."
+    },
+    {
+      "url": "https://archive.org/stream/pictureplaymagaz12unse/pictureplaymagaz12unse_djvu.txt",
+      "title": "Pepsodent: Glistening Teeth",
+      "date": "1920",
+      "channel": "magazine ad",
+      "audience": "film fans in the US",
+      "rights": "public domain",
+      "rightsNote": "published in the US before 1931",
+      "id": "503a802873bb",
+      "words": 401,
+      "excerpt": "Look about you and you'll see that countless teeth look whiter nowadays. It is evident on every hand that a new method of teeth cleaning has come into vogue. All over America leading dentists are advising it. And millions of people have proved it at home, by using a 10-Day Tube."
+    },
+    {
+      "url": "https://news.prairiepublic.org/show/dakota-datebook-archive/2022-05-21/van-camps-pork-and-beans",
+      "title": "Van Camp's Pork and Beans: Your way, our way",
+      "date": "1908-03-25",
+      "channel": "newspaper ad",
+      "audience": "women who cook at home in the US",
+      "rights": "public domain",
+      "rightsNote": "published in the US before 1931",
+      "id": "5469682b5f04",
+      "words": 330,
+      "excerpt": "Your way: You bake beans in a home oven. The maximum heat is 200 degrees. In the center of the baking dish, by actual test, it is about 100 degrees. It requires great heat to break down the fiber of beans and you cannot supply it. The result is heavy food, hard to digest."
+    },
+    {
+      "url": "https://archive.org/stream/sim_saturday-evening-post_1911-04-29_183_44/sim_saturday-evening-post_1911-04-29_183_44_djvu.txt",
+      "title": "Goodyear No-Rim-Cut tires: twelve years of tire making",
+      "date": "1911-04-29",
+      "channel": "magazine ad",
+      "audience": "car owners in the US",
+      "rights": "public domain",
+      "rightsNote": "published in the US before 1931",
+      "id": "bec26c942604",
+      "words": 266,
+      "excerpt": "The construction of our tires has been the result of a combination of men ex- perienced in the rubber business in a practical way for years. They have had the help of a laboratory, of experimental and testing departments, all in the hands of expert chemists and engineers from the best technical schools in the country."
+    },
+    {
+      "url": "https://archive.org/stream/pictureplaymagaz15unse/pictureplaymagaz15unse_djvu.txt",
+      "title": "Pepsodent: The film problem",
+      "date": "1921",
+      "channel": "magazine ad",
+      "audience": "film fans in the US",
+      "rights": "public domain",
+      "rightsNote": "published in the US before 1931",
+      "id": "d680a5845b86",
+      "words": 129,
+      "excerpt": "Film has been the great tooth problem. A viscous film clings to your teeth, enters crevices and stays. Old ways of brushing do not effectively combat it. So millions of teeth are dimmed and ruined by it. Film absorbs stains, making the teeth look dingy. It is the basis of tartar. It holds food substance which ferments and forms acid."
+    }
+  ],
+  "prints": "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"
+}

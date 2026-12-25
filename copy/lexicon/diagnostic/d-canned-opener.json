@@ -1,0 +1,20 @@
+{
+  "id": "d-canned-opener",
+  "half": "diagnostic",
+  "kind": "slop pattern",
+  "name": "Canned opener",
+  "definition": "A first line that could stand in any email.",
+  "example": "I hope this email finds you well.",
+  "counterexample": "Saw you opened a second location in March.",
+  "permitted": [],
+  "severity": "major",
+  "detect": {
+    "type": "regex",
+    "pattern": "\\bhope (?:this|you)[^.!?]{0,20} (?:finds you|(?:is|are) (?:doing )?well)\\b|\\b(?:i (?:just )?wanted|i'm writing|just) to (?:reach out|touch base|follow up|check in|introduce)\\b|\\bjust (?:checking in|circling back|following up)\\b|\\bquick question for you\\b"
+  },
+  "blocks": false,
+  "fix": "Start with the one thing you noticed about this reader.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "pstack unslop rule 20, MIT, Copyright (c) 2026 Lauren Tan"
+}

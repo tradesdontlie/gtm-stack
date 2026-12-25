@@ -1,0 +1,37 @@
+{
+  "id": "d-decorative-emoji",
+  "half": "diagnostic",
+  "kind": "slop pattern",
+  "name": "Decorative emoji",
+  "definition": "An emoji that carries no meaning.",
+  "example": "🚀 Payroll is here!",
+  "counterexample": "Payroll is here.",
+  "permitted": [
+    {
+      "voice": "cheeky-mascot",
+      "max": 1,
+      "why": "Posts of this voice use one.",
+      "attitude": true
+    },
+    {
+      "channel": "instagram",
+      "max": 2,
+      "why": "Readers expect a few there."
+    },
+    {
+      "channel": "tiktok",
+      "max": 2,
+      "why": "Readers expect a few there."
+    }
+  ],
+  "severity": "major",
+  "detect": {
+    "type": "regex",
+    "pattern": "\\p{Extended_Pictographic}"
+  },
+  "blocks": false,
+  "fix": "Remove it.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "pstack unslop rule 18, MIT, Copyright (c) 2026 Lauren Tan"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "d-teaser",
+  "half": "diagnostic",
+  "kind": "formulaic structure",
+  "name": "Withheld secret",
+  "definition": "Promises a secret in place of saying it.",
+  "example": "Here's what nobody tells you about overtime.",
+  "counterexample": "Overtime starts at 40 hours a week, and tips do not count toward it.",
+  "permitted": [
+    {
+      "voice": "kitchen-table-letter",
+      "max": 1,
+      "why": "It may promise one lesson when the next lines give it."
+    }
+  ],
+  "severity": "major",
+  "detect": {
+    "type": "regex",
+    "pattern": "\\b(?:here's (?:the (?:secret|truth|part)|what (?:nobody|no one|they|most|you're missing))\\b|nobody (?:tells|told) you|(?:somebody|someone) had told me|what (?:they|most people) (?:don't|won't) tell you|the secret (?:to|is)\\b)[^.!?]*"
+  },
+  "blocks": true,
+  "fix": "Say the thing that is being withheld.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

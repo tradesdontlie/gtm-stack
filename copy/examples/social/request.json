@@ -1,0 +1,56 @@
+{
+  "practice": true,
+  "style": "social",
+  "product": "Mossyard",
+  "what": "a plant shop that only sells plants that are hard to kill",
+  "reader": "people who have killed houseplants and gave up",
+  "awareness": "problem",
+  "channel": "instagram",
+  "action": {
+    "do": "tell us which plant you killed last",
+    "words": [
+      "killed",
+      "kill"
+    ]
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "text": "The shop sells 14 plants.",
+      "source": "practice"
+    },
+    {
+      "id": "F2",
+      "text": "Each one went six weeks without water in the shop's own back room before it was put on sale.",
+      "source": "practice"
+    },
+    {
+      "id": "F3",
+      "text": "Three plants failed the test in 2026, and one of them was a cactus.",
+      "source": "practice"
+    },
+    {
+      "id": "F4",
+      "text": "The shop replaces a plant that dies in the first year.",
+      "source": "practice"
+    }
+  ],
+  "language": [
+    {
+      "text": "I can't even keep mint alive.",
+      "source": "practice",
+      "permission": "public"
+    },
+    {
+      "text": "I'm where ferns go to die.",
+      "source": "practice",
+      "permission": "public"
+    }
+  ],
+  "rivals": [
+    {
+      "text": "Bring the outdoors in! Transform your space with our lush, curated collection.",
+      "source": "practice"
+    }
+  ]
+}

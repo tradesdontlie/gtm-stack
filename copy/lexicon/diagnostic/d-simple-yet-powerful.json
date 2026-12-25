@@ -1,0 +1,20 @@
+{
+  "id": "d-simple-yet-powerful",
+  "half": "diagnostic",
+  "kind": "hollow intensifier",
+  "name": "Simple yet powerful",
+  "definition": "Pairs two opposite praises.",
+  "example": "Simple yet powerful payroll.",
+  "counterexample": "Two buttons, and it files in 41 states.",
+  "permitted": [],
+  "severity": "major",
+  "detect": {
+    "type": "regex",
+    "pattern": "\\b(?:simple|powerful|easy|elegant|flexible|light(?:weight)?)(?:,)? (?:yet|but) (?:\\p{L}+ )?(?:simple|powerful|easy|elegant|effective|flexible|strong|sophisticated)\\b|\\bmade (?:easy|simple)\\b"
+  },
+  "blocks": true,
+  "fix": "Show one of the two.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

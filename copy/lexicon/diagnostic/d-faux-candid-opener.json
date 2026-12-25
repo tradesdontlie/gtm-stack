@@ -1,0 +1,31 @@
+{
+  "id": "d-faux-candid-opener",
+  "half": "diagnostic",
+  "kind": "formulaic structure",
+  "name": "Staged candor",
+  "definition": "Opens by announcing honesty that the text has not earned.",
+  "example": "Honestly, payroll is broken.",
+  "counterexample": "I got this wrong twice before I asked an accountant.",
+  "permitted": [
+    {
+      "voice": "kitchen-table-letter",
+      "max": 1,
+      "why": "One confiding opener is how the letter starts."
+    },
+    {
+      "voice": "natural-speech",
+      "max": 1,
+      "why": "People open this way when they talk."
+    }
+  ],
+  "severity": "major",
+  "detect": {
+    "type": "regex",
+    "pattern": "(?:^|[.!?]\\s+|\\n)(?:(?:look|listen|honestly|truth is)\\s*[,:]|(?:let's be (?:honest|real)|real talk|here's the thing)\\b\\s*[,:.]?)"
+  },
+  "blocks": false,
+  "fix": "Start with the thing itself.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

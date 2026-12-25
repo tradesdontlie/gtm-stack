@@ -4,10 +4,13 @@ flowchart TD
     subgraph HELP["Helpers"]
         direction TB
         R["<b>gtm-researcher</b><br/>reads the web, saves claims"]
-        D["<b>gtm-drafter</b><br/>writes one text"]
+        D["<b>gtm-drafter</b><br/>saves a finished text<br/>with its evidence"]
         C["<b>claim-hunter</b><br/>finds claims without proof"]
         R ~~~ D ~~~ C
     end
+    LEAD -->|"copy-mode"| E["<b>The copy engine</b><br/>three drafts, seven gates"]:::code
+    E -->|"drafts for a launch"| LEAD
+    E -->|"drafts of a single text"| Y
     LEAD -->|"gtm_review"| P["<b>The program</b>"]:::code
     P -->|"text only"| V["<b>Reviewer</b><br/>another AI,<br/>without tools"]
     V -->|"findings"| P

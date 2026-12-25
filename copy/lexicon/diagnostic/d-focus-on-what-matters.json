@@ -1,0 +1,20 @@
+{
+  "id": "d-focus-on-what-matters",
+  "half": "diagnostic",
+  "kind": "cliche",
+  "name": "Focus on what matters",
+  "definition": "Promises free time for something unnamed.",
+  "example": "Save time and focus on what matters most.",
+  "counterexample": "You get Thursday evening back.",
+  "permitted": [],
+  "severity": "major",
+  "detect": {
+    "type": "regex",
+    "pattern": "\\bfocus on (?:what|the things) (?:\\p{L}+ )?(?:matters?|counts?|you (?:do best|love))\\b|\\bget back to (?:what you (?:do best|love)|doing what you)\\b"
+  },
+  "blocks": true,
+  "fix": "Name what the reader would do with the time.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

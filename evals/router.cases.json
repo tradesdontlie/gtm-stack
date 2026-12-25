@@ -486,6 +486,118 @@
       "level": "hard",
       "confusedWith": "reposition",
       "why": "It focuses on physically re-engineering defective hardware components rather than reframing an unchanged product."
+    },
+    {
+      "request": "go through these 30 reddit threads and our support inbox export and get me a queue of posts and replies I can just say yes or no to",
+      "job": "copy:fill-desk",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "I never know what to post. look at what people are saying about payroll this week and bring me stuff that's ready to go out",
+      "job": "copy:fill-desk",
+      "level": "normal",
+      "confusedWith": "explore-angles",
+      "why": null
+    },
+    {
+      "request": "write a short launch-week email to our waitlist for the new dog raincoat, one paragraph, link to the shop",
+      "job": "copy:produce-asset",
+      "level": "easy",
+      "confusedWith": null,
+      "why": null
+    },
+    {
+      "request": "need words for the about page of my piano studio, nothing fancy, parents read it",
+      "job": "copy:produce-asset",
+      "level": "normal",
+      "confusedWith": "campaign-set",
+      "why": null
+    },
+    {
+      "request": "here are 60 reviews of our camping stove. what do people actually say when they love it or hate it? exact phrases please, no ads yet",
+      "job": "copy:mine-voice-of-customer",
+      "level": "easy",
+      "confusedWith": "market-intel",
+      "why": null
+    },
+    {
+      "request": "before we write anything: how could we even talk about a boring product like tile grout? give me wildly different directions",
+      "job": "copy:explore-angles",
+      "level": "easy",
+      "confusedWith": "produce-asset",
+      "why": null
+    },
+    {
+      "request": "this landing page gets tons of visitors from our newsletter and nobody clicks the button. is it the text? tell me what is wrong with it, don't rewrite",
+      "job": "copy:diagnose-copy",
+      "level": "hard",
+      "confusedWith": "funnel-diagnosis",
+      "why": null
+    },
+    {
+      "request": "make our refund policy intro sound human. same facts, same meaning",
+      "job": "copy:rewrite",
+      "level": "easy",
+      "confusedWith": "reposition",
+      "why": null
+    },
+    {
+      "request": "cut this product description to half its length without losing the wool part",
+      "job": "copy:rewrite",
+      "level": "normal",
+      "confusedWith": "tune-element",
+      "why": null
+    },
+    {
+      "request": "our signup button says Submit. better options?",
+      "job": "copy:tune-element",
+      "level": "easy",
+      "confusedWith": "message-test",
+      "why": null
+    },
+    {
+      "request": "ten subject lines for the parent-evening invite, the current one is dull",
+      "job": "copy:tune-element",
+      "level": "normal",
+      "confusedWith": "produce-asset",
+      "why": null
+    },
+    {
+      "request": "the google ad says first month free and the page says 14 days. check the rest of the ad, page and signup form for things like that",
+      "job": "copy:message-match",
+      "level": "hard",
+      "confusedWith": "message-parity",
+      "why": null
+    },
+    {
+      "request": "the bakery flyer text we picked yesterday is good. get it ready so I can approve it",
+      "job": "copy:submit-copy",
+      "level": "normal",
+      "confusedWith": "launch-brief",
+      "why": null
+    },
+    {
+      "request": "I changed how our storytelling voice works. let me judge old against new without knowing which is which",
+      "job": "copy:blind-compare",
+      "level": "hard",
+      "confusedWith": "message-test",
+      "why": null
+    },
+    {
+      "request": "our copy keeps saying 'peace of mind'. make sure it never gets through the checks again",
+      "job": "copy:author-entry",
+      "level": "normal",
+      "confusedWith": "author-a-module",
+      "why": null
+    },
+    {
+      "request": "three emails and a short landing page for the autumn pottery class, all with the same offer. the class is already planned and priced",
+      "job": "copy:campaign-set",
+      "level": "hard",
+      "confusedWith": "launch",
+      "why": null
     }
   ]
 }

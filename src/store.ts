@@ -16,8 +16,15 @@ export const BRIEF_FILE = "brief.md";
 /** What stands behind the brief, for looking things up. The brief names its digest. */
 export const RECORD_FILE = "record.md";
 export const REVIEWS_FILE = "reviews/log.jsonl";
+/** What each pass over the whole package read, in files named after their own content. */
+export const PASSES_FOLDER = "reviews/passes";
 /** What happened after the launch, with its own sources. No approval signs this folder. */
 export const RESULTS_FOLDER = "results";
+/** What an agent wrote freely: a brief, the texts for buyers, and the sums with their sources. `check.json` holds what the check of it found. */
+export const PLAN_FOLDER = "plan";
+/** What else its writer made for the owner, such as a script or a table. Nobody checks it, no action can name it, and the owner's page says so. */
+export const EXTRAS_FOLDER = "extras";
+export const CHECK_FILE = "check.json";
 
 /** The bytes of a file in this folder, or null when there is none. A link that leads out of the folder counts as none. */
 export function readInside(root: string, path: string): Uint8Array | null {
@@ -176,12 +183,14 @@ const outsideApproval = (path: string): boolean =>
   path === BRIEF_FILE || path === RECORD_FILE || path === LEDGER_FILE || LITTER.test(path) || [APPROVALS_FOLDER, RESULTS_FOLDER].some((folder) => path.startsWith(`${folder}/`));
 
 /** Files that no record names. Nothing checked them, and the brief would not show them. */
-export function unlistedFiles({ files, assets, sources }: Pick<Package, "files" | "assets" | "sources">): string[] {
+export function unlistedFiles({ files, assets, sources, reviews }: Pick<Package, "files" | "assets" | "sources" | "reviews">): string[] {
   const listed = new Set([
-    "package.json", "claims.jsonl", "terms.json", "metrics.json", "bets.json", "assets/index.json", "sources/log.jsonl", REVIEWS_FILE,
+    "package.json", CHECK_FILE, "claims.jsonl", "terms.json", "metrics.json", "bets.json", "assets/index.json", "sources/log.jsonl", REVIEWS_FILE,
     ...LAYER_IDS.map((id) => `layers/${id}.json`), ...assets.map(({ file }) => `assets/${file}`), ...sources.map(({ file }) => file),
+    ...reviews.flatMap(({ pass }) => (pass ? [`${PASSES_FOLDER}/${pass}.json`] : [])),
   ]);
-  return files.filter((path) => !listed.has(path) && !outsideApproval(path));
+  const free = files.some((path) => path.startsWith(`${PLAN_FOLDER}/`)) ? [PLAN_FOLDER, EXTRAS_FOLDER] : [];
+  return files.filter((path) => !listed.has(path) && !free.some((folder) => path.startsWith(`${folder}/`)) && !outsideApproval(path));
 }
 
 /** Copies a plan with its evidence, reviews and decision log, but without what belongs to the old approval. `package.json` is left to the caller, who writes it last. */

@@ -1,0 +1,60 @@
+{
+  "reader": "A neighbor who has walked past Harbor Lane Bakery many times, taken the near-empty window to mean it was closed, and now looks it up on their phone and lands on the about page.",
+  "promise": "The bakery is open and sells only rye, because the rye alone outsold eleven breads, and if you come in before ten you can usually get a loaf from the morning's bake.",
+  "proof": [
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7"
+  ],
+  "criteria": [
+    "Does the text explain why the window looks empty by using the fact that the first loaves are usually gone by 10 a.m.?",
+    "Does the text tell what broke in February 2012 and why only rye could be baked during those six weeks?",
+    "Does the text state the comparison that six weeks of rye outsold all eleven breads in the six weeks before?",
+    "Can the reader tell before arriving that rye is the only bread sold?",
+    "Does the text end by asking the reader to come in before ten for a warm loaf, with the 7 a.m. start given as the reason for the timing?"
+  ],
+  "angles": [
+    {
+      "idea": "The writer's own way in",
+      "chance": 1
+    },
+    {
+      "idea": "The big oven breaks in February 2012, and Ines has to choose the one bread the small oven will bake.",
+      "chance": 0.38
+    },
+    {
+      "idea": "Start with the empty window that makes people think the bakery is closed, then reveal that the loaves have usually sold out by ten.",
+      "chance": 0.2
+    },
+    {
+      "idea": "Count down from eleven breads to one, and let the sales of those six weeks explain why the other ten never returned.",
+      "chance": 0.14
+    },
+    {
+      "idea": "Follow one morning from the first loaves at seven to the usual sell-out by ten, with the reader walking past too late.",
+      "chance": 0.09
+    },
+    {
+      "idea": "Treat the breakdown as an accidental experiment: six weeks of eleven breads against six weeks of rye, with the neighborhood's purchases as the verdict.",
+      "chance": 0.07
+    },
+    {
+      "idea": "Begin with the neighborhood's own name for the shop, \"the rye place\", and tell how a broken oven earned it.",
+      "chance": 0.06
+    },
+    {
+      "idea": "Make the small oven the main character: it holds one kind of loaf at a time, and that limit decided the bakery's future.",
+      "chance": 0.04
+    },
+    {
+      "idea": "Address the person who wants a choice of breads, admit there is none, and let the 2012 sales explain why.",
+      "chance": 0.03
+    }
+  ],
+  "style": "narrative",
+  "voice": "story-lead",
+  "why": "The bakery has a real named person, a dated breakdown and a clear turn, so a short scene can answer the passer-by's doubt about the empty window before the bread is offered."
+}

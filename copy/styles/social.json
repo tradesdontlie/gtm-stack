@@ -1,0 +1,39 @@
+{
+  "id": "social",
+  "name": "Social",
+  "summary": "Earns a stop, a smile or a share inside somebody else's feed.",
+  "channels": [
+    "x",
+    "instagram",
+    "tiktok",
+    "linkedin",
+    "reddit"
+  ],
+  "awareness": [
+    "unaware",
+    "problem",
+    "most"
+  ],
+  "actions": [
+    "follow",
+    "share",
+    "comment",
+    "reply",
+    "watch"
+  ],
+  "voices": [
+    "dry-wit",
+    "absurdist",
+    "cheeky-mascot"
+  ],
+  "structure": [
+    "The whole idea in the first line",
+    "One turn",
+    "Nothing after the turn that explains it"
+  ],
+  "words": {
+    "min": 2,
+    "max": 120
+  },
+  "grade": 7
+}

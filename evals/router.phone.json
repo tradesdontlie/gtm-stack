@@ -1,0 +1,20 @@
+{
+  "about": "Requests as a hurried person types them on a phone. Written before the router was changed, and never used to tune it.",
+  "cases": [
+    { "request": "ok the candle thing is ready. sell it pls, everything, price page emails whatever u need", "job": "launch", "level": "phone", "confusedWith": "release" },
+    { "request": "who else does mobile dog grooming in tulsa n what do they charge", "job": "market-intel", "level": "phone", "confusedWith": null },
+    { "request": "wld ppl even pay for a gluten free pasta sub?? dont want to buy the machine yet", "job": "demand-validation", "level": "phone", "confusedWith": "market-intel" },
+    { "request": "signups dead since like the 3rd. no idea why. can u look", "job": "funnel-diagnosis", "level": "phone", "confusedWith": "live-forensics" },
+    { "request": "ads eating money rn nobody buying HELP", "job": "live-forensics", "level": "phone", "confusedWith": "unit-cost" },
+    { "request": "paying 70 bucks a customer on fb, way too much, get it down", "job": "unit-cost", "level": "phone", "confusedWith": "optimize-metric" },
+    { "request": "signed it last nite. whats first", "job": "release", "level": "phone", "confusedWith": "pickup" },
+    { "request": "where were we w the ceramics class", "job": "pickup", "level": "phone", "confusedWith": null },
+    { "request": "stop everything on the bike rental push for now, back in march", "job": "pause", "level": "phone", "confusedWith": "pickup" },
+    { "request": "does the site still say what i ok'd last wk or did someone mess w it", "job": "message-parity", "level": "phone", "confusedWith": "copy:message-match" },
+    { "request": "quick insta post abt the sourdough workshop sat 10am", "job": "copy:produce-asset", "level": "phone", "confusedWith": "launch" },
+    { "request": "this email is way too long fix it", "job": "copy:rewrite", "level": "phone", "confusedWith": "copy:diagnose-copy" },
+    { "request": "need a better headline for the tutoring page this one is blah", "job": "copy:tune-element", "level": "phone", "confusedWith": "copy:rewrite" },
+    { "request": "ppl land on the page n leave. is it the words", "job": "copy:diagnose-copy", "level": "phone", "confusedWith": "funnel-diagnosis" },
+    { "request": "can u move my dentist appt to thurs", "job": "none", "level": "phone", "confusedWith": null }
+  ]
+}

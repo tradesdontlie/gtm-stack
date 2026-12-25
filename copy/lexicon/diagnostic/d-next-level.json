@@ -1,0 +1,20 @@
+{
+  "id": "d-next-level",
+  "half": "diagnostic",
+  "kind": "cliche",
+  "name": "Next level",
+  "definition": "Promises growth with a picture of height.",
+  "example": "Take your business to the next level.",
+  "counterexample": "Move to the plan for 50 people when you hire again.",
+  "permitted": [],
+  "severity": "major",
+  "detect": {
+    "type": "regex",
+    "pattern": "\\b(?:to|at) (?:the|a whole) (?:next|new) level\\b|\\btake (?:your|the) [^.!?]{1,30} to new heights\\b|\\bup your \\p{L}+ game\\b"
+  },
+  "blocks": true,
+  "fix": "Say what gets better and by how much.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "copy engine"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "d-staccato-triad",
+  "half": "diagnostic",
+  "kind": "formulaic structure",
+  "name": "Staccato triad",
+  "definition": "Three or more very short sentences in a row, for effect.",
+  "example": "Fast. Simple. Done.",
+  "counterexample": "It takes nine minutes. Most of that is checking the hours your managers sent in.",
+  "permitted": [
+    {
+      "voice": "imperative",
+      "max": 3,
+      "why": "Its rhythm is a run of commands."
+    },
+    {
+      "voice": "crisp-technologist",
+      "max": 3,
+      "why": "Steps are short on purpose."
+    },
+    {
+      "voice": "deadpan-honesty",
+      "max": 2,
+      "why": "Short lines carry the joke."
+    },
+    {
+      "voice": "luxury",
+      "max": 2,
+      "why": "It uses few words."
+    },
+    {
+      "voice": "cheeky-mascot",
+      "max": 1,
+      "why": "Posts are this short.",
+      "attitude": true
+    }
+  ],
+  "severity": "minor",
+  "detect": {
+    "type": "rule",
+    "name": "triad"
+  },
+  "blocks": false,
+  "fix": "Join two of the sentences, or cut one.",
+  "status": "active",
+  "version": "1.0.0",
+  "source": "pstack unslop rules 10 and 28, MIT, Copyright (c) 2026 Lauren Tan"
+}

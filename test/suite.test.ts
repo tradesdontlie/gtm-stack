@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { COMMANDS, runCopy } from "../copy/cli.ts";
 import { runCli } from "../src/cli.ts";
 import { LAYER_IDS, LAYERS } from "../src/layers.ts";
 import { sealer } from "../src/seal.ts";
@@ -15,6 +16,8 @@ const skills = names("skills");
 const playbooks = names("skills/gtm-mode/playbooks");
 const principles = names("skills/gtm-mode/principles");
 const agents = names("agents");
+const copyPlaybooks = names("skills/copy-mode/playbooks");
+const copyRouter = read("skills/copy-mode/SKILL.md");
 const router = read("skills/gtm-mode/SKILL.md");
 const texts = [
   ...skills.map((s) => `skills/${s}/SKILL.md`),
@@ -23,20 +26,36 @@ const texts = [
   ...agents.map((a) => `agents/${a}.md`),
   ...names("src/prompts").map((p) => `src/prompts/${p}.md`),
   "skills/gtm-mode/worker.md", "skills/gtm-mode/models.md",
+  ...copyPlaybooks.map((p) => `skills/copy-mode/playbooks/${p}.md`), ...["principles", "request", "proposal", "book"].map((p) => `skills/copy-mode/${p}.md`),
+  ...names("copy/kernel/contracts").map((c) => `copy/kernel/contracts/${c}.md`),
 ];
 const section = (text: string, from: string, to: string): string => text.slice(text.indexOf(from), text.indexOf(to));
 const codeNames = (text: string): string[] => [...text.matchAll(/`([a-z][a-z-]+)`/gu)].map((m) => m[1]!);
 
 test("the suite has the approved number of parts", () => {
-  assert.equal(skills.length, 29);
-  assert.equal(playbooks.length, 19);
-  assert.equal(principles.length, 27);
+  assert.equal(skills.length, 38);
+  assert.equal(playbooks.length, 20);
+  assert.equal(copyPlaybooks.length, 12);
+  assert.equal(principles.length, 29);
 });
 
 test("the router lists every playbook and principle once, and nothing that does not exist", () => {
   const table = [...section(router, "## Playbooks", "## Always").matchAll(/\| `([a-z-]+)` \|/gu)].map((m) => m[1]!).sort();
   assert.deepEqual(table, playbooks);
   assert.deepEqual(codeNames(section(router, "## Principles", "## Workers")).sort(), principles);
+});
+
+test("the copy router lists every playbook of its own, and its principles are the shared ones", () => {
+  assert.deepEqual([...copyRouter.matchAll(/\| `([a-z-]+)` \|/gu)].map((m) => m[1]!).sort(), copyPlaybooks);
+  assert.deepEqual([...read("skills/copy-mode/principles.md").matchAll(/^\| `([a-z-]+)` \|/gmu)].map((m) => m[1]!).sort(), principles);
+});
+
+test("the copy router and its skills are short, because each one is read in every job", () => {
+  const words = (path: string): number => read(path).replace(/^---[\s\S]*?\n---\n|<!--[\s\S]*?-->/gu, "").split(/\s+/u).filter(Boolean).length;
+  assert.ok(words("skills/copy-mode/SKILL.md") <= 300, `${words("skills/copy-mode/SKILL.md")} words`);
+  for (const skill of ["acceptance-first", "copy-interrogate", "draft-arena", "hook-swarm", "learn-from-edits", "message-architecture", "slop-edit", "style-rules", "voice-capture"]) {
+    assert.ok(words(`skills/${skill}/SKILL.md`) <= 150, `${skill}: ${words(`skills/${skill}/SKILL.md`)} words`);
+  }
 });
 
 test("every skill has a name that matches its folder and a description that says when to use it", () => {
@@ -48,9 +67,9 @@ test("every skill has a name that matches its folder and a description that says
   }
 });
 
-test("only the router starts by itself. Every other skill waits for the router or a person", () => {
+test("only the two routers start by themselves. Every other skill waits for the router or a person", () => {
   const auto = skills.filter((s) => !read(`skills/${s}/SKILL.md`).includes("disable-model-invocation: true"));
-  assert.deepEqual(auto, ["gtm-mode"]);
+  assert.deepEqual(auto, ["copy-mode", "gtm-mode"]);
 });
 
 test("each layer has a skill that names all of its fields", () => {
@@ -62,7 +81,7 @@ test("each layer has a skill that names all of its fields", () => {
 });
 
 test("a part named with 'the X skill' or 'run X' exists", () => {
-  const known = new Set([...skills, ...playbooks, ...principles, ...agents]);
+  const known = new Set([...skills, ...playbooks, ...copyPlaybooks, ...principles, ...agents]);
   for (const path of texts) {
     for (const m of read(path).matchAll(/(?:[Rr]un|[Uu]se|with|through|to) (?:the )?`([a-z]+(?:-[a-z]+)+)`/gu)) {
       if (m[1] !== "ssh-agent" && m[1] !== "ssh-keygen") assert.ok(known.has(m[1]!), `${path} names ${m[1]}, which does not exist`);
@@ -86,6 +105,7 @@ test("every gtm tool and command that a text names exists", async () => {
   for (const path of texts) {
     for (const [name] of read(path).matchAll(/\bgtm_[a-z]+/gu)) assert.ok(known.includes(name), `${path} names ${name}`);
     for (const [, name] of read(path).matchAll(/`gtm ([a-z-]+)/gu)) assert.ok(commands.includes(`\n  ${name}`), `${path} names gtm ${name}`);
+    for (const [, name] of read(path).matchAll(/`copy ([a-z-]+)/gu)) assert.ok(name === "help" || Object.hasOwn(COMMANDS, name!), `${path} names copy ${name}`);
   }
 });
 
@@ -96,6 +116,14 @@ test("the guide names every part", async () => {
   assert.ok(commands.length > 10);
   const parts = [...skills, ...playbooks, ...principles, ...agents, ...Object.keys(tools(nowhere)), ...commands, ...readdirSync(join(ROOT, "src")).filter((f) => f.endsWith(".ts"))];
   assert.deepEqual(parts.filter((part) => !new RegExp(`\`${part}[ \`]`, "u").test(guide)), []);
+});
+
+test("the page about copy names every playbook, skill, command, kind of text and folder of the engine", async () => {
+  const page = read("docs/copy-engine.md");
+  const own = readdirSync(join(ROOT, "copy"), { withFileTypes: true }).map((item) => (item.isDirectory() ? `copy/${item.name}/` : `copy/${item.name}`));
+  const parts = [...copyPlaybooks, ...Object.keys(COMMANDS), ...names("copy/styles").filter((s) => s.endsWith(".json")).map((s) => basename(s, ".json")), ...own];
+  assert.deepEqual(parts.filter((part) => !new RegExp(`\`${part}[ \`]`, "u").test(page)), []);
+  assert.match(await runCopy(["help"]), /^Commands:/u);
 });
 
 const pages = ["README.md", "CONTRIBUTING.md", "SECURITY.md", "NOTICE.md", ...names("docs").filter((d) => d !== "pictures").map((d) => `docs/${d}.md`)];

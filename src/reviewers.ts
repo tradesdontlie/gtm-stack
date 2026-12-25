@@ -11,15 +11,19 @@ export type ReviewerConfig = {
   command: string[];
   /** Setup files the program reads from its working folder, which is otherwise empty. */
   files?: Record<string, string>;
+  /** The level for a re-check that reads one small change. In evals/pass.ts, low found 9 of 9 planted faults in about 13 seconds each (2026-12-24). */
+  quick?: string;
 };
 
 /** The reviewer could not be asked or said nothing, so another one may be asked instead. An answer in the wrong form is not this. */
 export class NoAnswer extends Error {}
+/** Its program never ran, so nothing was paid and asking again changes nothing. */
+export class CannotStart extends NoAnswer {}
 
 /** Replaces each program's own system prompt, which describes tools and this computer. */
 const ROLE = "You review the text you are given and answer in the format it asks for. You have no tools.";
 
-const CLAUDE_SETTINGS = {
+export const CLAUDE_SETTINGS = {
   env: {
     // Without this, a page that contains `@C:/some/file` makes `claude` paste that file into the prompt, even with no tools.
     CLAUDE_CODE_DISABLE_ATTACHMENTS: "1",
@@ -56,6 +60,7 @@ export const REVIEWERS = {
   gemini: {
     family: "gemini",
     model: AGY_MODEL,
+    quick: "low",
     // Without `-p`, `agy` takes the prompt from stdin and prints the answer.
     // Plan mode is left out on purpose. It adds a request for a written plan to the prompt and takes no tool away.
     command: [
@@ -92,7 +97,8 @@ function stop(child: ChildProcess): void {
   else child.kill("SIGKILL");
 }
 
-function run([program = "", ...args]: readonly string[], cwd: string, prompt: string, timeoutMs: number): Promise<string> {
+/** Runs a program with the prompt on stdin and returns what it prints. `who` names it in a message. */
+export function run([program = "", ...args]: readonly string[], cwd: string, prompt: string, timeoutMs: number, who = "reviewer"): Promise<string> {
   return new Promise((done, failed) => {
     const child = spawn(program, args, { cwd, windowsHide: true });
     let answer = "";
@@ -104,16 +110,16 @@ function run([program = "", ...args]: readonly string[], cwd: string, prompt: st
     child.stdin.end(prompt);
     const timer = setTimeout(() => {
       stop(child);
-      failed(new NoAnswer(`The reviewer "${program}" gave no answer within ${Math.round(timeoutMs / 1000)} seconds.`));
+      failed(new NoAnswer(`The ${who} "${program}" gave no answer within ${Math.round(timeoutMs / 1000)} seconds.`));
     }, timeoutMs);
     child.on("error", (error: NodeJS.ErrnoException) => {
       clearTimeout(timer);
-      failed(new NoAnswer(error.code === "ENOENT" ? `The reviewer program "${program}" is not installed, or is not on the PATH.` : `The reviewer "${program}" could not start: ${error.message}`));
+      failed(new CannotStart(error.code === "ENOENT" ? `The ${who} program "${program}" is not installed, or is not on the PATH.` : `The ${who} "${program}" could not start: ${error.message}`));
     });
     child.on("close", (code) => {
       clearTimeout(timer);
       if (code === 0) done(answer);
-      else failed(new NoAnswer(`The reviewer "${program}" stopped with code ${code}. It said: ${(errors.trim() || answer.trim()).slice(-300) || "nothing"}`));
+      else failed(new NoAnswer(`The ${who} "${program}" stopped with code ${code}. It said: ${(errors.trim() || answer.trim()).slice(-300) || "nothing"}`));
     });
   });
 }

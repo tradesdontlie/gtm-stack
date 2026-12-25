@@ -29,9 +29,15 @@ Pick the one where the promise is provable today, the buyer already pays for the
 - **Guarantee** you would be willing to honor for everyone who asks. Read the terms as an unhappy buyer would.
 - Deadlines and scarcity must be true. A price rise with a date is fine when the price will really rise.
 
-Then list what only the owner can decide, and propose **one** answer for each with `gtm_terms`, with the reason: the price with its currency, how often and when the first payment falls, tax, refunds, how to cancel and what happens to the buyer's data then, what existing users pay, and the day it starts. Leave out what does not apply. The owner reads each one in the brief and settles it by signing.
+Then go through what a buyer has to know before paying: the price with its currency, how often and when the first payment falls, tax, refunds, how to cancel and what happens to their data then, what existing users pay, and the day it starts. For each one that applies, take the first that fits:
 
-Check what must exist before the first buyer pays, and whether you saw it: a checkout that takes the payment, terms of service, a privacy notice, the renewal and how to cancel shown before payment, and a product name that nobody else has registered. What you did not see goes into `gtm_terms` as well, as something the owner makes true, and into the objection of the brief. You are not a lawyer, so say which of these needs one.
+1. The owner has published it or handed it over. It is a fact, so save it with the `claims` skill.
+2. A text will promise it and nobody has decided it. Propose **one** answer with `gtm_terms`, with the reason. What belongs to one promise is one decision, so the price, its currency and its rhythm stand together. The owner settles it by signing.
+3. No text promises it. It is no decision. If the plan rests on it, it becomes an assumption with the day it is checked.
+
+The owner has to read every decision, so propose only what the texts need.
+
+Check what must exist before the first buyer pays, and whether you saw it: a checkout that takes the payment, terms of service, a privacy notice, the renewal and how to cancel shown before payment, and a product name that nobody else has registered. What you did not see goes into the plan by day as a step before the first sale, and into the objection of the brief. You are not a lawyer, so say which of these needs one.
 
 Save both layers with `gtm_layer`.
 

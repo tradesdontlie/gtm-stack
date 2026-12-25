@@ -25,7 +25,7 @@ const CURRENCIES: Record<string, string> = {
   C$: "CAD", CA$: "CAD", CAD: "CAD", A$: "AUD", AU$: "AUD", AUD: "AUD", CHF: "CHF",
 };
 const currency = (text: string): string => CURRENCIES[text.trim().toUpperCase()] ?? text.trim();
-const CURRENCY_CODE = "USD|EUR|GBP|JPY|INR|CAD|AUD|CHF";
+const CURRENCY_CODE = "USD|EUR|GBP|JPY|INR|CAD|AUD|CHF|NZD|SGD|HKD|MXN|CNY|BRL|ZAR|SEK|NOK|DKK|PLN|KRW";
 const CURRENCY_WORD = `${CURRENCY_CODE}|dollars?|euros?|yen`;
 const NOT_IN_WORD = String.raw`(?![\p{L}\p{N}])`;
 
@@ -134,7 +134,7 @@ const PARTS = "plan|step|stage|phase|part|chapter|section|lesson|module|level|ti
 const PART_NUMBER = String.raw`\s\d{1,3}(?:\.\d+)*(?!\d|,\d{3}|${QUANTITY})`;
 const NOT_COUNTS: readonly RegExp[] = [
   // `B2B`, `MP3` and `v1.0` are names. `USD19` and `x3` are numbers.
-  /(?<![\p{L}\p{N}])(?!(?:usd|eur|gbp|x)\d)\p{L}+\d[\p{L}\d]*(?:\.\d+)*/giu,
+  new RegExp(String.raw`(?<![\p{L}\p{N}])(?!(?:${CURRENCY_CODE}|x)\d)\p{L}+\d[\p{L}\d]*(?:\.\d+)*`, "giu"),
   // `Plan 2` is a name. `At this stage 12 studios` is not.
   new RegExp(String.raw`(?<!\p{L})(?<!\b(?:this|that|the|each|every|a|an|our|your|any|one|per|no)\s)(?:${PARTS})${PART_NUMBER}`, "giu"),
   new RegExp(String.raw`(?<!\p{L})(?:${PARTS.replace(/\b\p{Ll}/gu, (letter) => letter.toUpperCase())})${PART_NUMBER}`, "gu"),
