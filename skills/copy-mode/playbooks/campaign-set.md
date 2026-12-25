@@ -5,12 +5,12 @@
 1. Write the message in one sentence, and list the texts: channel, moment, job of each one. Each text has its own action. Cut the ones that repeat another.
 2. Write one request for each, as in `../request.md`. They share the same facts with the same IDs.
 3. `copy run a.json b.json c.json`. It refuses facts that contradict one another, and takes all of them to the desk side by side.
-4. Give the `desk` command that it prints. This is the end of the run.
+4. Open the `desk` command that it prints, or give it to them. This is the end of the run.
 5. When all are chosen, follow `message-match` across them.
 
 ## In a launch
 
-For the playbook `launch-records`. The owner asked once and signs the whole package once, so no text waits on the desk. This comes in place of steps 4 and 5:
+For the playbook `launch-records`. The owner asked once and approves the whole package once, so no text waits on the desk. This comes in place of steps 4 and 5:
 
 1. `copy marked <job>` for each text. It writes the version that the program ranked first, with its evidence after each sentence, and names the others.
 2. Read all the texts across, as in `message-match`. They state one offer in the same words.

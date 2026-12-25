@@ -46,7 +46,7 @@ Totals: 22 playbooks become 12, plus 3 that gtm-stack provides. 36 skills other 
 | --- | --- | --- | --- |
 | poteto-mode | `copy-mode` | Adapt | Classifies the request, picks one playbook, loads only what it needs. |
 | architect | `message-architecture` | Adapt | Reader, promise, proof order and action are settled before any sentence is written. At least two structures are compared. |
-| arena | `draft-arena` | Adapt | Competing drafts in separate contexts. pstack's judge picks a winner and grafts in the best of the rest. Here a judge only puts what passed in order. You take one, and nothing is grafted. |
+| arena | `draft-arena` | Adapt | Competing drafts in separate contexts. pstack's judge picks a winner and grafts in the best of the rest. Here a judge puts what passed in order. You take one, or you let the judge's first one stand, and nothing is grafted. |
 | swarm | `hook-swarm` | Adapt | Parallel headlines and hooks. One owner removes duplicates. |
 | interrogate | `copy-interrogate` | Adapt | Skeptical buyer covers relevance and clarity. Competitor covers distinctiveness. Fact-checker covers veracity. Two calls hold the three views, one for meaning and one for wording. A cold reader gets no brief. **Protected.** |
 | tdd | `acceptance-first` | Adapt | Criteria are locked before drafting and must fail on a deliberately weak text. |
@@ -121,7 +121,7 @@ Totals: 22 playbooks become 12, plus 3 that gtm-stack provides. 36 skills other 
 | Test Behavior, Not Implementation | Test what a reader understands and does. |
 | Explain the Number | A higher click rate may come from a different audience. Rule that out first. |
 | Guard the Context Window | Each role gets only its own material. This is also what keeps the halves apart. |
-| Never Block on the Human | Applies to drafting and review. Never to choosing or approving. |
+| Never Block on the Human | Applies to drafting and review, and to choosing when the person asked for `--pick`. |
 | Encode Lessons in Structure | A repeated edit becomes a proposed entry with a test. |
 
 Inherited from `gtm-stack`: **Humans Authorize Outward Action**, **Never Invent Evidence**, **The Judged Never Edits the Judge**.

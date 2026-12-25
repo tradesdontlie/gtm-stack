@@ -6,6 +6,7 @@ import { check, type Schema } from "../../src/schema.ts";
 import { advance, type Engine } from "../engine.ts";
 import { chosenIn, type Event } from "../kernel/job.ts";
 import { openJob, record } from "../kernel/store.ts";
+import { markPosted, pickBest } from "../playbooks/approve.ts";
 import { hear } from "../playbooks/hear.ts";
 import { deskOf, itemOf } from "./queue.ts";
 
@@ -24,18 +25,12 @@ const ASKS = {
   reject: { type: "object", additionalProperties: false, required: ["job", "why", "seconds"], properties: { job: LINE, why: LINE, seconds: SECONDS } },
   posted: { type: "object", additionalProperties: false, required: ["job", "where"], properties: { job: LINE, where: LINE } },
   hear: { type: "object", additionalProperties: false, required: ["voice", "marked"], properties: { voice: LINE, marked: { type: "array", items: { type: "integer" } } } },
-  sign: { type: "object", additionalProperties: false, required: ["jobs"], properties: { jobs: { type: "array", minItems: 1, items: LINE } } },
+  pick: { type: "object", additionalProperties: false },
   close: { type: "object", additionalProperties: false },
 } satisfies Record<string, Schema>;
-type Asked = { job: string; draft: string; text: string; quote: string; reason: string; why: string; where: string; voice: string; seconds: number; seen?: number; marked: number[]; jobs: string[] };
+type Asked = { job: string; draft: string; text: string; quote: string; reason: string; why: string; where: string; voice: string; seconds: number; seen?: number; marked: number[] };
 
 export type Served = { address: string; close: () => Promise<void>; closed: Promise<void> };
-type Setting = {
-  /** Why nothing can be signed now. The owner can choose all the same. */
-  problem?: string;
-  /** Signs these jobs at the owner's terminal and says what happened. */
-  sign: (jobs: string[]) => Promise<string>;
-};
 
 const MOST_BYTES = 200_000;
 async function bodyOf(request: IncomingMessage): Promise<unknown> {
@@ -48,7 +43,7 @@ async function bodyOf(request: IncomingMessage): Promise<unknown> {
   return JSON.parse(Buffer.concat(parts).toString("utf8"));
 }
 
-export async function serveDesk(engine: Engine, { problem, sign }: Setting): Promise<Served> {
+export async function serveDesk(engine: Engine): Promise<Served> {
   const { host } = engine;
   // The key opens the page once. After that a cookie does, which no other site can send and no script can read.
   let key: string | null = randomBytes(24).toString("base64url");
@@ -67,7 +62,7 @@ export async function serveDesk(engine: Engine, { problem, sign }: Setting): Pro
   const add = (id: string, ...events: [Event, ...Event[]]): void => void record(host, id, ...events);
   const item = (id: string) => itemOf(engine, openJob(host, id).job);
   const state = () => {
-    const desk = deskOf(engine, problem);
+    const desk = deskOf(engine);
     // An edit whose check was interrupted, by a full stop of the program or by a model that gave no answer, is taken up again.
     // A text that the owner took is also checked again when the brief, a voice or a check has changed since.
     const items = desk.items.map((each) => {
@@ -118,12 +113,10 @@ export async function serveDesk(engine: Engine, { problem, sign }: Setting): Pro
       add(job, { kind: "rejected", why, seconds });
       return {};
     },
-    posted: ({ job, where }) => (add(job, { kind: "posted", where }), {}),
+    posted: ({ job, where }) => (markPosted(engine, job, where), {}),
     hear: ({ voice, marked }) => hear(engine, voice, marked),
-    sign: async ({ jobs }) => {
-      if (problem) throw new Error(problem);
-      return { said: await sign(jobs) };
-    },
+    // What nobody has decided gets the reviewer's first version. A stale one is checked again when the page asks for the desk.
+    pick: () => ({ picked: deskOf(engine).items.filter(({ job }) => pickBest(engine, job)).length }),
     close: () => (setTimeout(() => void close(), 100), {}),
   };
 

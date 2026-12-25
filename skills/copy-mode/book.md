@@ -22,7 +22,7 @@ The book holds what stays the same from text to text. Write it once and keep its
 
 - `product`, `what`, `facts`, `language`, `rivals`, `voice`, `second`, `sender` and `practice` mean the same as in `request.md`.
 - `places`: where a text can go. Each one has its channel, its reader, what they know and one action. `style`, `voice`, `footer` and `note` are optional.
-- With `sender` the texts are signed by that name, and with a `link` in the action they hold the real link. Without them, an email has places such as `[trial link]` that the person fills in.
+- With `sender` the texts carry that name at the end, and with a `link` in the action they hold the real link. Without them, an email has places such as `[trial link]` that the person fills in.
 - A fact that says what the product does **not** do is worth its line. It keeps the engine from answering people whom you cannot help.
 
 Signals are what people wrote:

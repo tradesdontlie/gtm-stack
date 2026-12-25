@@ -7,7 +7,7 @@ The rules are in `../gtm-mode/principles/`. This is what each one means when the
 | `never-invent-evidence` | An invented Maria is an invented testimonial. |
 | `truth-outranks-voice` | No voice, however bold, excuses a claim without evidence. |
 | `stop-before-it-flattens` | Two rounds of repair, then a person. |
-| `humans-authorize-outward-action` | The person chooses, edits and signs. |
+| `humans-authorize-outward-action` | The person approves each text, or lets the reviewer pick. Only a person posts. |
 | `the-judged-never-edits-the-judge` | No agent changes a gate, the linter, the reviewers' list or the test sets. |
 | `laziness-protocol` | The shortest copy that wins the action. |
 | `foundational-thinking` | Settle reader, promise and proof before sentences. |
@@ -31,7 +31,7 @@ The rules are in `../gtm-mode/principles/`. This is what each one means when the
 | `test-behavior-not-implementation` | Test what a reader understands and does. |
 | `explain-the-number` | A higher click rate may come from another audience. |
 | `guard-the-context-window` | Each role gets only its own material. |
-| `never-block-on-the-human` | Draft and review without asking. Choosing and approving always wait. |
+| `never-block-on-the-human` | Draft and review without asking. Choosing waits, unless the person asked for `--pick`. |
 | `encode-lessons-in-structure` | An edit that comes back becomes a proposed entry with a test. |
 
 <!-- Readings adapted from pstack principles, MIT, Copyright (c) 2026 Lauren Tan. -->

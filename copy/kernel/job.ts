@@ -63,7 +63,7 @@ export type Request = {
   current?: string;
   /** The new text may say less than the current one, and the owner hears what it left out. */
   shorten?: true;
-  /** Made-up facts. Such a job can never be approved. */
+  /** Made-up facts. Such a text is never posted. */
   practice?: true;
 };
 
@@ -81,7 +81,7 @@ export type Verdict = {
 };
 
 /** A `spare` draft failed a gate, and enough others did not, so nobody repairs it. */
-export type DraftState = "in review" | "revising" | "ready" | "escalated" | "spare" | "chosen" | "approved";
+export type DraftState = "in review" | "revising" | "ready" | "escalated" | "spare" | "chosen";
 export type Draft = {
   id: string;
   /** Place of its angle in the plan. */
@@ -93,7 +93,7 @@ export type Draft = {
   state: DraftState;
 };
 
-/** The drafts that passed, best first, and how many earlier choices of the owner the ranker had read. It only orders them. The owner takes one. */
+/** The drafts that passed, best first, and how many earlier choices of the owner the ranker had read. The owner takes one, or lets the first one stand. */
 export type Ranking = { order: string[]; learned: number };
 export type Job = {
   id: string;
@@ -111,8 +111,8 @@ export type Job = {
   seconds: number;
   /** So many versions the owner had in view when they took one. */
   seen?: number;
-  /** The sitting whose signature covers the text. */
-  sitting?: string;
+  /** The reviewer's first version was taken, and the owner has not looked at it. */
+  picker?: "judge";
   /** Where the text went, once the owner has said so. */
   posted?: string;
 };
@@ -126,13 +126,12 @@ export type Event =
   | { kind: "revised"; draft: string; text: string }
   | { kind: "set aside"; drafts: string[] }
   | { kind: "ranked"; order: string[]; learned: number }
-  | { kind: "chosen"; draft: string; seconds?: number; seen?: number }
+  | { kind: "chosen"; draft: string; seconds?: number; seen?: number; by?: "judge" }
   | { kind: "edited"; draft: string; text: string; seconds?: number }
   | { kind: "check again"; draft: string }
   | { kind: "looked"; seconds: number }
   | { kind: "vouched"; reasons: Record<string, string> }
-  | { kind: "approved"; draft: string; basis: Digest; sitting: string; fingerprint: string }
-  | { kind: "posted"; where: string }
+  | { kind: "posted"; where: string; basis: Digest }
   | { kind: "rejected"; why: string; seconds?: number };
 
 export const MOST_ROUNDS = 2;
@@ -141,18 +140,18 @@ export const DRAFTS = 6;
 /** So many versions the owner sees first. */
 export const SHOWN = 3;
 
-export type Stage = "requested" | "planned" | "working" | "yours" | "approved" | "rejected";
+export type Stage = "requested" | "planned" | "working" | "yours" | "posted" | "rejected";
 const NEXT: Record<Stage, string> = {
   requested: "It has no plan yet, so start it again.", planned: "It waits for go.", working: "Its drafts are not finished, so run go again.",
-  yours: "It waits on the owner's desk.", approved: "It is closed.", rejected: "It is closed.",
+  yours: "It waits on the owner's desk.", posted: "It is closed.", rejected: "It is closed.",
 };
 
 /** Where the job stands. It follows from the drafts, so the two can never disagree. */
 export function stage(job: Job): Stage {
   if (job.rejected !== undefined) return "rejected";
+  if (job.posted !== undefined) return "posted";
   if (!job.plan) return "requested";
   if (!job.picks) return "planned";
-  if (job.drafts.some(({ state }) => state === "approved")) return "approved";
   return isSettled(job) && job.ranking ? "yours" : "working";
 }
 /** Every draft is written, and none waits for a reviewer or a writer. */
@@ -169,7 +168,7 @@ export const isTruth = (finding: Finding): boolean => finding.gate === "veracity
 const isCopied = ({ gate, severity, from }: Finding): boolean => gate === "distinctiveness" && severity === "blocker" && from === "program";
 /** A reviewer's doubt, or a figure that code finds in no fact. The owner may know why it is true. What else code proves stays wrong. */
 const isArguable = ({ from, sum }: Finding): boolean => from !== "program" || sum !== undefined;
-/** Why the text cannot be approved as it is. A doubt gives way to a written reason, and a proof does not. */
+/** Why the text cannot be posted as it is. A doubt gives way to a written reason, and a proof does not. */
 export const bars = (verdict: Verdict, accepted: Record<string, string>): Finding[] =>
   verdict.findings.filter((finding) => isCopied(finding) || (isTruth(finding) && !(isArguable(finding) && accepted[finding.quote]?.trim())));
 
@@ -202,12 +201,12 @@ export function surplus({ drafts }: Job): string[] {
 /** What the owner gets to see, best first: every draft that passed, or the one with the least wrong when none did. */
 export function versions(job: Job): Draft[] {
   const passed = (job.ranking?.order ?? []).map((id) => draftOf(job, id));
-  const failed = job.drafts.filter(({ state, id }) => (state === "escalated" || state === "chosen" || state === "approved" || (state === "in review" && job.ranking !== undefined)) && !passed.some((draft) => draft.id === id));
+  const failed = job.drafts.filter(({ state, id }) => (state === "escalated" || state === "chosen" || (state === "in review" && job.ranking !== undefined)) && !passed.some((draft) => draft.id === id));
   return passed.length ? passed : failed.sort((a, b) => Number(b.state !== "escalated") - Number(a.state !== "escalated") || seriousIn(a) - seriousIn(b)).slice(0, 1);
 }
 /** Nobody holds on to a draft that the owner took before and does not take now. */
 const givenBack = (draft: Draft): Draft => (draft.state === "chosen" ? { ...draft, state: seriousIn(draft) ? "escalated" : "ready" } : draft);
-export const chosenIn = (job: Job): Draft | undefined => job.drafts.find(({ state }) => state === "chosen" || state === "approved");
+export const chosenIn = (job: Job): Draft | undefined => job.drafts.find(({ state }) => state === "chosen");
 
 /** The one place where a job changes. A step that is not allowed throws, so no record can hold it. */
 export function apply(job: Job | null, event: Event): Job {
@@ -267,14 +266,18 @@ export function apply(job: Job | null, event: Event): Job {
     }
     case "chosen": {
       at("yours");
+      if (event.by) must(!chosenIn(job) && job.ranking!.order[0] === event.draft, "The reviewer takes only its own first version, and only when nobody has taken one.");
       // Whoever takes another version gives the first one back.
-      const given = { ...job, drafts: job.drafts.map(givenBack) };
+      const { picker: _, ...rest } = job;
+      const given = { ...rest, ...(event.by && { picker: event.by }), drafts: job.drafts.map(givenBack) };
       must(["ready", "escalated"].includes(draftOf(given, event.draft).state), `"chosen" is not possible for draft ${event.draft}, which is ${draftOf(given, event.draft).state}.`);
       return { ...given, ...spent(event), ...(event.seen !== undefined && { seen: event.seen }), drafts: given.drafts.map((draft) => (draft.id === event.draft ? { ...draft, state: "chosen" } : draft)) };
     }
-    case "edited":
+    case "edited": {
       at("yours");
-      return { ...change(event.draft, ["chosen"], (draft) => ({ texts: [...draft.texts, event.text], byOwner: true, state: "in review" })), ...spent(event) };
+      const { picker: _, ...changed } = change(event.draft, ["chosen"], (draft) => ({ texts: [...draft.texts, event.text], byOwner: true, state: "in review" }));
+      return { ...changed, ...spent(event) };
+    }
     case "check again":
       at("yours");
       return change(event.draft, ["chosen"], () => ({ state: "in review" }));
@@ -284,22 +287,20 @@ export function apply(job: Job | null, event: Event): Job {
     case "vouched":
       at("yours");
       return { ...job, accepted: { ...job.accepted, ...event.reasons } };
-    case "approved": {
+    case "posted": {
       at("yours");
-      must(!job.request.practice, "This is a practice job with made-up facts, so nobody can approve it.");
-      const verdict = draftOf(job, event.draft).verdicts.at(-1);
-      must(verdict?.basis === event.basis, "The text, the brief, the facts, the voice or a check changed after the review. Review it again.");
-      const left = bars(verdict!, job.accepted ?? {});
+      must(!job.request.practice, "This is a practice job with made-up facts, so it is never posted.");
+      const verdict = (chosenIn(job) ?? refuse("Nobody has taken a version yet.")).verdicts.at(-1)!;
+      must(verdict.basis === event.basis, "The text, the brief, the facts, the voice or a check changed after the review. Review it again.");
+      const left = bars(verdict, job.accepted ?? {});
       must(!left.length, `These statements have no proof: ${left.map(({ quote, defect }) => quote || defect).join("; ")}`);
-      return { ...change(event.draft, ["chosen"], () => ({ state: "approved" })), sitting: event.sitting };
-    }
-    case "posted":
-      at("approved");
-      must(job.posted === undefined, "The owner has posted this text already.");
       return { ...job, posted: event.where };
-    case "rejected":
-      must(now !== "approved" && now !== "rejected", `The job is ${now} already.`);
-      return { ...job, ...spent(event), drafts: job.drafts.map(givenBack), rejected: event.why };
+    }
+    case "rejected": {
+      must(now !== "posted" && now !== "rejected", `The job is ${now} already.`);
+      const { picker: _, ...rest } = job;
+      return { ...rest, ...spent(event), drafts: job.drafts.map(givenBack), rejected: event.why };
+    }
   }
 }
 

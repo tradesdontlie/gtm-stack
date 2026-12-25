@@ -1,23 +1,23 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { runCopy } from "../../copy/cli.ts";
 import { conflicts } from "../../copy/commands/jobs.ts";
-import { signSitting } from "../../copy/commands/owner.ts";
 import { fingerprint } from "../../copy/gates/words.ts";
 import { advance, type Engine } from "../../copy/engine.ts";
-import { draftOf, latest, stage } from "../../copy/kernel/job.ts";
+import { chosenIn, draftOf, latest, stage } from "../../copy/kernel/job.ts";
+import type { Outbox } from "../../copy/outbox.ts";
+import { choices, pace } from "../../copy/taste.ts";
 import { listJobs, openJob, record } from "../../copy/kernel/store.ts";
 import { diagnostic, generative } from "../../copy/lexicon/lexicon.ts";
-import { finish, prepare, whyNot, type Sitting } from "../../copy/playbooks/approve.ts";
+import { markPosted, pickBest, whyNot } from "../../copy/playbooks/approve.ts";
 import { compare, PAIRS, savePairs } from "../../copy/playbooks/compare.ts";
 import { diagnose, diagnosisText } from "../../copy/playbooks/diagnose.ts";
 import { hooks, withoutTwins } from "../../copy/playbooks/hooks.ts";
 import { edits, idle, mistakesInPattern, proposalFolder, propose, use } from "../../copy/playbooks/learn.ts";
 import { exactMismatches, matchPlaces, mismatchText } from "../../copy/playbooks/match.ts";
 import { mine } from "../../copy/playbooks/mine.ts";
-import { ownerKey, signedLock } from "../support/workshop.ts";
 import { tempFolder } from "../support/temp.ts";
 import { ASK, bench, GOOD, run, type Said } from "./bench.ts";
 import { plan, request } from "./support.ts";
@@ -35,36 +35,41 @@ async function chosen(said: Said = {}, engine = bench(said, { voices: COMPLETE }
 }
 const why = ({ engine, id }: { engine: Engine; id: string }): string | null => whyNot(engine, openJob(engine.host, id).job);
 
-test("one signature approves exactly the texts of one sitting, and nothing else does", async () => {
-  const { engine, id } = await chosen();
-  const { id: other } = await chosen({}, engine, { note: "The second mail" });
-  const { file } = prepare(engine, [id, other]);
-  assert.throws(() => finish(engine, file), /trusted-signer file/u);
-  const { sign, fingerprint } = ownerKey(engine.host);
-  assert.throws(() => finish(engine, file), /not signed yet/u);
-  sign(file, "gtm-approval");
-  assert.throws(() => finish(engine, file), /signed for another purpose/u);
-  rmSync(`${file}.sig`);
-  sign(file, "gtm-copy");
-  const { texts } = JSON.parse(readFileSync(file, "utf8")) as Sitting;
-  assert.ok(texts.every(({ text, footer, notChosen, voiceConfirmed }) => text.startsWith("Subject: Thursday") && footer === REAL.footer && notChosen.length === 2 && !voiceConfirmed));
-  assert.deepEqual(finish(engine, file), { fingerprint, approved: [id, other], left: [] });
-  for (const each of [id, other]) assert.equal(stage(openJob(engine.host, each).job), "approved");
-  assert.deepEqual(finish(engine, file).approved, [], "a signature closes a job once");
-  writeFileSync(file, readFileSync(file, "utf8").replace("Thursday", "Friday"));
-  assert.throws(() => finish(engine, file), /changed after it was signed/u);
+test("the reviewer's pick is ready to paste, teaches nobody the owner's taste, and happens once", async () => {
+  const { engine } = bench({}, { voices: COMPLETE });
+  const { id } = await run(engine, REAL);
+  assert.equal(pickBest(engine, id), true);
+  assert.equal(pickBest(engine, id), false, "a decided text was picked again");
+  const { job } = openJob(engine.host, id);
+  assert.deepEqual([chosenIn(job)!.id, job.picker, whyNot(engine, job)], [job.ranking!.order[0], "judge", null]);
+  assert.deepEqual([choices([job], job.plan!.style), pace([job]).taken], [[], 0]);
+  record(engine.host, id, { kind: "edited", draft: job.ranking!.order[0]!, text: `${GOOD} It takes no card.` });
+  await advance(engine, id);
+  const mine = openJob(engine.host, id).job;
+  assert.deepEqual([mine.picker, pace([mine]).taken], [undefined, 1], "a text that the owner changed is the owner's");
+  markPosted(engine, id, "email");
+  assert.equal(stage(openJob(engine.host, id).job), "posted");
 });
 
-test("a text that changed after the signature was prepared stays on the desk, and the others are approved", async () => {
-  const { engine, id } = await chosen();
-  const { id: other } = await chosen({}, engine, { note: "The second mail" });
-  const { file } = prepare(engine, [id, other]);
-  ownerKey(engine.host).sign(file, "gtm-copy");
-  record(engine.host, id, { kind: "edited", draft: "d1", text: `${GOOD} It takes no card.` });
-  await advance(engine, id);
-  const { approved, left } = finish(engine, file);
-  assert.deepEqual([approved, left], [[other], [id]]);
-  assert.equal(stage(openJob(engine.host, id).job), "yours");
+test("nobody picks a version of a text that failed every gate", async () => {
+  const { engine } = bench({ draft: () => `${GOOD} It cuts errors by 90%.`, judge: () => "[]", fix: () => "[]" }, { voices: COMPLETE });
+  const { id } = await run(engine, REAL);
+  assert.equal(pickBest(engine, id), false);
+  assert.equal(chosenIn(openJob(engine.host, id).job), undefined);
+});
+
+test("agents can run the whole way without a person: the best version of every text is picked and listed", async () => {
+  const { engine } = bench({}, { voices: COMPLETE });
+  const at = { engineOf: () => engine, isTerminal: false };
+  const files = ["a", "b"].map((name) => join(tempFolder("requests"), `${name}.json`));
+  for (const [i, file] of files.entries()) writeFileSync(file, JSON.stringify({ ...REAL, note: `Mail ${i + 1}` }));
+  assert.match(await runCopy(["run", files[0]!, "--pick"], at), /The reviewer picked the best version of 1\./u);
+  assert.doesNotMatch(await runCopy(["run", files[1]!], at), /reviewer picked/u);
+  assert.match(await runCopy(["run", files[0]!], at), /decided before[\s\S]*The reviewer picked a version/u);
+  assert.match(await runCopy(["pick"], at), /best version of 1:/u);
+  assert.match(await runCopy(["pick"], at), /Nothing is left to pick/u);
+  const { ready, held } = JSON.parse(await runCopy(["outbox"], at)) as Outbox;
+  assert.deepEqual([ready.map(({ by }) => by), held], [["judge", "judge"], []]);
 });
 
 test("invented people and quotations cannot be argued away, and a figure or a reviewer's doubt needs a reason", async () => {
@@ -72,45 +77,34 @@ test("invented people and quotations cannot be argued away, and a figure or a re
   assert.match(why(certain)!, /repaired first:[\s\S]*Maria/u);
   record(certain.engine.host, certain.id, { kind: "vouched", reasons: Object.fromEntries(draftOf(openJob(certain.engine.host, certain.id).job, "d1").verdicts.at(-1)!.findings.map(({ quote }) => [quote, "Trust me."])) });
   assert.match(why(certain)!, /repaired first:[\s\S]*Maria/u, "a reason does not make an invented quotation true");
-  assert.throws(() => prepare(certain.engine, [certain.id]), /repaired first/u);
+  assert.throws(() => markPosted(certain.engine, certain.id, "email"), /repaired first/u);
   const figure = await chosen({ draft: () => `${GOOD} It cuts errors by 90%.`, judge: () => "[]", fix: () => "[]" });
   assert.match(why(figure)!, /needs a reason or a source: "90%"/u);
   const doubted = JSON.stringify(["T1", "T2", "T3"].map((text) => ({ text, gate: "veracity", quote: "splits the pooled tips", defect: "Says too much", severity: "major" })));
   const { engine, id } = await chosen({ review: (prompt) => (prompt.includes("- veracity:") ? doubted : "[]"), fix: () => "[]" });
   assert.match(why({ engine, id })!, /needs a reason or a source: "splits the pooled tips"/u);
-  assert.throws(() => prepare(engine, [id]), /needs a reason/u);
+  assert.throws(() => markPosted(engine, id, "email"), /needs a reason/u);
   record(engine.host, id, { kind: "vouched", reasons: { "splits the pooled tips": "It is fact F2." } });
   assert.equal(why({ engine, id }), null);
-  assert.deepEqual((JSON.parse(readFileSync(prepare(engine, [id]).file, "utf8")) as Sitting).texts[0]!.accepted, { "splits the pooled tips": "It is fact F2." });
 });
 
-test("a line copied from a sample bars the approval", async () => {
+test("a line copied from a sample keeps a text back", async () => {
   const line = "Close the kitchen and be home well before midnight.";
   const copied = await chosen({}, bench({ draft: () => `${GOOD} ${line}`, fix: () => "[]" }, { voices: new Map([["peer-note", voice({ samples: Array(5).fill({ excerpt: "Hi" }), prints: fingerprint([line]) })]]) }).engine);
   assert.match(why(copied)!, /repaired first:[\s\S]*Close the kitchen[\s\S]*sample of the voice/u);
 });
 
-test("the desk signs only with checks that the owner signed, and a signature that was not given changes nothing", async () => {
-  const { engine, id } = await chosen();
-  const key = ownerKey(engine.host);
-  const given = async (file: string, purpose: string, content: string): Promise<boolean> => (key.sign(file, purpose, content), true);
-  await assert.rejects(signSitting(engine, [id], given), /not the ones that you signed[\s\S]*cli\.ts" lock/u);
-  await signedLock(engine.host, key);
-  assert.match(await signSitting(engine, [id], async () => false), /Nothing was signed/u);
-  assert.equal(stage(openJob(engine.host, id).job), "yours");
-  assert.match(await signSitting(engine, [id], given), new RegExp(`Approved: 1 of 1\\. .*${key.fingerprint.replace(/[+/]/gu, "\\$&")}`, "u"));
-  assert.equal(stage(openJob(engine.host, id).job), "approved");
-});
-
-test("a changed voice makes the review worthless, and a practice job is never signed", async () => {
+test("a changed voice makes the review worthless until it is repeated, and a practice text is never posted", async () => {
   const { engine, id } = await chosen();
   const other = { ...engine, voices: new Map([["peer-note", voice({ version: "1.0.1", samples: Array(5).fill({ excerpt: "Hi" }) })]]) };
-  assert.throws(() => prepare(other, [id]), /changed after the review/u);
+  assert.throws(() => markPosted(other, id, "email"), /changed after the review/u);
+  const { id: second } = await run(engine, { ...REAL, note: "The second mail" });
+  await runCopy(["pick", second], { engineOf: () => other, isTerminal: false });
+  assert.equal(why({ engine: other, id: second }), null, "a pick with an old review was not checked again");
   const practice = bench().engine;
   const { id: played } = await run(practice);
   record(practice.host, played, { kind: "chosen", draft: "d1" });
-  assert.throws(() => prepare(practice, [played]), /practice job/u);
-  assert.throws(() => prepare(practice, []), /Nothing is chosen/u);
+  assert.throws(() => markPosted(practice, played, "email"), /practice job/u);
 });
 
 // --- Several texts --------------------------------------------------------------------------
@@ -130,7 +124,7 @@ test("several texts go to the desk in one command, and one that fails stops no o
   const text = await runCopy(["run", ...files], at);
   assert.match(text, /^2 of 3 texts are on the desk, with 12 versions that passed every gate\./u);
   assert.match(text, /did not finish\. The same command takes them up again:\n- tablepay-/u);
-  assert.match(text, /own terminal:\s+node .* desk --in/u);
+  assert.match(text, /one page\. Open it for them[^\n]*:\s+node .* desk --in/u);
   assert.deepEqual(listJobs(engine.host).map((id) => stage(openJob(engine.host, id).job)).sort(), ["requested", "yours", "yours"]);
   await assert.rejects(runCopy(["go", ...listJobs(engine.host), "--angles", "1,2,3"], at), /Angles belong to one job/u);
 });

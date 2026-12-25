@@ -24,7 +24,7 @@ type Setting = { engineOf?: (project: string) => Engine; isTerminal?: boolean; a
 export async function runCopy(args: readonly string[], { engineOf = (project) => ({ host: localHost(project) }), isTerminal = process.stdin.isTTY, ask = askAtTerminal }: Setting = {}): Promise<string> {
   const { positionals: [name = "help", ...rest], values } = parseArgs({
     args: [...args], allowPositionals: true,
-    options: { in: { type: "string" }, angles: { type: "string" }, data: { type: "string" }, voice: { type: "string" }, channel: { type: "string" }, from: { type: "string" }, most: { type: "string" } },
+    options: { in: { type: "string" }, angles: { type: "string" }, data: { type: "string" }, voice: { type: "string" }, channel: { type: "string" }, from: { type: "string" }, most: { type: "string" }, pick: { type: "boolean" } },
   });
   const command = Object.hasOwn(COMMANDS, name) ? COMMANDS[name]! : undefined;
   if (!command) return ["Commands:", ...Object.values(COMMANDS).map(({ usage, about, owner }) => `  ${usage}\n      ${about}${owner ? " For the owner, in their own terminal." : ""}`)].join("\n");

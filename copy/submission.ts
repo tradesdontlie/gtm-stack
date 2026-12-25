@@ -20,7 +20,7 @@ export function costOf(folder: string): Cost {
   };
 }
 
-/** What the owner reads before signing, written from the records and not by a model. */
+/** What the owner may read before they decide, written from the records and not by a model. */
 export function submission({ job, folder }: Opened): string {
   const { request, plan, picks, ranking, drafts } = job;
   if (!plan || !picks) throw new Error("There is nothing to submit yet.");
@@ -34,7 +34,7 @@ export function submission({ job, folder }: Opened): string {
   const madeUp = last?.findings.filter(({ sum }) => sum === MADE_UP) ?? [];
   return [
     `# Copy for ${request.product}, ${request.channel}`,
-    ...(request.practice ? ["**Practice job with made-up facts. It can never be approved.**"] : []),
+    ...(request.practice ? ["**Practice job with made-up facts. It is never posted.**"] : []),
     ...(chosen ? [`## The text\n\n${text}`, ...(request.footer ? [`Added by the sender:\n\n${request.footer}`] : [])] : ["No draft is chosen yet."]),
     ...(request.occasion ? [`## Why now\n\n${request.occasion.why}\n\n${request.occasion.text.split("\n").map((each) => `> ${each}`).join("\n")}\n\n${request.occasion.source}, ${request.occasion.date}`] : []),
     `## Why this text\n\n- Reader: ${plan.reader}\n- Promise: ${plan.promise}\n- Action: ${request.action.words.length ? request.action.do : "none"}\n- Voice: ${plan.voice}${plan.second ? `, with the attitude of ${plan.second}` : ""}. ${plan.why}${chosen ? `\n- Angle: ${angle(chosen)}` : ""}`,
@@ -46,7 +46,7 @@ export function submission({ job, folder }: Opened): string {
     `Facts and their sources:\n${request.facts.map(({ id, text, source }) => `- ${id}: ${text} (${source})`).join("\n")}`,
     `## Open findings\n\n${chosen ? open(chosen).map(line).join("\n") || "None." : drafts.map((draft) => `Draft ${draft.id}:\n${open(draft).map(line).join("\n") || "None."}`).join("\n\n")}`,
     `## Not chosen\n\n${[...drafts.filter((draft) => draft !== chosen).map((draft) => `- Draft ${draft.id}: ${angle(draft)}`), ...others.map(({ idea }) => `- Angle only: ${idea}`)].join("\n")}`,
-    `## Record\n\n- Angles picked by: ${picks.by === "owner" ? "the person, in the conversation" : "the judge"}${ranking ? `\n- Order of the versions: ${ranking.order.join(", ") || "none passed"}, after ${ranking.learned} earlier choices of the person` : ""}`
+    `## Record\n\n- Angles picked by: ${picks.by === "owner" ? "the person, in the conversation" : "the judge"}${chosen ? `\n- Version taken by: ${job.picker ? "the reviewer" : "the person"}` : ""}${ranking ? `\n- Order of the versions: ${ranking.order.join(", ") || "none passed"}, after ${ranking.learned} earlier choices of the person` : ""}`
       + `${last ? `\n- Reviewer: ${last.reviewer.model}${last.reviewer.weaker ? ", of the writer's own family, so this review is weaker" : ""}` : ""}\n- Revisions: ${drafts.map(({ id, rounds }) => `${id} ${rounds}`).join(", ")}\n- Model calls: ${calls}, $${usd.toFixed(2)} at list price${unpriced ? `, and ${unpriced} calls without a price` : ""}`,
   ].join("\n\n").concat("\n");
 }

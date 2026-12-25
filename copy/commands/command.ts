@@ -3,8 +3,8 @@ import { check, type Schema } from "../../src/schema.ts";
 import type { Engine } from "../engine.ts";
 import type { Finding } from "../kernel/job.ts";
 
-export type Options = { angles?: string; data?: string; voice?: string; channel?: string; from?: string; most?: string };
-/** `owner` marks what only a person at a terminal may do. */
+export type Options = { angles?: string; data?: string; voice?: string; channel?: string; from?: string; most?: string; pick?: boolean };
+/** `owner` marks what needs a person at a terminal, because it asks for their ear. */
 export type Command = { usage: string; about: string; owner?: true; run: (engine: Engine, args: string[], options: Options, ask: Ask) => Promise<string> | string };
 export type Ask = (question: string) => Promise<string>;
 

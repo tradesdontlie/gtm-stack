@@ -71,7 +71,7 @@ Use copy-mode. Fill my desk from the threads and mails in this folder.
 Use copy-mode. Write an email that gets the owners of pottery studios to start the free trial of Glaze Log.
 ```
 
-It asks once for facts with their sources and for your customers' own words. Then it works without you. A few minutes later the texts wait on your desk, a page in your own browser with up to three versions of each. You take one, change it or turn it down, and at the end you sign once for all of them. Nothing is posted: you copy the approved texts and post them yourself. [The copy engine](docs/copy-engine.md) explains the gates, the twenty voices and the commands, with worked examples in [`copy/examples/`](copy/examples).
+It asks once for facts with their sources and for your customers' own words. Then it works without you. A few minutes later the texts wait on your desk, a page in your own browser with up to three versions of each. You approve one, change it or turn it down, or you let the reviewer pick the best of each. Nothing is posted: you copy the approved texts and post them yourself. [The copy engine](docs/copy-engine.md) explains the gates, the twenty voices and the commands, with worked examples in [`copy/examples/`](copy/examples).
 
 ## Approve it
 

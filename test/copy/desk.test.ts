@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { request as ask } from "node:http";
 import { test } from "node:test";
 import type { Desk, Item } from "../../copy/desk/queue.ts";
@@ -8,8 +7,6 @@ import type { Engine } from "../../copy/engine.ts";
 import { chosenIn, draftOf, latest, stage } from "../../copy/kernel/job.ts";
 import { openJob, record } from "../../copy/kernel/store.ts";
 import { outbox } from "../../copy/outbox.ts";
-import { finish, prepare } from "../../copy/playbooks/approve.ts";
-import { ownerKey } from "../support/workshop.ts";
 import { ASK, bench, GOOD, run, type Said } from "./bench.ts";
 import { plan } from "./support.ts";
 import { voice } from "./voices.ts";
@@ -26,8 +23,8 @@ const send = (address: string, path: string, headers: Record<string, string> = {
 });
 
 type Visit = { served: Served; origin: string; cookie: string; get: (path: string) => Promise<Answer>; post: (name: string, body: object, more?: Record<string, string>) => Promise<Answer>; item: (id: string) => Promise<Item & { trouble?: string }> };
-async function visit(engine: Engine, setting: Partial<Parameters<typeof serveDesk>[1]> = {}): Promise<Visit> {
-  const served = await serveDesk(engine, { sign: async () => "Signed.", ...setting });
+async function visit(engine: Engine): Promise<Visit> {
+  const served = await serveDesk(engine);
   const { origin, pathname, search } = new URL(served.address);
   const entered = await send(served.address, pathname + search);
   assert.equal(entered.status, 303);
@@ -66,7 +63,7 @@ test("only the browser that opened the address once can use the desk, and no oth
     const take = { job: id, draft: "d1", seconds: 1 };
     assert.equal((await desk.post("take", take, { origin: "https://evil.example" })).status, 403);
     assert.equal((await desk.post("take", take, { "content-type": "text/plain" })).status, 403);
-    assert.equal((await desk.post("approve", take)).status, 404);
+    assert.equal((await desk.post("sign", take)).status, 404);
     assert.equal((await desk.post("take", { ...take, more: 1 })).status, 400);
     assert.equal(chosenIn(openJob(engine.host, id).job), undefined, "a request that was refused changed something");
     const page = await desk.get("/");
@@ -90,17 +87,14 @@ test("the page builds every text as text, and never as markup", async () => {
   }
 });
 
-test("the desk shows the versions in order with what each sentence rests on, and says why none can be signed", async () => {
+test("the desk shows the versions in order with what each sentence rests on", async () => {
   const { engine, id } = await waiting();
-  const desk = await visit(engine, { problem: "You have no key." });
+  const desk = await visit(engine);
   try {
-    const { items, problem } = (await desk.get("/desk")).body as Desk;
-    const [item] = items;
-    assert.equal(problem, "You have no key.");
+    const [item] = ((await desk.get("/desk")).body as Desk).items;
     assert.deepEqual(item!.versions.map(({ draft }) => draft), openJob(engine.host, id).job.ranking!.order);
     assert.ok(item!.versions[0]!.sentences.some(({ text, facts }) => /splits the pooled tips/u.test(text) && facts.includes("F2")));
     assert.equal(item!.voiceConfirmed, false);
-    assert.equal((await desk.post("sign", { jobs: [id] })).body.error, "You have no key.");
   } finally {
     await desk.served.close();
   }
@@ -285,44 +279,57 @@ test("a desk that closes waits for the text that is still being checked", async 
   assert.equal(stage(openJob(engine.host, id).job), "yours");
 });
 
-test("what the owner signed is ready to paste, and leaves the list once it is posted", async () => {
+test("one click approves: the text is ready to paste, and leaves the desk once it is posted", async () => {
   const { engine, id } = await waiting();
-  const { sign } = ownerKey(engine.host);
-  const desk = await visit(engine, { sign: async (jobs) => {
-    const { file, content } = prepare(engine, jobs);
-    sign(file, "gtm-copy", content);
-    return `Approved: ${finish(engine, file).approved.length}`;
-  } });
+  const desk = await visit(engine);
   try {
-    await desk.post("take", { job: id, draft: "d1", seconds: 1 });
-    assert.equal((await desk.post("posted", { job: id, where: "email" })).status, 400, "a text was posted before it was approved");
-    assert.equal((await desk.post("sign", { jobs: [id] })).body.said, "Approved: 1");
-    const [ready] = ((await desk.get("/desk")).body as Desk).ready;
-    assert.deepEqual(ready, { job: id, channel: "email", text: `${GOOD}\n\n${REAL.footer}` });
-    assert.deepEqual(outbox(engine.host), { ready: [ready], unsigned: [] });
-    await desk.post("posted", { job: id, where: "email" });
-    assert.deepEqual(outbox(engine.host), { ready: [], unsigned: [] });
+    assert.match((await desk.post("posted", { job: id, where: "email" })).body.error, /Choose a version first/u);
+    assert.deepEqual(outbox(engine), { ready: [], held: [] });
+    const { chosen, blocked, picked } = (await desk.post("take", { job: id, draft: "d1", seconds: 1 })).body as Item;
+    assert.deepEqual([chosen, blocked, picked], ["d1", undefined, false]);
+    assert.deepEqual(outbox(engine), { ready: [{ job: id, channel: "email", text: `${GOOD}\n\n${REAL.footer}`, by: "owner" }], held: [] });
+    assert.equal((await desk.post("posted", { job: id, where: "email" })).status, 200);
+    assert.deepEqual(outbox(engine), { ready: [], held: [] });
+    assert.equal(await desk.item(id), undefined);
+  } finally {
+    await desk.served.close();
+  }
+  assert.equal(stage(openJob(engine.host, id).job), "posted");
+});
+
+test("the reviewer picks the rest, leaves the owner's choice alone, and the owner can still take another version", async () => {
+  const { engine, id } = await waiting();
+  const { id: other } = await run(engine, { ...REAL, note: "The second mail" });
+  const desk = await visit(engine);
+  try {
+    await desk.post("take", { job: id, draft: "d2", seconds: 1 });
+    assert.equal((await desk.post("pick", {})).body.picked, 1);
+    const [mine, theirs] = [await desk.item(id), await desk.item(other)];
+    assert.deepEqual([mine.chosen, mine.picked, theirs.chosen, theirs.picked], ["d2", false, theirs.versions[0]!.draft, true]);
+    assert.deepEqual(outbox(engine).ready.map(({ job, by }) => [job, by]).sort(), [[id, "owner"], [other, "judge"]].sort());
+    const [, second] = theirs.versions;
+    const now = (await desk.post("take", { job: other, draft: second!.draft, seconds: 1 })).body as Item;
+    assert.deepEqual([now.chosen, now.picked], [second!.draft, false]);
   } finally {
     await desk.served.close();
   }
 });
 
-test("a text counts as ready only under a signature that holds, whatever its record says", async () => {
+test("a text with a claim that nothing proves is held back, whoever took it", async () => {
   const { engine, id } = await waiting();
-  const { sign } = ownerKey(engine.host);
-  record(engine.host, id, { kind: "chosen", draft: "d1" });
-  const { basis } = openJob(engine.host, id).job.drafts[0]!.verdicts.at(-1)!;
-  const { file, content } = prepare(engine, [id]);
-  record(engine.host, id, { kind: "approved", draft: "d1", basis, sitting: content, fingerprint: "SHA256:none" });
-  assert.deepEqual(outbox(engine.host), { ready: [], unsigned: [id] }, "a program wrote that the owner approved it");
-  sign(file, "gtm-copy", content);
-  assert.deepEqual(outbox(engine.host).ready.map(({ job }) => job), [id]);
-  const signed = readFileSync(file, "utf8");
-  writeFileSync(file, signed.replace("You check the list", "Nobody checks the list"));
-  assert.deepEqual(outbox(engine.host), { ready: [], unsigned: [id] }, "the words changed after the signature");
-  writeFileSync(file, signed);
-  rmSync(`${file}.sig`);
-  assert.deepEqual(outbox(engine.host), { ready: [], unsigned: [id] });
+  const desk = await visit(engine);
+  try {
+    await desk.post("edit", { job: id, draft: "d1", text: `${GOOD} It cuts errors by 90%.`, seconds: 1 });
+    await settled(desk, id);
+    const { ready, held } = outbox(engine);
+    assert.deepEqual([ready, held.map(({ job }) => job)], [[], [id]]);
+    assert.match(held[0]!.why, /needs a reason or a source: "90%"/u);
+    assert.match((await desk.post("posted", { job: id, where: "email" })).body.error, /needs a reason or a source/u);
+    await desk.post("vouch", { job: id, quote: "90%", reason: "Error log, October 2026." });
+    assert.equal(outbox(engine).ready.length, 1);
+  } finally {
+    await desk.served.close();
+  }
 });
 
 test("a job without a version that passed comes last, and an answer to a message first", async () => {
@@ -341,7 +348,7 @@ test("a job without a version that passed comes last, and an answer to a message
 
 test("a desk that nobody opened leaves no choice behind", async () => {
   const { engine, id } = await waiting();
-  const served = await serveDesk(engine, { sign: async () => "Signed." });
+  const served = await serveDesk(engine);
   await served.close();
   assert.equal(openJob(engine.host, id).entries.at(-1)!.event.kind, "ranked");
   record(engine.host, id, { kind: "chosen", draft: "d1" });

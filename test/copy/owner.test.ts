@@ -28,19 +28,19 @@ test("the submission shows the text, its evidence, the angles not used and the r
   record(engine.host, id, { kind: "chosen", draft: "d2" });
   const opened = openJob(engine.host, id);
   const text = submission(opened);
-  assert.match(text, /can never be approved/u);
+  assert.match(text, /It is never posted/u);
   assert.match(text, /splits the pooled tips\. \| F1, F2 \|/u);
   assert.match(text, /Angle only: Idea 5/u);
   assert.match(text, /took it to offer: a payroll app, for owners/u);
   assert.equal(costOf(opened.folder).calls, 11);
 });
 
-test("an agent cannot open the desk, adopt a voice or compare", async () => {
+test("an agent cannot adopt a voice or compare, because both ask for the ear of a person", async () => {
   const { engine, id } = await ready();
   for (const [name, { owner }] of Object.entries(COMMANDS)) {
     if (owner) await assert.rejects(runCopy([name, id, "d1"], { engineOf: () => engine, isTerminal: false }), /person at their own terminal/u);
   }
-  assert.deepEqual(Object.entries(COMMANDS).filter(([, { owner }]) => owner).map(([name]) => name), ["desk", "adopt", "compare"]);
+  assert.deepEqual(Object.entries(COMMANDS).filter(([, { owner }]) => owner).map(([name]) => name), ["adopt", "compare"]);
   assert.equal(chosenIn(openJob(engine.host, id).job), undefined);
 });
 
@@ -54,7 +54,7 @@ test("the commands take a request to the owner's desk", async () => {
   const id = /^Job (\S+)\. Show the person/u.exec(plan)![1]!;
   assert.match(plan, /2\. Idea 0 \(5%\)/u);
   assert.match(await run("status"), new RegExp(`${id}: planned`, "u"));
-  assert.match(await run("go", id, "--angles", "1,2,3"), /own terminal:\s+node .* desk --in/u);
+  assert.match(await run("go", id, "--angles", "1,2,3"), /Open it for them[^\n]*:\s+node .* desk --in/u);
   assert.match(readFileSync(await run("submission", id), "utf8"), /^# Copy for Tablepay, email/u);
   assert.match(await run(), /Commands:/u);
 });

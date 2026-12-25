@@ -21,11 +21,11 @@ This page explains how gtm-stack writes texts for customers: how you use it, wha
 
 ## 1. What you do, and what it does
 
-You do two things. Once, you set up a **book**: your facts with their sources, your customers' own words, and the places where your texts go. After that you visit your **desk**, one page in your browser where finished texts wait. For each one you take a version, change it or turn it down. At the end you sign once for all of them.
+You do two things. Once, you set up a **book**: your facts with their sources, your customers' own words, and the places where your texts go. After that you visit your **desk**, one page in your browser where finished texts wait. For each one you approve a version, change it or turn it down, and then you copy it. You can also let the reviewer pick the best version of each.
 
 Everything in between runs without you. You say, for example, "fill my desk from this week's threads and mails". Claude opens the skill `copy-mode`, which picks one playbook. From there a program runs the work. It builds every prompt, starts every model, checks every fact and keeps the record.
 
-<img src="pictures/copy.png" width="504" alt="Your book and what people wrote go to a scout, which names what is worth a post or an answer. Each opening gets a plan with eight angles. Five of them are taken, and a sixth writer gets none. All six write alone. Seven gates check the drafts, and repair happens only while fewer than three have passed. What passed is ranked. On your desk you take, change or turn down, and sign once for all. The approved texts wait in an outbox, and you post them yourself.">
+<img src="pictures/copy.png" width="504" alt="Your book and what people wrote go to a scout, which names what is worth a post or an answer. Each opening gets a plan with eight angles. Five of them are taken, and a sixth writer gets none. All six write alone. Seven gates check the drafts, and repair happens only while fewer than three have passed. What passed is ranked. On your desk you approve, change or turn down, or you let the reviewer pick. The approved texts wait in an outbox, and you post them yourself.">
 
 For each opening, six writers write at the same time, each alone. Five get an angle each, and one finds a way in without help. When three drafts pass, the others are dropped and nobody repairs them. That is faster than repairing, and you choose between texts that differ in their idea and not only in their words.
 
@@ -33,7 +33,7 @@ Three rules hold for every job:
 
 > Truth outranks voice, and voice outranks the rules of style.
 > Two rounds of repair, then a person.
-> Agents rank and narrow. You take one and sign it. Nothing goes out without that.
+> Agents write, check and rank. You approve a version, or you let the reviewer pick one.
 
 A text needs at least one fact with its source, and one phrase in your customers' own words. Without them the job does not start, and the program says what is missing. Where a fact is missing later on, the writers write around it.
 
@@ -79,8 +79,8 @@ Every finding quotes the text, names the defect, gives a severity and offers new
 When no draft passed after two rounds, you get the one with the least wrong, and its findings with it. What you can do then depends on what it is:
 
 - An invented quotation, person or address, a broken rule of the channel or a line copied from a sample has to be repaired. Nobody can set it aside. Where code only had a suspicion and a judge agreed with it, you can answer in writing.
-- A figure that no fact gives needs a source. You name it when you approve, and it becomes part of what you sign.
-- A reviewer's doubt about truth needs your reason, which you sign as well.
+- A figure that no fact gives needs a source. You name it on the desk, and it stays in the record of the job.
+- A reviewer's doubt about truth needs your reason, which the record keeps as well.
 - Everything else is taste, and there you decide.
 
 **Figures.** A figure passes when a fact states it, or when a price for a size of business follows from the prices of the facts, such as $149 for 20 people. Any other figure waits for the judge. The judge can clear it with a sum, which the program works out again. A sum proves only what its numbers measure, so 30 days are no proof of 30 states. What a fact calls free costs $0, and the judge reads whether the text says it of the same thing. A made-up example, such as "Say the pool is $600 for 120 hours", passes when its results come out and the judge agrees that it promises nothing. In a text with headings, an example that says it is made up reaches to the end of its section, with its tables. What a sentence says about the product never counts as made up. A date or an hour in such a sentence needs a fact too, or a judge who sees that it only sets a scene.
@@ -169,22 +169,30 @@ One file for each entry. The 18 in `generative/` are devices and exemplars. `hoo
 
 ## 8. Your desk
 
-`desk` opens one page in your browser. The program refuses this command without a terminal, and the hook refuses it to an agent.
+`desk` opens one page in your browser. Run it yourself, or tell an agent to open it for you. There is no key and no password: your click is the approval.
 
 - **One text at a time.** You see why it is worth writing, the message that it answers, and up to three versions side by side, best first. The order is a proposal from a model, and it says nothing about truth.
-- **Take** a version with the keys 1, 2 or 3. **Change** it, and the program checks your words in the background while you go on. Your taste wins. A new statement still needs proof. What you type stays when you look at another text first.
-- **Checked again by itself.** When the brief, a voice or a check changed since the review, the program reviews the text once more before you can sign it.
-- **Still to fill in** names places such as `[trial link]`. Put the link into `action.link` and the name that signs into `sender`, and the writers use them.
+- **Approve** a version with a click, or with the keys 1, 2 or 3. It is ready to post at once, and you can still approve another one. **Change** it, and the program checks your words in the background while you go on. Your taste wins. A new statement still needs proof. What you type stays when you look at another text first.
+- **Checked again by itself.** When the brief, a voice or a check changed since the review, the program reviews the text once more before it counts as ready.
+- **Still to fill in** names places such as `[trial link]`. Put the link into `action.link` and the name of the writer into `sender`, and the texts use them.
 - **Turn it down** with X, and then a number for the reason. The next scout reads the reason.
 - **What it rests on** shows the fact under each sentence, and every small doubt that is left.
-- **Finish** shows everything that you took once more. One signature covers all of it: the exact words, their facts, the open findings and the versions that you did not take. You type the passphrase of your key in the terminal, where no page and no agent can read it.
-- **Ready to post** holds what you signed, with a button to copy it. It is read from the files under your signature. When a job counts as approved and no signature holds for it, the page names it and tells you not to post it.
+- **Ready to post** lists what is approved, with a button to copy each text and one to say that you posted it. A text that still needs a proof is listed below them with the reason.
 
 The page is served to your own computer only. Its address works once, for one browser, and no other site can send anything to it. It is gone when you close the desk.
 
-The checks themselves are on the protected list. When one changed since you signed that list, you can still choose, and nothing can be signed until you have looked at the change.
+What still stops a text is the truth, whoever took it: an invented quotation or person, or a figure without a source. Practice texts with made-up facts are never ready to post.
 
 `pace` tells you how many minutes a text took you on average, and how often the first version was the one that you took. When that is no better than luck, the order is worth nothing, and you should know it.
+
+### Let agents pick
+
+You do not have to read every version. The reviewer that ranks the drafts can take its first one:
+
+- **On the desk,** "Let the reviewer pick the rest" decides every text that you have not decided.
+- **For a whole run,** add `--pick` to `fill`, `run` or `go`, or tell the agent to pick for you. `pick` does the same later.
+
+The reviewer picks only what passed every gate. A text without such a version waits for you. The desk marks each pick, you can approve another version, and nobody learns your taste from a choice that you did not make.
 
 ## 9. Copy in a launch
 
@@ -192,7 +200,7 @@ The playbook `launch` does not use this engine. A writer of its own writes the w
 
 The older playbook `launch-records` uses it. `facts` prints the claims behind the offer, the words of customers and your decisions as the facts of a request. It leaves out guesses, and what a customer costs you. You do not choose there, so that nothing waits for you between your request and your signature. `marked` writes the version that the program ranked first, with its evidence after each sentence, or the one that you took on your desk. `gtm-drafter` saves it in the package without changing a word. The record behind the brief names the other versions. If you like one of them better, say so before you sign.
 
-You do not sign such a text by itself, because the signature on the launch brief covers it. The four reviews of a launch still judge it, since they see the whole plan and the gates here see one brief. When they prove a mistake, the agent changes the words that the finding names, and the text is reviewed again.
+You do not approve such a text by itself, because your approval of the launch covers it. The four reviews of a launch still judge it, since they see the whole plan and the gates here see one brief. When they prove a mistake, the agent changes the words that the finding names, and the text is reviewed again.
 
 ## 10. How it learns
 
@@ -214,8 +222,9 @@ Start each one with `node copy/cli.ts`, in the folder of your project. Add `--in
 | `run <request.json ...>` | Takes one text to your desk, or several that share their facts |
 | `start <request.json ...>` | Only makes the plan |
 | `go <job ...>` | Goes on from a plan. `--angles 1,4,6` takes the angles that you picked. |
+| `pick [job ...]` | Lets the reviewer take the best version of these jobs, or of every one that nobody has decided |
 | `status [job]` | Shows one job, or all of them |
-| `outbox` | Lists the texts that you signed and nobody has posted yet, as JSON. `unsigned` names jobs that count as approved without a signature that holds. |
+| `outbox` | Lists the texts that are ready to paste, as JSON, and says who took each one. `held` names the others and what keeps them back. |
 | `pace` | Your minutes for each text, and how good the order was |
 | `submission <job>` | Writes the text with its reasons and evidence to a file |
 | `check <request.json> <text>` | Takes an existing text through the gates |
@@ -226,8 +235,8 @@ Start each one with `node copy/cli.ts`, in the folder of your project. Add `--in
 | `facts <product>`, `marked <job>` | The way out of a launch package and back in |
 | `edits`, `propose <proposal.json>`, `prune` | Learning |
 | `voice collect`, `voice build` | Real samples and a new profile |
+| `desk` | Opens everything that waits for you: voices to hear, texts to approve, texts to copy |
 | **Yours alone** | |
-| `desk` | Everything that waits for you: voices to hear, texts to take, one signature |
 | `compare <proposal>` | The twelve pairs |
 | `adopt <profile.json>` | Puts the profile of your own voice in |
 
@@ -244,7 +253,7 @@ What a request holds is explained in [`request.md`](../skills/copy-mode/request.
 | `copy/commands/`, `copy/cli.ts` | The commands |
 | `copy/desk/` | The page, and the small server that shows it to you alone |
 | `copy/taste.ts` | What you took before, for the ranker, and your pace |
-| `copy/outbox.ts` | The texts that wait to be posted, read from what you signed. A program that posts would start here. None does. |
+| `copy/outbox.ts` | The texts that are ready to post. A program that posts would start here. None does. |
 | `copy/submission.ts` | What you read before you decide |
 | `copy/lexicon/` | The entries and their form |
 | `copy/voices/` | The profiles and what builds them |
@@ -271,7 +280,7 @@ All numbers are from 2026-12-24. Models wrote the test sets, apart from the samp
 | Does a request reach the right playbook? | 14 of 14 requests about copy reached it. The router started by itself for 13 of the 14. |
 | Can code do it alone? | No. Before the reviewers were added, code found 7 of 38 defects in texts that it had not seen. |
 | What does a batch take? | From the practice book, 15 of 15 texts reached the desk in 4.4 minutes, with 55 versions that passed every gate. It took 376 model calls, about 25 for each text, and $4.95 for the calls to Claude, about $0.33 for each text. Gemini reports no price. With little free memory, 18 texts took 18 minutes. |
-| How often are you asked? | The version before stopped for you five times for each text. Now there is one sitting for all of them, with one choice for each text and one signature. `pace` measures your minutes from your first sitting on. |
+| How often are you asked? | The version before stopped for you five times for each text. Now there is one sitting for all of them, with one click for each text, or none when the reviewer picks. `pace` measures your minutes from your first sitting on. |
 
 You can repeat them with `node copy/evals/planted.ts run`, `node copy/evals/known.ts`, `node copy/evals/examples.ts` and `node copy/evals/alarms.ts`. All but the last call real models.
 

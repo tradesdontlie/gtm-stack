@@ -18,14 +18,14 @@ export const LAUNCH: Record<string, Command> = {
       const { job, folder } = openJob(host, need(args, 0, "job"));
       const [first, ...rest] = job.ranking?.order.length ? versions(job) : [];
       const chosen = chosenIn(job);
-      // Nobody waits in a launch, because the owner signs the whole package. A draft that failed a gate never gets in by itself.
+      // Nobody waits in a launch, because the owner approves the whole package. A draft that failed a gate never gets in by itself.
       const taken = chosen ?? first;
       if (!taken) throw new Error(`No version of ${job.id} passed every gate, so leave this text out of the launch, or let the owner take one on the desk.`);
       const { text, loose } = marked(latest(taken), job.request);
       save(folder, "marked.md", `${text}\n`);
       const others = [first, ...rest].filter((draft) => draft !== undefined && draft !== taken);
       return [`${join(folder, "marked.md")}`,
-        chosen ? `The owner took version ${taken.id}.` : `Version ${taken.id}, which was ranked first.`,
+        chosen ? `The ${job.picker ? "reviewer" : "owner"} took version ${taken.id}.` : `Version ${taken.id}, which was ranked first.`,
         ...(others.length ? ["The other versions, best first:", ...others.map((draft) => `- ${draft!.id}: ${parseAsset(latest(draft!)).sentences[0]?.text ?? ""}`)] : []),
         ...(loose.length ? ["These sentences rest on no fact. That is fine for a question or an invitation, and not for a statement:", ...loose.map((sentence) => `- ${sentence}`)] : [])].join("\n");
     },

@@ -3,7 +3,6 @@ import { blanks } from "../gates/exact.ts";
 import { restsOn } from "../gates/rests.ts";
 import { sentencesOf } from "../gates/words.ts";
 import { chosenIn, isOpen, latest, SHOWN, stage, versions, type Draft, type Finding, type Job, type Occasion } from "../kernel/job.ts";
-import { outbox, type Outbox } from "../outbox.ts";
 import { hurdles, isStale, whyNot } from "../playbooks/approve.ts";
 import { isConfirmed, openTests } from "../playbooks/hear.ts";
 import { jobsOf } from "../taste.ts";
@@ -25,14 +24,16 @@ export type Item = {
   failed: boolean;
   /** The version that the owner took, also while a change to it is being checked. */
   chosen?: string; checking: boolean;
-  /** Something changed since the review, so the text is checked again before anybody signs it. */
+  /** The reviewer took that version, and the owner can take another one. */
+  picked: boolean;
+  /** Something changed since the review, so the text is checked again before it counts as ready. */
   stale: boolean;
   blocked?: string; facts: { id: string; text: string; source: string }[];
 };
-export type Desk = { items: Item[]; voices: ReturnType<typeof openTests>; problem?: string;
+export type Desk = { items: Item[]; voices: ReturnType<typeof openTests>;
   /** Jobs that cannot be shown, such as one whose voice is gone. They keep nobody from the others. */
   broken: { job: string; why: string }[];
-} & Outbox;
+};
 
 const shown = ({ gate, severity, quote, defect }: Finding): Shown => ({ gate, severity, quote, defect });
 
@@ -56,7 +57,7 @@ export function itemOf(engine: Engine, job: Job): Item {
   return {
     job: job.id, channel: request.channel, kind: style.name, reader: plan!.reader, promise: plan!.promise, action: request.action.words.length ? request.action.do : "", voice: voice.name, voiceConfirmed: isConfirmed(engine, voice),
     ...(request.footer !== undefined && { footer: request.footer }), ...(request.occasion && { occasion: request.occasion }), practice: request.practice ?? false,
-    versions: all.slice(0, SHOWN), more: all.slice(SHOWN), failed: !job.ranking!.order.length, ...(chosen && { chosen: chosen.id }), checking: isChecking, stale: isStale(engine, job), ...(blocked && { blocked }), facts: request.facts,
+    versions: all.slice(0, SHOWN), more: all.slice(SHOWN), failed: !job.ranking!.order.length, ...(chosen && { chosen: chosen.id }), checking: isChecking, picked: job.picker !== undefined, stale: isStale(engine, job), ...(blocked && { blocked }), facts: request.facts,
   };
 }
 
@@ -64,7 +65,7 @@ export function itemOf(engine: Engine, job: Job): Item {
 export const isOnDesk = (job: Job): boolean => stage(job) === "yours" || (stage(job) === "working" && job.ranking !== undefined);
 /** A text that passed comes before one that failed, an answer that somebody waits for before a text of its own, and an older message before a newer one. Nothing that the owner does changes this order. */
 const place = ({ failed, occasion, job }: Item): string => [Number(failed), Number(!occasion?.answer), occasion?.date ?? "", job].join(" ");
-export function deskOf(engine: Engine, problem?: string): Desk {
+export function deskOf(engine: Engine): Desk {
   const broken: Desk["broken"] = [];
   const items = jobsOf(engine.host).filter(isOnDesk).flatMap((job) => {
     try {
@@ -74,5 +75,5 @@ export function deskOf(engine: Engine, problem?: string): Desk {
       return [];
     }
   });
-  return { broken, items: items.sort((a, b) => (place(a) < place(b) ? -1 : 1)), voices: openTests(engine), ...outbox(engine.host), ...(problem !== undefined && { problem }) };
+  return { broken, items: items.sort((a, b) => (place(a) < place(b) ? -1 : 1)), voices: openTests(engine) };
 }

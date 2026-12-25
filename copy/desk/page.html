@@ -123,12 +123,12 @@ const next = () => go(following());
 const step = (by) => { const all = [...stops(), FINAL]; go(all[(all.indexOf(at) + by + all.length) % all.length]); };
 
 const inView = (item) => item.versions.length + (more ? item.more.length : 0);
+const isSettled = (item, version) => { const { repair, answer } = [...item.versions, ...item.more].find(({ draft }) => draft === version.draft); return !repair.length && !answer.length; };
 const take = (item, version) => doing(async () => {
   const now = put(await call("take", { job: item.job, draft: version.draft, seconds: seconds(), seen: inView(item) }));
   edits.delete(item.job);
   // A text with something to answer stays in front of the owner.
-  const mine = [...now.versions, ...now.more].find(({ draft }) => draft === version.draft);
-  if (!mine.repair.length && !mine.answer.length) next();
+  if (isSettled(now, version)) next();
 });
 const save = (item, version) => doing(async () => {
   const { words } = edits.get(item.job);
@@ -166,11 +166,13 @@ const drawVersion = (item, version, n) => {
       const key = `${item.job} ${quote}`;
       const box = h("input", { type: "text", ...keeps(sources, key, "source"), placeholder: "A source with its date, or why it is true", "aria-label": `Why is this true: ${quote || defect}` });
       return h("div", { className: "stop" }, h("p", {}, h("b", {}, "Needs a source from you. "), quote ? `"${quote}" ` : "", defect),
-        h("div", { className: "row" }, box, h("button", { disabled: busy, onclick: () => doing(async () => { put(await call("vouch", { job: item.job, quote, reason: box.value.trim() })); sources.delete(key); }) }, "Keep")));
+        h("div", { className: "row" }, box, h("button", { disabled: busy, onclick: () => doing(async () => { 
+          const now = put(await call("vouch", { job: item.job, quote, reason: box.value.trim() })); sources.delete(key);
+          if (now.chosen === version.draft && isSettled(now, version)) next(); }) }, "Keep")));
     }),
     h("div", { className: "row" }, isEditing
-      ? [h("button", { className: "main", disabled: busy, onclick: () => save(item, version) }, "Take my version"), h("button", { onclick: () => { edits.delete(item.job); draw(false); } }, "Cancel")]
-      : [h("button", { className: "main", disabled: busy || item.checking, onclick: () => take(item, version) }, isTaken ? "Taken" : "Take this one", key),
+      ? [h("button", { className: "main", disabled: busy, onclick: () => save(item, version) }, "Approve my version"), h("button", { onclick: () => { edits.delete(item.job); draw(false); } }, "Cancel")]
+      : [h("button", { className: "main", disabled: busy || item.checking, onclick: () => take(item, version) }, isTaken ? "Approved" : "Approve", key),
         h("button", { disabled: busy || item.checking, onclick: () => { edits.set(item.job, { draft: version.draft, words: version.text }); draw(false); document.querySelector("textarea")?.focus(); } }, "Change it")]),
     h("details", {}, h("summary", {}, `What it rests on${small.length ? `, and ${several(small.length, "small doubt")}` : ""}`),
       h("ul", {}, version.sentences.map(({ text, facts: ids }) => h("li", {}, text, " ", h("span", { className: "fact" }, ids.length ? ids.map((id) => `${facts.get(id)?.text ?? id} (${facts.get(id)?.source ?? ""})`).join(" ") : "No fact. Fine for a question or an invitation.")))),
@@ -182,11 +184,12 @@ const source = (text) => (/^https?:\/\/\S+$/u.test(text) ? h("a", { href: text, 
 const drawItem = (item) => {
   const box = h("input", { type: "text", ...keeps(whys, item.job, "why"), placeholder: "Or in your own words", "aria-label": "Why not", onkeydown: (event) => { if (event.key === "Enter") refuse(item, box.value); } });
   return [
-    h("span", { className: "label" }, `${item.channel}, ${item.kind}`), item.practice ? h("span", { className: "label" }, "Practice, cannot be signed") : null,
+    h("span", { className: "label" }, `${item.channel}, ${item.kind}`), item.practice ? h("span", { className: "label" }, "Practice, made-up facts") : null,
     h("h1", { tabIndex: -1 }, item.occasion?.why ?? item.promise),
     item.occasion ? h("p", { className: "about" }, `Promise: ${item.promise}`) : null,
     h("p", { className: "about" }, `Reader: ${item.reader}${/[.!?]$/u.test(item.reader) ? "" : "."} ${item.action ? `Asks them to ${item.action}.` : "Asks for nothing."} Voice: ${item.voice}${item.voiceConfirmed ? "" : ", which you have not confirmed yet"}.`),
     item.occasion ? h("blockquote", {}, item.occasion.text, h("footer", {}, item.occasion.answer ? "The text goes under this message. " : "", source(item.occasion.source), `, ${item.occasion.date}`)) : null,
+    item.picked ? h("p", { className: "about" }, "The reviewer picked the marked version. Approve another one if you like it better.") : null,
     item.failed && !item.versions[0].edited ? h("p", { className: "notice" }, "No version passed every check. This is the one with the least wrong. Change it, or turn it down.") : null,
     item.trouble ? h("p", { className: "notice" }, `Your text could not be checked: ${item.trouble} `, h("button", { disabled: busy, onclick: () => doing(async () => put(await call("again", { job: item.job }))) }, "Check it again")) : null,
     item.checking && !item.trouble ? h("p", { className: "about" }, "Your text is being checked. You can go on.") : null,
@@ -217,32 +220,40 @@ const drawVoice = ({ voice, name, summary, passages }) => {
   ];
 };
 
+/** Nobody has decided these, and a version of each passed every check, so the reviewer can. */
+const pickable = () => desk.items.filter((item) => !item.chosen && !item.checking && !item.failed);
+const pickRest = () => doing(async () => {
+  const { picked } = await call("pick", {});
+  await load();
+  go(FINAL);
+  said = `The reviewer picked the best version of ${several(picked, "text")}. Change any of them below.`;
+});
+
 const drawFinal = () => {
   const chosen = desk.items.filter((item) => item.chosen);
   const mine = (item) => [...item.versions, ...item.more].find(({ draft }) => draft === item.chosen);
-  const sound = chosen.filter((item) => !item.practice && !item.blocked && !item.checking);
+  const isReady = (item) => !item.blocked && !item.checking && !item.stale;
+  const [ready, held] = [chosen.filter((item) => !item.practice && isReady(item)), chosen.filter((item) => item.practice || !isReady(item))];
   const left = open().length;
+  const words = (item) => [mine(item).text, ...(item.footer ? [item.footer] : [])].join("\n\n");
+  const card = (item, ...buttons) => h("article", {},
+    h("span", { className: "label" }, `${item.channel}${item.practice ? ", practice" : ""}`), item.picked ? h("span", { className: "label" }, "Picked by the reviewer") : null,
+    item.occasion?.answer ? h("span", {}, "Goes under ", source(item.occasion.source)) : null,
+    item.checking ? h("p", { className: "about" }, item.trouble ? "It could not be checked. Look again." : "Being checked. It is ready when that is done.") : null,
+    item.practice ? h("p", { className: "about" }, "Its facts are made up, so it is never posted.") : null,
+    item.blocked ? h("p", { className: "notice" }, item.blocked) : null,
+    mine(item).blanks.length ? h("p", { className: "about" }, `Still to fill in: ${mine(item).blanks.join(", ")}.`) : null,
+    h("div", { className: "text" }, words(item)),
+    h("div", { className: "row" }, buttons, h("button", { onclick: () => go(item.job) }, "Look again")));
   return h("div", { className: "final" },
-    h("h1", { tabIndex: -1 }, chosen.length ? `You took ${several(chosen.length, "text")}` : desk.ready.length ? "Ready to post" : left ? "Nothing is taken yet" : "Your desk is empty"),
+    h("h1", { tabIndex: -1 }, ready.length ? `${several(ready.length, "text")} ready to post` : chosen.length ? (chosen.every(({ practice }) => practice) ? `${several(chosen.length, "practice text")} approved` : "Nothing is ready to post yet") : left ? "Nothing is approved yet" : "Your desk is empty"),
     left ? h("p", { className: "about" }, `${several(left, "decision")} left. `, h("button", { onclick: () => go(open()[0]) }, "Go on")) : null,
-    chosen.length ? h("p", { className: "about" }, sound.length ? "Read them once more. One signature covers exactly these words." : "None of them can be signed yet.") : null,
-    sound.length ? h("div", { className: "row" }, h("button", { className: "main", disabled: busy || Boolean(desk.problem), onclick: () => doing(async () => {
-      said = "Now go to the terminal and type the passphrase of your key."; draw(false);
-      // The last read is time on these texts too.
-      const each = seconds() / sound.length;
-      for (const { job } of sound) await call("looked", { job, seconds: each });
-      const { said: outcome } = await call("sign", { jobs: sound.map(({ job }) => job) });
-      await load();
-      said = outcome;
-    }) }, `Sign ${several(sound.length, "text")}`)) : null,
-    chosen.map((item) => h("article", {}, h("span", { className: "label" }, `${item.channel}${item.practice ? ", practice" : ""}`), h("button", { onclick: () => go(item.job) }, "Look again"),
-      item.checking ? h("p", { className: "about" }, item.trouble ? "It could not be checked. Look again." : "Being checked. You can sign it when that is done.") : null, item.blocked ? h("p", { className: "notice" }, item.blocked) : null, mine(item).blanks.length ? h("p", { className: "about" }, `Still to fill in: ${mine(item).blanks.join(", ")}.`) : null, h("div", { className: "text" }, mine(item).text), item.footer ? h("p", { className: "text quiet" }, item.footer) : null)),
+    ready.length ? h("p", { className: "about" }, "Nothing is posted by itself. Copy a text and post it.") : null,
+    ready.map((item) => card(item,
+      h("button", { className: "main", onclick: async (event) => { await navigator.clipboard.writeText(words(item)); event.target.textContent = "Copied"; } }, "Copy"),
+      h("button", { disabled: busy, onclick: () => doing(async () => { await call("posted", { job: item.job, where: item.channel }); await load(); }) }, "I posted it"))),
+    held.length && ready.length ? h("h1", {}, "Not ready yet") : null, held.map((item) => card(item)),
     desk.broken.map(({ job, why }) => h("p", { className: "notice" }, `${job} cannot be shown: ${why}`)),
-    desk.unsigned.length ? h("p", { className: "notice" }, `${several(desk.unsigned.length, "text")} should be signed, and no signature of yours holds for ${desk.unsigned.length === 1 ? "it" : "them"}: ${desk.unsigned.join(", ")}. Do not post ${desk.unsigned.length === 1 ? "it" : "them"}.`) : null,
-    desk.ready.length ? [chosen.length ? h("h1", {}, "Ready to post") : null, h("p", { className: "about" }, "You signed these. Nothing is posted by itself."), desk.ready.map((ready) => h("article", {},
-      h("span", { className: "label" }, ready.channel), ready.answers ? h("span", {}, "Goes under ", source(ready.answers)) : null, h("div", { className: "text" }, ready.text),
-      h("div", { className: "row" }, h("button", { onclick: async (event) => { await navigator.clipboard.writeText(ready.text); event.target.textContent = "Copied"; } }, "Copy"),
-        h("button", { disabled: busy, onclick: () => doing(async () => { await call("posted", { job: ready.job, where: ready.channel }); await load(); }) }, "I posted it"))))] : null,
     h("p", { className: "row" }, h("button", { disabled: busy, onclick: () => doing(async () => { await call("close", {}); over = true; document.body.replaceChildren(h("main", {}, h("h1", {}, "The desk is closed"), h("p", { className: "about" }, "Everything that you decided is kept. You can close this tab."))); }) }, "Close the desk")));
 };
 
@@ -255,11 +266,12 @@ function draw(moves) {
   const done = all.filter(isDone).length;
   document.getElementById("top").replaceChildren(h("strong", {}, all.length ? `${done + refused} of ${all.length + refused} decided` : "Your desk"),
     h("nav", { className: "marks", "aria-label": "Everything on your desk" }, all.map((id, i) => h("button", { className: isDone(id) ? "done" : "", "aria-current": id === at ? "true" : undefined, "aria-label": `${i + 1}${isDone(id) ? ", decided" : ""}`, onclick: () => go(id) }, String(i + 1)))),
-    h("button", { onclick: () => go(FINAL) }, "Finish"));
+    ...(pickable().length ? [h("button", { disabled: busy, onclick: pickRest }, "Let the reviewer pick the rest")] : []),
+    h("button", { onclick: () => go(FINAL) }, "Ready to post"));
   const voice = desk.voices.find((each) => `voice ${each.voice}` === at);
   const item = itemOf(at);
   document.getElementById("main").replaceChildren(...[
-    said ? h("p", { className: "notice", role: "status" }, said) : null, desk.problem && at === FINAL ? h("p", { className: "notice" }, `You can choose now and sign later. ${desk.problem}`) : null,
+    said ? h("p", { className: "notice", role: "status" }, said) : null,
     ...[at === FINAL || (!voice && !item) ? drawFinal() : voice ? drawVoice(voice) : drawItem(item)].flat()].filter(Boolean));
   if (moves) { scrollTo(0, 0); document.querySelector("h1")?.focus(); }
   const same = key && [...document.querySelectorAll("[data-key]")].find((each) => each.getAttribute("data-key") === key);

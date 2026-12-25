@@ -29,4 +29,4 @@ Optional:
 - `note`: anything else a writer has to know. Never write here what reviewers look for.
 - `occasion`: what somebody wrote that makes this text worth writing now, as `{"text": "...", "source": "link", "date": "2026-12-18", "why": "one sentence"}`. The person sees it on the desk. With `"answer": true` the text goes under that message, so the writer reads it too.
 - `current`, `shorten`: for a rewrite.
-- `practice`: `true` for made-up facts. Such a job can never be approved.
+- `practice`: `true` for made-up facts. Such a text is never posted.
